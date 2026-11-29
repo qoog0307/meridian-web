@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "feedVersion": "2026.11.28-v11.3",
+  "updatedAt": "2026-11-28",
+  "description": "MERIDIAN 子午線｜美股當沖架構師統一系統 外部法規／券商／書訊／超連結熱更新資訊包（已整合 GitHub Pages 每 24 小時自動拉取，亦支援離線匯入）",
+  "verifiedDates": {
+    "finra_26_10": "2026-11-28",
+    "sec_t1_gfv": "2026-11-28",
+    "broker_policies": "2026-11-28",
+    "books_editions": "2026-11-28",
+    "official_tools": "2026-11-28"
+  },
+  "bulletins": [
+    {
+      "id": "b-meridian-v11",
+      "date": "2026-11-28",
+      "title": "MERIDIAN v11.3 書本精熟考場 2.0（5 本經典 140 題硬核題庫）與使用說明書上線",
+      "detail": "五大目標實戰沙盒（G1–G5＋20 場真實美股 5m/60m 裸 K 切片＋4 場綜合實戰日＋74 題快打）全面到位，並將 5 本核心書單 7 道把關升級為 140 題硬核近親題庫：支援分模組精讀、閉卷隨機大考（≥85% 且致命紅線 0 失誤）、把握度防猜對校準，以及考後「專業交易者設計意圖＋全 4 選項因果拆解」！"
+    },
+    {
+      "id": "b-meridian-v10",
+      "date": "2026-11-28",
+      "severity": "important",
+      "title": "MERIDIAN v10.0-hardcore-unified 正式上線：極簡統一戰術引擎 ＋ 嚴格 L1–L4 不混題 ＋ 5 秒跨裝置同步 ＋ アリス硬核換裝",
+      "body": "整併原本 4 套割裂模擬艙為單一正交戰術引擎（5 塊漸進證據積木＋4 種先承諾互動＋HiDPI 均量十字準星 K 線）；全面消毒零劇透、強制確定性洗牌與近親等長選項、74 題 12 象限全覆蓋（含 26 題雙胞胎翻轉組、16 組真實雙時框切片、9 題 Python 點行抓蟲）；新增冷測段位認證、致命違規零容忍門檻、三檔信心校準、手機外出模式與 5 秒智慧合併同步碼，並新增 4 套綁定冷測紀律解鎖的アリス專屬造型！",
+      "url": "https://qoog0307.github.io/meridian-web/"
+    },
+    {
+      "id": "b-meridian-v9",
+      "date": "2026-11-28",
+      "severity": "important",
+      "title": "MERIDIAN v9.0-reality-engine 正式升級：SBML 3.0 雙軸 L1–L4 實戰引擎 ＋ 超牢記憶法 ＋ 113 題實戰庫",
+      "body": "全新升級雙軸四級難度（L1 簡單→L4 完全符合現實）、未過濾多源中文情報時間軸＋分波滴入、主動調閱情報抽屜（Pull 模式）、16 組匿名化真實美股雙時框 K 線（HTF 60m＋LTF 15m）、交錯實戰 5 題盲混艙、真實跨日間隔排程、40 詞點擊開卡、2×2 決策矩陣與四層黃金佐證覆盤！",
+      "url": "https://qoog0307.github.io/meridian-web/"
+    },
+    {
+      "id": "b-meridian-ghpages",
+      "date": "2026-11-28",
+      "severity": "info",
+      "title": "MERIDIAN 已啟用 GitHub Pages 雙層同步（index.html ＋ packs/*.json 模組題庫）",
+      "body": "程式主體內建 Wave 1 完整 113 題實戰庫，並於線上自動透過 IndexedDB 同步 packs/*.json 外部題庫包與本份法規情報包，舊版 v8.0 紀錄無痛升級保留。",
+      "url": "https://qoog0307.github.io/meridian-web/"
+    },
+    {
+      "id": "b-finra-2610",
+      "date": "2026-06-04",
+      "severity": "important",
+      "title": "FINRA Notice 26-10 正式生效：風險制日內保證金取代舊 PDT $25,000 門檻",
+      "body": "券商擁有 18 個月過渡期至 2027/10/20，期間各家券商仍可能保留舊內規；開戶與實盤前務必先查核目標券商切換狀態。",
+      "url": "https://www.finra.org/rules-guidance/notices/26-10"
+    },
+    {
+      "id": "b-book-2026",
+      "date": "2026-11-28",
+      "severity": "info",
+      "title": "書單基準 v2.1：納入簡中 2026 修訂版《量化交易从入门到精通（ISBN 9787115696663）》",
+      "body": "第 5～6 站量化書單已鎖定 Ernest P. Chan 2026/06 簡中最新 Python 修訂版（勿買錯 2021 舊版 9787115561039）；若後續改版或改址，將自動由本情報包熱更新。",
+      "url": "https://www.tenlong.com.tw/products/9787115696663"
+    }
+  ],
+  "linkOverrides": {},
+  "questAddenda": {}
+}

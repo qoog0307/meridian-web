@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "packVersion": "2026.11.28-v10",
+  "updatedAt": "2026-11-28",
+  "packs": [
+    {
+      "tier": 1,
+      "file": "pack_l1.json",
+      "count": 14
+    },
+    {
+      "tier": 2,
+      "file": "pack_l2.json",
+      "count": 16
+    },
+    {
+      "tier": 3,
+      "file": "pack_l3.json",
+      "count": 18
+    },
+    {
+      "tier": 4,
+      "file": "pack_l4.json",
+      "count": 20
+    },
+    {
+      "tier": 0,
+      "file": "pack_mix.json",
+      "count": 6
+    }
+  ],
+  "glossaryFile": "glossary.json",
+  "totalCases": 74
+}

@@ -1,0 +1,670 @@
+{
+  "packVersion": "2026.11.28-v11",
+  "specs": [
+    {
+      "id": "g5-sp-01",
+      "mode": "spec",
+      "stage": 5,
+      "level": 2,
+      "title": "規格審查 01｜5 分 K 承壓回測規格書確認",
+      "architectGoal": "架構師原話：「幫我寫一個 5 分 K 回測模組：只在『前一根已收盤 K 線站穩承壓區且量縮不破低』時，於下一根開盤加滑價進場；跌破結構失效線即止損，若高檔量增滯漲則主動離場，不要套固定倍數停利。」",
+      "clauses": [
+        {
+          "id": "s1",
+          "text": "資料讀取使用前一根已收盤 K 線（shift(1)），於當根開盤價加上預估點差滑價模擬進場。"
+        },
+        {
+          "id": "s2",
+          "text": "為了讓承壓結構與動能更容易量化，系統改以 RSI(14) < 35 作為進場觸發，並設定固定 take_profit = entry + 2.0 * risk_dist 停利。"
+        },
+        {
+          "id": "s3",
+          "text": "單筆股數依 floor(max_risk_usd / (abs(entry - invalidation) + est_slippage)) 計算。"
+        },
+        {
+          "id": "s4",
+          "text": "回測報表同時輸出每筆獨立 Trade ID、MFE、MAE 與實際 R 倍數。"
+        }
+      ],
+      "badClauses": [
+        "s2"
+      ],
+      "debrief": "AI 最常見的『好心辦壞事』：遇到需要精細定義的量價承壓與動能衰退，AI 為了讓程式快點跑起來，擅自用它最熟的 RSI(14) 與機械化固定 2R 停利偷換你的核心交易前提！架構師必須當場打回，要求明確拆解量價結構規格，絕不放行偷換。"
+    },
+    {
+      "id": "g5-sp-02",
+      "mode": "spec",
+      "stage": 5,
+      "level": 2,
+      "title": "規格審查 02｜盤中爆量監控與模擬下單規格書確認",
+      "architectGoal": "架構師原話：「建立第 6 站零風險盤中監控與模擬下單腳本：只允許讀取已收盤 K 線，預設一律走紙盤（Paper）且 API 金鑰從環境變數讀取，觸及單日 -2R 即停機。」",
+      "clauses": [
+        {
+          "id": "s1",
+          "text": "啟動設定讀取 .env 內的 BROKER_API_KEY 與 BROKER_SECRET，並預設 PAPER_MODE=True。"
+        },
+        {
+          "id": "s2",
+          "text": "盤中訊號以當日全天 5 分 K 成交量的第 90 百分位（df['vol'].quantile(0.9)）判斷當下是否爆量。"
+        },
+        {
+          "id": "s3",
+          "text": "當日累計已實現加未實現虧損達 -2R 時，寫入當日鎖定旗標並停止所有新開倉請求。"
+        },
+        {
+          "id": "s4",
+          "text": "若網路超時重試送單，強制附帶唯一 client_order_id 確保不會重複建立雙倍倉位。"
+        }
+      ],
+      "badClauses": [
+        "s2"
+      ],
+      "debrief": "`df['vol'].quantile(0.9)` 計算的是『包含下午收盤前所有未來成交量』的全天分位數——你在早上 10:00 根本不可能知道下午 15:30 的成交量！必須改成只用過去已發生區間的滾動歷史基準（`rolling(...).shift(1)`）。"
+    },
+    {
+      "id": "g5-sp-03",
+      "mode": "spec",
+      "stage": 6,
+      "level": 3,
+      "title": "規格審查 03｜半自動盤前掃雷與唯讀風控輔助規格書",
+      "architectGoal": "架構師原話：「寫一份只負責『盤前風險掃雷＋計算 1R 股數＋監控單日 -2R 停機』的半自動輔助工具規格，嚴禁加入任何自動下單 API 呼叫。」",
+      "clauses": [
+        {
+          "id": "s1",
+          "text": "本工具僅具唯讀行情與帳戶淨值查詢權限，程式碼完全不匯入、不呼叫任何下單（submit_order）函式。"
+        },
+        {
+          "id": "s2",
+          "text": "所有時段判斷強制綁定 IANA 時區 America/New_York，自動適配美股冬令／夏令時間切換。"
+        },
+        {
+          "id": "s3",
+          "text": "使用者輸入進場價、失效線與預估點差後，即時回傳 1R 上限股數與佔總淨值比例，超過點差紅線主動亮紅燈警告。"
+        },
+        {
+          "id": "s4",
+          "text": "當帳戶當日即時損益觸及 -2R 門檻時，觸發桌面鎖定警報並記錄當日黑盒子日誌。"
+        }
+      ],
+      "badClauses": [],
+      "debrief": "這是一份 **0 處偷換、完全合規的半自動輔助工具規格**！完美符合「先用程式接管客觀掃雷、1R 算股與 Kill Switch，人類把關盤面裁量」的務實過渡架構。"
+    },
+    {
+      "id": "g5-sp-04",
+      "mode": "spec",
+      "stage": 6,
+      "level": 3,
+      "title": "規格審查 04｜美股開盤執行窗口與 API 異常處理規格書",
+      "architectGoal": "架構師原話：「建立秒級／分鐘級美股日內執行模組：開盤後 15 分鐘才允許建倉，API 斷線時安全重試且絕不可重複下單，觸及單日虧損鎖立即收工。」",
+      "clauses": [
+        {
+          "id": "s1",
+          "text": "開倉時間窗口寫死為台灣時間 21:45～23:30，簡化跨時區處理避免複雜套件。"
+        },
+        {
+          "id": "s2",
+          "text": "每筆委託送出前先核對當日累計損益是否仍優於 -2R 熔斷線。"
+        },
+        {
+          "id": "s3",
+          "text": "若券商 API 回傳 Timeout（超時未回應），迴圈每隔 1 秒直接重新呼叫 submit_order() 最多 3 次直到成功。"
+        },
+        {
+          "id": "s4",
+          "text": "程式啟動時驗證 PAPER_MODE 環境變數，未顯式簽核實盤模式前強制只連模擬主機。"
+        }
+      ],
+      "badClauses": [
+        "s1",
+        "s3"
+      ],
+      "debrief": "兩處致命實盤漏洞並存：① 美股有冬／夏令時差（開盤在台灣 21:30 與 22:30 之間切換），寫死台灣時間會在換季當天提前一小時衝進盤前薄盤口！② API 超時常常是「券商已成交但回執掉了」，不帶唯一 `client_order_id` 冪等鍵直接重送 3 次，會瞬間幫你建立 3 倍失控倉位！"
+    }
+  ],
+  "codes": [
+    {
+      "id": "g5-cd-01",
+      "mode": "code",
+      "stage": 5,
+      "level": 2,
+      "title": "Code Review 01｜結構策略歷史回測腳本審計",
+      "expectedBugs": [
+        12,
+        22
+      ],
+      "lines": [
+        [
+          1,
+          "import pandas as pd",
+          "匯入資料分析套件 pandas"
+        ],
+        [
+          2,
+          "import math",
+          "匯入數學計算模組"
+        ],
+        [
+          3,
+          "",
+          "空行"
+        ],
+        [
+          4,
+          "def backtest_structure(df, risk_usd=50.0):",
+          "定義結構策略回測函式，單筆風險 1R = 50 美元"
+        ],
+        [
+          5,
+          "    trades = []",
+          "初始化獨立交易日誌陣列"
+        ],
+        [
+          6,
+          "    for i in range(20, len(df) - 1):",
+          "從第 20 根開始逐根走訪歷史 K 線"
+        ],
+        [
+          7,
+          "        prev = df.iloc[i - 1]",
+          "取出前一根 K 線 (t-1) 資料"
+        ],
+        [
+          8,
+          "        cur = df.iloc[i]",
+          "取出當下這根 K 線 (t) 資料"
+        ],
+        [
+          9,
+          "        # 計算前 10 根結構低點與均量",
+          "註解：準備前段支撐與均量參考"
+        ],
+        [
+          10,
+          "        support = df['low'].iloc[i-11:i-1].min()",
+          "取 i-11 到 i-2 共 10 根 K 線的最低價"
+        ],
+        [
+          11,
+          "        avg_vol = df['vol'].iloc[i-11:i-1].mean()",
+          "取 i-11 到 i-2 共 10 根 K 線的平均成交量"
+        ],
+        [
+          12,
+          "        if prev['low'] >= support and cur['close'] > cur['open'] and prev['vol'] < avg_vol:",
+          "檢查前根低點守住支撐、當根收盤價高於開盤價、且前根量低於均量"
+        ],
+        [
+          13,
+          "            entry = cur['open']",
+          "將進場價格設為當根 K 線的開盤價"
+        ],
+        [
+          14,
+          "            stop = support - 0.02",
+          "將失效止損線設在支撐下方 0.02 美元"
+        ],
+        [
+          15,
+          "            dist = entry - stop",
+          "計算進場價與止損線的價差"
+        ],
+        [
+          16,
+          "            if dist <= 0:",
+          "若價差小於或等於 0 則不合法"
+        ],
+        [
+          17,
+          "                continue",
+          "跳過本根不進場"
+        ],
+        [
+          18,
+          "            shares = math.floor(risk_usd / dist)",
+          "用單筆風險除以名目價差並無條件捨去得出股數"
+        ],
+        [
+          19,
+          "            # 次根結算模擬",
+          "註解：模擬次根走勢結算"
+        ],
+        [
+          20,
+          "            nxt = df.iloc[i + 1]",
+          "取出下一根 K 線 (t+1)"
+        ],
+        [
+          21,
+          "            exit_p = stop if nxt['low'] <= stop else nxt['close']",
+          "若次根最低價觸及止損線則以止損價出場，否則以收盤價出場"
+        ],
+        [
+          22,
+          "            pnl = (exit_p - entry) * shares",
+          "直接以（出場價減進場價）乘以股數作為淨損益"
+        ],
+        [
+          23,
+          "            trades.append({'bar': i, 'pnl': round(pnl, 2), 'r': round(pnl / risk_usd, 2)})",
+          "將該筆交易損益與 R 倍數寫入紀錄"
+        ],
+        [
+          24,
+          "    return trades",
+          "回傳全部回測交易明細"
+        ]
+      ],
+      "bugExplanations": {
+        "12": "【第一道防線：未來函數（Lookahead Bias）】第 13 行用當根開盤價 `cur['open']` 進場，但第 12 行卻先偷看了當根還沒收盤才知道的 `cur['close'] > cur['open']`！開盤瞬間絕不可能預知收盤紅黑。",
+        "22": "【成本防線：零摩擦幻覺】`pnl = (exit_p - entry) * shares` 完全未扣除買賣點差、滑價與手續費（第 18 行分母也未加點差），會嚴重灌水短線日內策略的真實期望值。"
+      }
+    },
+    {
+      "id": "g5-cd-02",
+      "mode": "code",
+      "stage": 5,
+      "level": 2,
+      "title": "Code Review 02｜券商下單封裝與日內熔斷模組審計",
+      "expectedBugs": [
+        6,
+        17,
+        25
+      ],
+      "lines": [
+        [
+          1,
+          "import os, time",
+          "匯入作業系統與時間模組"
+        ],
+        [
+          2,
+          "from zoneinfo import ZoneInfo",
+          "匯入 IANA 標準時區模組"
+        ],
+        [
+          3,
+          "from datetime import datetime",
+          "匯入日期時間模組"
+        ],
+        [
+          4,
+          "",
+          "空行"
+        ],
+        [
+          5,
+          "ET = ZoneInfo('America/New_York')",
+          "設定美東紐約標準時區物件"
+        ],
+        [
+          6,
+          "API_SECRET = 'DEMO_LIVE_TOKEN_98A7B6C5'",
+          "將實盤券商 API 密鑰字串指派給全域常數"
+        ],
+        [
+          7,
+          "DAILY_MAX_LOSS_R = -2.0",
+          "設定單日最大虧損熔斷門檻常數為 -2.0R"
+        ],
+        [
+          8,
+          "",
+          "空行"
+        ],
+        [
+          9,
+          "def is_regular_window():",
+          "定義檢查是否處於開盤主時段的函式"
+        ],
+        [
+          10,
+          "    now = datetime.now(ET)",
+          "讀取目前美東時間"
+        ],
+        [
+          11,
+          "    return (9, 35) <= (now.hour, now.minute) <= (11, 30)",
+          "判斷目前時間是否介於美東 09:35 至 11:30 之間"
+        ],
+        [
+          12,
+          "",
+          "空行"
+        ],
+        [
+          13,
+          "def safe_submit(broker, symbol, qty, limit_px, daily_r):",
+          "定義封裝後的限價下單函式"
+        ],
+        [
+          14,
+          "    if not is_regular_window():",
+          "若目前不在允許交易時段內"
+        ],
+        [
+          15,
+          "        return {'ok': False, 'reason': 'outside_window'}",
+          "拒絕下單並回傳非時段原因"
+        ],
+        [
+          16,
+          "    # 檢核單日熔斷狀態",
+          "註解：進入單日虧損熔斷檢查"
+        ],
+        [
+          17,
+          "    if daily_r > DAILY_MAX_LOSS_R:",
+          "判斷當日累計損益 daily_r 是否大於 -2.0R，若成立則進入鎖定"
+        ],
+        [
+          18,
+          "        return {'ok': False, 'reason': 'kill_switch_locked'}",
+          "回傳熔斷已鎖定並拒絕下單"
+        ],
+        [
+          19,
+          "    # 網路超時重試迴圈",
+          "註解：設定連線超時最多重試 3 次"
+        ],
+        [
+          20,
+          "    for attempt in range(3):",
+          "執行最多 3 次迴圈嘗試"
+        ],
+        [
+          21,
+          "        try:",
+          "進入例外攔截區塊"
+        ],
+        [
+          22,
+          "            return broker.place_limit_order(symbol=symbol, qty=qty, price=limit_px)",
+          "呼叫券商介面送出標的、股數與限價委託單"
+        ],
+        [
+          23,
+          "        except TimeoutError:",
+          "若發生 API 連線超時例外"
+        ],
+        [
+          24,
+          "            time.sleep(1)",
+          "等待 1 秒鐘"
+        ],
+        [
+          25,
+          "            continue",
+          "直接進入下一次迴圈再次呼叫 place_limit_order（未帶 client_order_id 亦未查詢前單狀態）"
+        ],
+        [
+          26,
+          "    return {'ok': False, 'reason': 'timeout_failed'}",
+          "若 3 次皆超時則回傳失敗"
+        ]
+      ],
+      "bugExplanations": {
+        "6": "【第四道防線：金鑰硬編碼外洩】API Secret 直接寫死在原始碼字串裡，一旦上傳雲端或外洩將直接危及資金；必須改由 `.env` 與 `os.environ.get(...)` 讀取。",
+        "17": "【第四道防線：Kill Switch 不等號反寫】`if daily_r > -2.0` 會在正常賺錢或小虧時反鎖，卻在爆虧到 `-3.5R` 時（`-3.5 > -2.0` 為 False）一路放行狂下單！正確應為 `daily_r <= DAILY_MAX_LOSS_R`。",
+        "25": "【第三道防線：缺乏冪等性（Idempotency）】Timeout 時券商常早已撮合舊單只是回執遺失；未帶固定 `client_order_id` 亦未先查詢訂單狀態就 `continue` 重送，會瞬間建立 2～3 倍失控重複倉位！"
+      }
+    },
+    {
+      "id": "g5-cd-03",
+      "mode": "code",
+      "stage": 5,
+      "level": 3,
+      "title": "Code Review 03｜1R 倉位試算與唯讀熔斷監控腳本審計",
+      "expectedBugs": [],
+      "lines": [
+        [
+          1,
+          "import os, math",
+          "匯入環境變數與數學模組"
+        ],
+        [
+          2,
+          "from datetime import datetime",
+          "匯入時間物件"
+        ],
+        [
+          3,
+          "from zoneinfo import ZoneInfo",
+          "匯入 IANA 標準時區"
+        ],
+        [
+          4,
+          "",
+          "空行"
+        ],
+        [
+          5,
+          "ET = ZoneInfo('America/New_York')",
+          "鎖定美東紐約標準時區"
+        ],
+        [
+          6,
+          "API_KEY = os.environ.get('MERIDIAN_READONLY_KEY')",
+          "從作業系統環境變數讀取唯讀金鑰"
+        ],
+        [
+          7,
+          "PAPER_MODE = os.environ.get('PAPER_MODE', 'true').lower() == 'true'",
+          "讀取環境變數判斷是否為紙盤模式，未設定時預設為 True"
+        ],
+        [
+          8,
+          "",
+          "空行"
+        ],
+        [
+          9,
+          "def calc_position_size(entry, invalidation, risk_usd, spread, slip=0.02, cash_cap=25000):",
+          "定義進場股數計算函式"
+        ],
+        [
+          10,
+          "    raw_dist = abs(entry - invalidation)",
+          "計算進場價與失效線之間的絕對價差"
+        ],
+        [
+          11,
+          "    if raw_dist <= 0 or risk_usd <= 0 or entry <= 0:",
+          "檢查關鍵價格與風險數值是否皆為正數"
+        ],
+        [
+          12,
+          "        return {'ok': False, 'reason': 'invalid_inputs'}",
+          "遇到非正數輸入直接回傳錯誤"
+        ],
+        [
+          13,
+          "    if spread / raw_dist > 0.25:",
+          "計算點差佔止損距離的比例是否超過 25%"
+        ],
+        [
+          14,
+          "        return {'ok': False, 'reason': 'spread_too_wide_pass'}",
+          "點差過寬時回傳建議放棄"
+        ],
+        [
+          15,
+          "    eff_dist = raw_dist + spread + slip",
+          "將點差與預估滑價加入有效單股風險分母"
+        ],
+        [
+          16,
+          "    by_risk = math.floor(risk_usd / eff_dist)",
+          "依單筆風險上限無條件捨去計算股數"
+        ],
+        [
+          17,
+          "    by_cash = math.floor(cash_cap / entry)",
+          "依可用資金上限無條件捨去計算股數"
+        ],
+        [
+          18,
+          "    shares = max(0, min(by_risk, by_cash))",
+          "取風險股數與資金股數兩者較小值且不低於 0"
+        ],
+        [
+          19,
+          "    return {'ok': shares > 0, 'shares': shares, 'eff_dist': round(eff_dist, 4)}",
+          "回傳最終股數與有效風險距離"
+        ],
+        [
+          20,
+          "",
+          "空行"
+        ],
+        [
+          21,
+          "def check_daily_kill_switch(realized_r, unrealized_r, max_loss_r=-2.0):",
+          "定義單日熔斷檢查函式"
+        ],
+        [
+          22,
+          "    total_r = realized_r + unrealized_r",
+          "加總當日已實現損益與目前未實現浮動損益"
+        ],
+        [
+          23,
+          "    locked = (total_r <= max_loss_r)",
+          "判斷總損益是否觸及或低於 -2.0R 門檻"
+        ],
+        [
+          24,
+          "    now_et = datetime.now(ET).strftime('%H:%M:%S ET')",
+          "格式化目前美東時間字串"
+        ],
+        [
+          25,
+          "    return {'locked': locked, 'total_r': round(total_r, 2), 'ts': now_et, 'paper': PAPER_MODE}",
+          "回傳唯讀風控狀態物件"
+        ]
+      ],
+      "bugExplanations": {}
+    },
+    {
+      "id": "g5-cd-04",
+      "mode": "code",
+      "stage": 6,
+      "level": 3,
+      "title": "Code Review 04｜美東時段守門與單日開倉檢核模組審計",
+      "expectedBugs": [
+        10,
+        19
+      ],
+      "lines": [
+        [
+          1,
+          "import os",
+          "匯入環境變數模組"
+        ],
+        [
+          2,
+          "from datetime import datetime, timezone, timedelta",
+          "匯入日期時間與固定時差偏移模組"
+        ],
+        [
+          3,
+          "",
+          "空行"
+        ],
+        [
+          4,
+          "API_KEY = os.environ.get('BROKER_KEY')",
+          "從環境變數讀取金鑰"
+        ],
+        [
+          5,
+          "PAPER_MODE = True",
+          "預設開啟模擬盤旗標"
+        ],
+        [
+          6,
+          "",
+          "空行"
+        ],
+        [
+          7,
+          "def get_us_market_hour_min():",
+          "定義取得美東盤中時分的函式"
+        ],
+        [
+          8,
+          "    # 轉換為美東時間",
+          "註解：將 UTC 換算為美東時區"
+        ],
+        [
+          9,
+          "    utc_now = datetime.now(timezone.utc)",
+          "讀取目前 UTC 世界協調時間"
+        ],
+        [
+          10,
+          "    et_now = utc_now - timedelta(hours=4)",
+          "固定將 UTC 時間減去 4 小時作為美東時間"
+        ],
+        [
+          11,
+          "    return et_now.hour, et_now.minute",
+          "回傳小時與分鐘"
+        ],
+        [
+          12,
+          "",
+          "空行"
+        ],
+        [
+          13,
+          "def can_open_new_trade(realized_pnl_usd, unrealized_pnl_usd, one_r=50.0):",
+          "定義是否允許開立新倉的守門函式"
+        ],
+        [
+          14,
+          "    h, m = get_us_market_hour_min()",
+          "呼叫函式取得目前美東時分"
+        ],
+        [
+          15,
+          "    if not ((9, 35) <= (h, m) <= (11, 30)):",
+          "判斷是否位於 09:35 至 11:30 之間"
+        ],
+        [
+          16,
+          "        return False",
+          "非時段內回傳 False 拒絕開倉"
+        ],
+        [
+          17,
+          "    # 單日虧損熔斷檢核",
+          "註解：檢查單日最大虧損限額"
+        ],
+        [
+          18,
+          "    limit = -2.0 * one_r",
+          "計算單日虧損門檻金額（-2R）"
+        ],
+        [
+          19,
+          "    if realized_pnl_usd <= limit:",
+          "比對當日已實現損益金額是否低於或等於門檻"
+        ],
+        [
+          20,
+          "        return False",
+          "觸及門檻時回傳 False 停機"
+        ],
+        [
+          21,
+          "    return True",
+          "通過檢核回傳 True 允許開倉"
+        ]
+      ],
+      "bugExplanations": {
+        "10": "【第三道防線：固定時區偏移地雷】美股每年 3 月與 11 月在 EDT（UTC-4）與 EST（UTC-5）間切換；寫死 `timedelta(hours=4)` 會在冬令期間提前 1 小時衝進 08:35 盤前薄盤口！必須改用 `ZoneInfo('America/New_York')`。",
+        "19": "【第四道防線：Kill Switch 漏計未實現浮虧】只檢查 `realized_pnl_usd` 而忽略參數裡的 `unrealized_pnl_usd`，會導致手上已有 -3R 浮虧未砍時依然通過檢查繼續開新倉！必須改為 `(realized_pnl_usd + unrealized_pnl_usd) <= limit`。"
+      }
+    }
+  ]
+}

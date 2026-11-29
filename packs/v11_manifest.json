@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 3,
+  "packVersion": "2026.11.28-v11.3",
+  "packs": {
+    "g1": "g1_meta.json",
+    "g2": "g2_rules.json",
+    "g3": "g3_intel.json",
+    "g4": "g4_sessions.json",
+    "g5": "g5_audit.json",
+    "liveDays": "live_days.json",
+    "booksExam": "books_exam.json"
+  },
+  "counts": {
+    "g1Dossiers": 18,
+    "g2Scenarios": 14,
+    "g3Missions": 14,
+    "g4RealSessions": 20,
+    "g5Specs": 4,
+    "g5Codes": 4,
+    "liveDays": 4,
+    "bookExamGates": 7,
+    "bookExamQuestions": 140
+  }
+}

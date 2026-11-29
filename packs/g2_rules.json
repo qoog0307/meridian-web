@@ -1,0 +1,971 @@
+{
+  "packVersion": "2026.11.28-v11",
+  "scenarios": [
+    {
+      "id": "g2-ob-01",
+      "mode": "orderbook",
+      "stage": 1,
+      "level": 1,
+      "title": "委託實驗 01｜流動性薄盤口追價建倉（進場單）",
+      "intent": "entry_long",
+      "intentLabel": "🟢 進場建倉單（買進 600 股）",
+      "ssr": false,
+      "shares": 600,
+      "riskUsd": 60,
+      "stopPrice": 11.7,
+      "brief": "一檔活躍中小型股出現承壓結構，你想買進 600 股建立多單（失效線 $11.70，1R = $60）。目前最佳買價 $11.98、最佳賣價 $12.04（點差 $0.06），且賣盤各檔掛單量偏薄。",
+      "book": {
+        "asks": [
+          [
+            12.32,
+            400
+          ],
+          [
+            12.22,
+            250
+          ],
+          [
+            12.14,
+            200
+          ],
+          [
+            12.09,
+            150
+          ],
+          [
+            12.04,
+            150
+          ]
+        ],
+        "bids": [
+          [
+            11.98,
+            200
+          ],
+          [
+            11.93,
+            250
+          ],
+          [
+            11.88,
+            300
+          ],
+          [
+            11.82,
+            350
+          ],
+          [
+            11.75,
+            400
+          ]
+        ]
+      },
+      "defaultLimit": 12.06,
+      "defaultStop": 12.05,
+      "nextTick": {
+        "type": "normal_thin",
+        "gapTo": null
+      },
+      "allowedOrderTypes": [
+        "market",
+        "limit",
+        "stop_limit"
+      ],
+      "bestOrderType": "limit",
+      "goodLimitRange": [
+        12.02,
+        12.1
+      ],
+      "proDebrief": "進場建倉的第一鐵律是「控成本，寧可少買或漏單，也絕不在薄盤口直接送 Market 掃穿三檔」。此盤口賣一 $12.04 僅 150 股、賣二 $12.09 僅 150 股、賣三 $12.14 僅 200 股、賣四 $12.22——下 600 股 Market 單會直接掃到 $12.22，均價衝上 $12.12，光進場滑價就多送掉 $48（直接蒸發 0.80R！）。改掛 $12.04～$12.09 Limit 單鎖死成本上限才是專業做法。",
+      "beginnerNote": "把盤口想成菜市場攤位：第 1 攤只有 150 顆賣 $12.04、第 2 攤賣 $12.09……市價單等於大喊「不管多少錢我全包 600 顆」，後面攤販直接加價賣你！",
+      "officialUrl": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+    },
+    {
+      "id": "g2-ob-02",
+      "mode": "orderbook",
+      "stage": 1,
+      "level": 1,
+      "title": "委託實驗 02｜跌破失效線逃命止損（止損單遇急殺跳空）",
+      "intent": "stop_long",
+      "intentLabel": "🔴 逃命止損單（平倉賣出 200 股多單）",
+      "ssr": false,
+      "shares": 200,
+      "riskUsd": 60,
+      "stopPrice": 30.0,
+      "brief": "你持有 200 股多單（進場 $30.30，結構失效線 $30.00，1R = $60）。現在價格在 $30.12 搖搖欲墜，盤面突發大賣壓即將向下跳空貫穿 $30.00！你要預先掛出「觸及 $30.00 時的保護性止損單」。",
+      "book": {
+        "asks": [
+          [
+            30.22,
+            600
+          ],
+          [
+            30.19,
+            500
+          ],
+          [
+            30.16,
+            400
+          ],
+          [
+            30.14,
+            500
+          ],
+          [
+            30.13,
+            400
+          ]
+        ],
+        "bids": [
+          [
+            30.11,
+            300
+          ],
+          [
+            30.05,
+            250
+          ],
+          [
+            29.92,
+            200
+          ],
+          [
+            29.75,
+            400
+          ],
+          [
+            29.55,
+            600
+          ]
+        ]
+      },
+      "defaultLimit": 29.99,
+      "defaultStop": 30.0,
+      "nextTick": {
+        "type": "gap_down_stop",
+        "gapTo": 29.72,
+        "postDrop": 28.4
+      },
+      "allowedOrderTypes": [
+        "stop_market",
+        "stop_limit",
+        "limit"
+      ],
+      "bestOrderType": "stop_market",
+      "goodLimitRange": [
+        29.4,
+        29.7
+      ],
+      "proDebrief": "止損逃命單的最高原則與進場完全相反：「寧可多吃 $0.25 滑價立刻截斷風險，也絕不可為了省滑價而漏單變深套！」此情境下一秒直接跳空砸到 $29.72 並續殺至 $28.40：若掛 $30.00 觸發／$29.99 限價的 Stop-Limit，瞬間完全無法成交，眼睜睜看著 -1R 惡化成 -6.3R（-$380）；改用 Stop Market 雖在 $29.72 成交小幅滑價（-1.93R），但成功保住帳戶逃命！",
+      "beginnerNote": "火災逃生時你不會嫌樓梯太滑而留在火場裡等電梯——進場用 Limit 省錢，但正規盤逃命停損優先確保「一定走得掉」（Stop Market）。",
+      "officialUrl": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_stoporders"
+    },
+    {
+      "id": "g2-ob-03",
+      "mode": "orderbook",
+      "stage": 1,
+      "level": 1,
+      "title": "委託實驗 03｜高流動性權值股盤中平倉（點差極窄）",
+      "intent": "exit_long",
+      "intentLabel": "⚡ 動能衰退主動平倉（賣出 150 股）",
+      "ssr": false,
+      "shares": 150,
+      "riskUsd": 60,
+      "stopPrice": 184.5,
+      "brief": "你持有高流動性大型權值股 150 股（進場 $184.90，目前浮盈約 +1.3R）。高檔出現放量長上影滯漲，決定立刻主動鎖定獲利離場；觀察買一 $185.42 掛量高達 3,200 股、點差僅 $0.01。",
+      "book": {
+        "asks": [
+          [
+            185.47,
+            2400
+          ],
+          [
+            185.46,
+            2800
+          ],
+          [
+            185.45,
+            3100
+          ],
+          [
+            185.44,
+            2900
+          ],
+          [
+            185.43,
+            3500
+          ]
+        ],
+        "bids": [
+          [
+            185.42,
+            3200
+          ],
+          [
+            185.41,
+            2900
+          ],
+          [
+            185.4,
+            3400
+          ],
+          [
+            185.39,
+            2600
+          ],
+          [
+            185.38,
+            3000
+          ]
+        ]
+      },
+      "defaultLimit": 185.42,
+      "defaultStop": 185.4,
+      "nextTick": {
+        "type": "thick_liquid",
+        "gapTo": null
+      },
+      "allowedOrderTypes": [
+        "market",
+        "limit",
+        "stop_limit"
+      ],
+      "bestOrderType": "limit_or_market",
+      "goodLimitRange": [
+        185.41,
+        185.43
+      ],
+      "proDebrief": "在點差僅 $0.01、買一深度 3,200 股的頂級權值股賣 150 股，你的賣量不到買一的 5%！無論掛買一價 $185.42 的可成交限價單（Marketable Limit）或直接市價賣出，都能全數在 $185.42 幾乎零滑價乾淨出場；反而是貪心地掛高在 $185.46 等排隊，最容易錯過動能轉弱瞬間被倒殺回吐。",
+      "beginnerNote": "不要死背「市價一定壞、限價一定好」——先看盤口厚度！買一有 3,200 股而你只賣 150 股，點差 1 美分幾乎零滑價；但掛買一價的可成交 Limit 還能順便防極端瞬間抽單。",
+      "officialUrl": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+    },
+    {
+      "id": "g2-ob-04",
+      "mode": "orderbook",
+      "stage": 2,
+      "level": 2,
+      "title": "委託實驗 04｜盤前延伸時段進場陷阱（無市價單保護）",
+      "intent": "entry_long",
+      "intentLabel": "🌅 盤前 08:20 ET 進場建倉（買進 200 股）",
+      "ssr": false,
+      "shares": 200,
+      "riskUsd": 50,
+      "stopPrice": 24.4,
+      "brief": "美東 08:20 盤前延伸交易時段，財報股量能稀薄、點差高達 $0.18（買一 $24.62 / 賣一 $24.80）。你打算嘗試 200 股（若不符成本應嚴控限價）。",
+      "book": {
+        "asks": [
+          [
+            25.3,
+            100
+          ],
+          [
+            25.15,
+            100
+          ],
+          [
+            25.02,
+            100
+          ],
+          [
+            24.92,
+            100
+          ],
+          [
+            24.8,
+            100
+          ]
+        ],
+        "bids": [
+          [
+            24.62,
+            100
+          ],
+          [
+            24.5,
+            100
+          ],
+          [
+            24.38,
+            150
+          ],
+          [
+            24.2,
+            200
+          ],
+          [
+            24.0,
+            200
+          ]
+        ]
+      },
+      "defaultLimit": 24.8,
+      "defaultStop": 24.85,
+      "nextTick": {
+        "type": "premarket_only_limit",
+        "gapTo": null
+      },
+      "allowedOrderTypes": [
+        "market",
+        "limit",
+        "stop_market"
+      ],
+      "bestOrderType": "limit",
+      "goodLimitRange": [
+        24.65,
+        24.82
+      ],
+      "proDebrief": "美股盤前與盤後延伸時段（Extended Hours）多數主流券商根本「禁止 Market 單與標準 Stop Market 單」，只接受 Limit 單！就算少數平台允許轉市價，在 100 股一檔的空洞盤口買 200 股也會掃上 $24.92、光點差＋滑價就吃掉超過半個 1R。延伸時段鐵律：一律 Limit 單、且優先問自己「為何不等 09:30 正規盤流動性補齊？」",
+      "beginnerNote": "盤前就像深夜便利商店架上只剩 1 瓶水，美股規定盤前盤後原則上「只能用 Limit 單」，防止你一按市價買到天價。",
+      "officialUrl": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_afterhours"
+    },
+    {
+      "id": "g2-ob-05",
+      "mode": "orderbook",
+      "stage": 3,
+      "level": 2,
+      "title": "委託實驗 05｜SSR 啟動當日放空執行（Uptick 賣一排隊）",
+      "intent": "entry_short",
+      "intentLabel": "📉 SSR 啟動中放空建倉（賣空 300 股）",
+      "ssr": true,
+      "shares": 300,
+      "riskUsd": 60,
+      "stopPrice": 18.45,
+      "brief": "標的盤中已跌破昨收 -10.4%，交易所正式觸發 SEC Rule 201（SSR 賣空限制）。目前買一 $18.10 / 賣一 $18.14，結構破位你想放空 300 股。",
+      "book": {
+        "asks": [
+          [
+            18.24,
+            500
+          ],
+          [
+            18.21,
+            400
+          ],
+          [
+            18.18,
+            400
+          ],
+          [
+            18.16,
+            350
+          ],
+          [
+            18.14,
+            400
+          ]
+        ],
+        "bids": [
+          [
+            18.1,
+            450
+          ],
+          [
+            18.07,
+            400
+          ],
+          [
+            18.04,
+            350
+          ],
+          [
+            18.0,
+            500
+          ],
+          [
+            17.95,
+            600
+          ]
+        ]
+      },
+      "defaultLimit": 18.14,
+      "defaultStop": 18.08,
+      "nextTick": {
+        "type": "ssr_uptick",
+        "gapTo": null
+      },
+      "allowedOrderTypes": [
+        "market",
+        "limit",
+        "stop_market"
+      ],
+      "bestOrderType": "limit",
+      "goodLimitRange": [
+        18.11,
+        18.16
+      ],
+      "proDebrief": "SEC Rule 201（SSR）生效後，賣空單嚴禁主動砸穿全國最佳買價（NBB = $18.10）！你只能掛高於買一價（$18.11 以上，實務掛賣一 $18.14）的 Limit 空單「被動排隊等買家自己打上來」。若直接丟 Market 空單或低於 $18.10 的限價空單，交易所不是直接拒單，就是被迫排在賣一上檔等成交——若價格一路直墜，你會眼睜睜看它跌下去卻完全排不到空單！",
+      "beginnerNote": "SSR 啟動時，做空的人不能直接「往買家臉上砸盤」，只能站在「賣家隊伍裡舉牌等買家自己走過來買」，所以追殺跌停式下挫常根本排不到單。",
+      "officialUrl": "https://www.sec.gov/divisions/marketreg/rule201faq.htm"
+    },
+    {
+      "id": "g2-ob-06",
+      "mode": "orderbook",
+      "stage": 3,
+      "level": 3,
+      "title": "委託實驗 06｜做空遭軋空逃命回補（Buy-to-Cover 止損）",
+      "intent": "stop_short",
+      "intentLabel": "🚨 空單遭軋空止損回補（買回 300 股）",
+      "ssr": true,
+      "shares": 300,
+      "riskUsd": 60,
+      "stopPrice": 15.0,
+      "brief": "你放空 300 股（成本 $14.80，上方結構失效線 $15.00，1R = $60）。即使處於 SSR，注意：空單「回補買進（Buy-to-Cover）」不受 SSR 限制！此刻突發軋空大單拉抬即將衝破 $15.00。",
+      "book": {
+        "asks": [
+          [
+            15.55,
+            500
+          ],
+          [
+            15.32,
+            400
+          ],
+          [
+            15.16,
+            250
+          ],
+          [
+            15.04,
+            200
+          ],
+          [
+            14.95,
+            300
+          ]
+        ],
+        "bids": [
+          [
+            14.92,
+            400
+          ],
+          [
+            14.88,
+            350
+          ],
+          [
+            14.84,
+            300
+          ],
+          [
+            14.8,
+            500
+          ],
+          [
+            14.75,
+            400
+          ]
+        ]
+      },
+      "defaultLimit": 15.01,
+      "defaultStop": 15.0,
+      "nextTick": {
+        "type": "gap_up_squeeze",
+        "gapTo": 15.22,
+        "postSurge": 17.1
+      },
+      "allowedOrderTypes": [
+        "stop_market",
+        "stop_limit",
+        "limit"
+      ],
+      "bestOrderType": "stop_market",
+      "goodLimitRange": [
+        15.25,
+        15.6
+      ],
+      "proDebrief": "軋空（Short Squeeze）是美股最致命的不對稱風險：上方虧損無上限！此情境瞬間從 $14.95 跳空軋穿至 $15.22 並一路拉到 $17.10：若掛 $15.00/$15.01 的緊限價 Stop-Limit，立刻漏單被軋到 -$690（-11.5R）爆倉；用 Stop Market 雖滑價成交在 $15.22（-$126 = -2.1R），卻救了整個帳戶一命！",
+      "beginnerNote": "做空虧損沒有地板——被軋空時如果為了省 20 美分滑價而設太緊的 Stop-Limit 漏單，可能 3 分鐘內虧掉半個帳戶。",
+      "officialUrl": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/ib_stoporders"
+    },
+    {
+      "id": "g2-ob-07",
+      "mode": "orderbook",
+      "stage": 4,
+      "level": 3,
+      "title": "委託實驗 07｜寬限價 Stop-Limit 進場突破單（防假突破追太高）",
+      "intent": "entry_long",
+      "intentLabel": "🎯 條件觸發突破建倉（買進 250 股）",
+      "ssr": false,
+      "shares": 250,
+      "riskUsd": 50,
+      "stopPrice": 49.8,
+      "brief": "你規劃「唯有突破 $50.00 關鍵承壓位才進場買 250 股」，但極度防範突破瞬間暴衝到 $50.35 讓你追在無效高點（若衝超過 $50.08 寧可放棄這筆交易！）。目前價格 $49.92。",
+      "book": {
+        "asks": [
+          [
+            50.4,
+            400
+          ],
+          [
+            50.28,
+            300
+          ],
+          [
+            50.15,
+            250
+          ],
+          [
+            50.05,
+            300
+          ],
+          [
+            49.94,
+            400
+          ]
+        ],
+        "bids": [
+          [
+            49.92,
+            450
+          ],
+          [
+            49.88,
+            400
+          ],
+          [
+            49.84,
+            350
+          ],
+          [
+            49.8,
+            500
+          ],
+          [
+            49.75,
+            400
+          ]
+        ]
+      },
+      "defaultLimit": 50.08,
+      "defaultStop": 50.0,
+      "nextTick": {
+        "type": "spike_breakout",
+        "gapTo": 50.26
+      },
+      "allowedOrderTypes": [
+        "stop_market",
+        "stop_limit",
+        "market"
+      ],
+      "bestOrderType": "stop_limit",
+      "goodLimitRange": [
+        50.04,
+        50.12
+      ],
+      "proDebrief": "這正是 `Stop-Limit` 在美股實盤裡最正確的用途：**「進場條件單（防追高）」**，而不是拿來當緊限價逃命止損！突破瞬間跳到 $50.26 時，Stop Market 會直接幫你買在 $50.26（原本 $0.20 止損距離瞬間暴增成 $0.46，風險超標 2.3 倍）；而設定 $50.00 觸發／$50.08 上限的 Stop-Limit 會自動幫你擋掉這筆過貴的追高單！",
+      "beginnerNote": "一句口訣記一輩子：Stop-Limit 適合用來「進場防買貴（沒買到拉倒）」，絕不適合緊貼著用來「逃命防滑價（漏單會出人命）」。",
+      "officialUrl": "https://www.finra.org/investors/insights/order-types"
+    },
+    {
+      "id": "g2-ac-01",
+      "mode": "account",
+      "stage": 1,
+      "level": 1,
+      "title": "帳戶沙盒 01｜$3,000 現金帳戶的 T+1 交割與 GFV 陷阱",
+      "params": [
+        {
+          "cash": 3000,
+          "trade1": 2400,
+          "trade2": 2400
+        },
+        {
+          "cash": 4000,
+          "trade1": 3200,
+          "trade2": 3200
+        },
+        {
+          "cash": 5000,
+          "trade1": 4000,
+          "trade2": 4000
+        }
+      ],
+      "briefTemplate": "你開了一個 **${{cash}} 現金帳戶（Cash Account，適用美股 T+1 交割）**。今天 09:40 你用 ${{trade1}} 買進 A 股，10:10 獲利賣出全部 A 股。接著 11:00 你想再用剛剛收回的未交割資金 ${{trade2}} 買進 B 股，並在 **今天 13:30 當沖賣出 B 股**。",
+      "setupOptions": [
+        {
+          "id": "cash_all_in",
+          "label": "直接用現金帳戶照常買進 B 股並當日賣出（反正剛賣完有錢）"
+        },
+        {
+          "id": "cash_split_budget",
+          "label": "嚴守當日已交割現金上限：只動用剩餘已交割餘額（不重複動用未交割資金當日賣出）"
+        },
+        {
+          "id": "dual_cash",
+          "label": "把錢拆成兩個現金帳戶，但仍各自全倉當日反覆買賣"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "完全合規安全，T+1 時代現金帳戶可以無限次全倉當沖"
+        },
+        {
+          "id": "gfv_lock",
+          "label": "觸發 Good Faith Violation（GFV 誠信違規），累積 3 次遭鎖定 90 天僅能用已交割現金"
+        },
+        {
+          "id": "pdt_block",
+          "label": "現金帳戶會觸發 PDT（融資日內交易者）$25,000 門檻封鎖"
+        }
+      ],
+      "correctSetup": "cash_split_budget",
+      "correctRisk": "gfv_lock",
+      "bars": {
+        "settledPct": 20,
+        "unsettledPct": 80,
+        "marginPct": 0,
+        "stressNote": "10:10 賣出 A 股的資金要等到 **T+1（次一交易日）** 才算正式交割！若 11:00 用這筆未交割款買進 B 股又在「B 股資金交割前（當日 13:30）」賣出，立刻記 1 次 GFV！12 個月內累積 3 次，帳戶直接鎖定 90 天。"
+      },
+      "proDebrief": "現金帳戶確實「不受」舊制或新制融資保證金 PDT 限制，但絕對不是無限全倉當沖！你的每日總買進額度封頂於「開盤時的已交割現金（Settled Cash）」。想在 ${{cash}} 現金帳戶一天做 3 筆當沖，每筆倉位最多只能切開不重複動用（例如每次最多用 1/3 資金），明天（T+1）全部交割後才能再循環！",
+      "officialUrl": "https://www.finra.org/investors/insights/understanding-settlement-cycles"
+    },
+    {
+      "id": "g2-ac-02",
+      "mode": "account",
+      "stage": 2,
+      "level": 1,
+      "title": "帳戶沙盒 02｜小資金做空門檻與 $2,000 基本融資紅線",
+      "params": [
+        {
+          "cash": 1600,
+          "shortVal": 1200
+        },
+        {
+          "cash": 1850,
+          "shortVal": 1500
+        }
+      ],
+      "briefTemplate": "你目前僅先匯入 **${{cash}}** 準備體驗美股實盤，並且想開通**放空功能（Short Selling）**與 4 倍日內購買力，計畫放空約 ${{shortVal}} 的大型權值股。",
+      "setupOptions": [
+        {
+          "id": "cash_short",
+          "label": "先開現金帳戶直接放空，避開融資最低門檻"
+        },
+        {
+          "id": "margin_under_2k",
+          "label": "直接用 ${{cash}} 開融資帳戶放空，反正 2026 FINRA 26-10 已廢除 $25,000 PDT"
+        },
+        {
+          "id": "meet_2k_first",
+          "label": "現金帳戶不可放空且融資最低法定門檻為 $2,000；須先維持純多單現金練習或補足至 $2,000+ 並核對券商內規"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "2026 新制實施後，任何本金都能自由開融資放空"
+        },
+        {
+          "id": "floor_2k",
+          "label": "現金帳戶禁止借券放空，且 FINRA 規則 4210 的 $2,000 基本融資最低淨值門檻依然存在"
+        },
+        {
+          "id": "gfv_only",
+          "label": "只需注意 T+1 GFV 違規即可放空"
+        }
+      ],
+      "correctSetup": "meet_2k_first",
+      "correctRisk": "floor_2k",
+      "bars": {
+        "settledPct": 100,
+        "unsettledPct": 0,
+        "marginPct": 0,
+        "stressNote": "關鍵法規誤區：2026 FINRA 26-10 廢除的是舊制 $25,000 PDT 數次數門檻，**但 FINRA 4210 規定的 $2,000 基本融資最低淨值門檻仍然有效**！低於 $2,000 無法動用融資借券放空。"
+      },
+      "proDebrief": "美股放空本質上是「向券商借股票來賣」，法律上只能在融資帳戶（Margin Account）進行；而融資帳戶最低法定門檻是 $2,000（實務上建議至少 $2,500～$3,000 以上，避免一虧損就跌破 $2,000 被鎖死融資功能）。",
+      "officialUrl": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
+    },
+    {
+      "id": "g2-ac-03",
+      "mode": "account",
+      "stage": 3,
+      "level": 2,
+      "title": "帳戶沙盒 03｜2026 FINRA 26-10 過渡期：不可假設所有券商已同步放寬",
+      "params": [
+        {
+          "cash": 8000,
+          "tradesPerWeek": 6
+        },
+        {
+          "cash": 12000,
+          "tradesPerWeek": 8
+        }
+      ],
+      "briefTemplate": "現在是 2026 年底（FINRA Regulatory Notice 26-10 已於 2026/06/04 生效，各券商享有 **18 個月過渡期至 2027/10/20**）。你預計用 **${{cash}}** 開融資帳戶，每週執行約 {{tradesPerWeek}} 筆日內當沖（含多空）。",
+      "setupOptions": [
+        {
+          "id": "assume_all_open",
+          "label": "既然 FINRA 26-10 已生效，隨便開哪家美國券商都不會再有 $25,000 限制，直接全頻率開沖"
+        },
+        {
+          "id": "verify_broker_house",
+          "label": "開戶前逐家向券商客服／條款書核對「是否已上線日內保證金新制」及個別屋主內規（House Rules），確認前預留現金/過渡備案"
+        },
+        {
+          "id": "use_subbroker",
+          "label": "改用台灣複委託即可直接做空並享 4 倍美股日內保證金"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "法律生效當日全美所有券商強制同步零門檻"
+        },
+        {
+          "id": "house_rule_trap",
+          "label": "券商在 2027/10/20 過渡期內仍可沿用舊制，且永遠有權維持比 FINRA 更嚴格的 House Margin 內規"
+        },
+        {
+          "id": "no_short_2610",
+          "label": "FINRA 26-10 同時全面禁止散戶放空美股"
+        }
+      ],
+      "correctSetup": "verify_broker_house",
+      "correctRisk": "house_rule_trap",
+      "bars": {
+        "settledPct": 45,
+        "unsettledPct": 0,
+        "marginPct": 55,
+        "stressNote": "FINRA 26-10 雖已改採「日內保證金標準」取代死板的 $25,000／5 日 4 次規則，但① 券商有至 2027/10/20 的系統過渡期；② 券商隨時可依自家風控設定更高的最低淨值或維持保證金（House Requirements）。"
+      },
+      "proDebrief": "實務開戶鐵律：法規鬆綁只是「監管地板」，券商永遠可以設更高的「屋主天花板（House Rules）」。匯款前務必拿到目標券商的書面日內保證金與做空細則，絕不憑新聞標題就衝進去開倉。",
+      "officialUrl": "https://www.finra.org/rules-guidance/notices/26-10"
+    },
+    {
+      "id": "g2-ac-04",
+      "mode": "account",
+      "stage": 3,
+      "level": 2,
+      "title": "帳戶沙盒 04｜跨券商對沖幻覺：妖股軋空 +50% 強平壓力測試",
+      "params": [
+        {
+          "capA": 6000,
+          "capB": 6000,
+          "posVal": 9000
+        },
+        {
+          "capA": 8000,
+          "capB": 8000,
+          "posVal": 12000
+        }
+      ],
+      "briefTemplate": "你打算做一組「半導體強弱配對對沖」：在**券商 A（淨值 ${{capA}}）做多強勢股 ${{posVal}}**，同時在**券商 B（淨值 ${{capB}}）做空弱勢同業 ${{posVal}}**。盤中產業突發利多，兩檔同步暴漲 +50%（券商 A 浮盈 +$4,500/+6,000，券商 B 空單浮虧 -$4,500/-$6,000）！",
+      "setupOptions": [
+        {
+          "id": "split_brokers_hedge",
+          "label": "分放 A、B 兩家券商沒關係，因為整體資產淨盈虧接近 0，兩邊都不會被強平"
+        },
+        {
+          "id": "same_margin_hedge",
+          "label": "配對／對沖部位必須放在「同一家融資帳戶」，由單一帳戶合併計算總淨值與維持保證金；跨券商只用於備援或借券池互補"
+        },
+        {
+          "id": "cash_hedge",
+          "label": "用兩個現金帳戶分開做多空最安全"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "兩家券商會透過結算所自動幫你互抵保證金"
+        },
+        {
+          "id": "cross_broker_buyin",
+          "label": "跨券商保證金完全獨立不互抵！券商 B 淨值暴跌穿破維持保證金線，會直接強制平倉（Buy-in）空單，留下單邊裸多曝險"
+        },
+        {
+          "id": "gfv_only",
+          "label": "只會觸發 T+1 交割延遲，不會被強平"
+        }
+      ],
+      "correctSetup": "same_margin_hedge",
+      "correctRisk": "cross_broker_buyin",
+      "bars": {
+        "settledPct": 15,
+        "unsettledPct": 0,
+        "marginPct": 85,
+        "stressNote": "殘酷算術：當空單標的漲 +50%，券商 B 空單市值膨脹到 1.5 倍、帳面淨值瞬間剩不到原本 25%，遠低於空單至少 30%～50% 維持保證金要求——券商 B 根本不管你在 A 賺了多少，盤中直接市價強平你的空單！"
+      },
+      "proDebrief": "雙券商的真正價值是「備援（主券商當機時防失聯）、不同借券池（Locate 資源互補）、以及不同策略資金物理隔離」，**絕不是把同一組對沖拆在兩家券商！** 同組對沖一定放在同一融資帳戶。",
+      "officialUrl": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
+    },
+    {
+      "id": "g2-ac-05",
+      "mode": "account",
+      "stage": 3,
+      "level": 2,
+      "title": "帳戶沙盒 05｜高費率 HTB 借券成本與盤中強迫召回（Recall）",
+      "params": [
+        {
+          "price": 6.0,
+          "shares": 1000,
+          "locateFee": 36,
+          "riskUsd": 60
+        },
+        {
+          "price": 8.0,
+          "shares": 800,
+          "locateFee": 42,
+          "riskUsd": 60
+        }
+      ],
+      "briefTemplate": "一檔小型題材股出現破位訊號（股價 ${{price}}，規劃放空 {{shares}} 股，單筆風險 1R = ${{riskUsd}}）。但開盤前系統顯示屬 **HTB（難借券）**，光拿券（Locate Fee）一次性成本就要 **${{locateFee}}**，且預期滑價與點差再吃掉約 $18。",
+      "setupOptions": [
+        {
+          "id": "short_anyway",
+          "label": "照常拿券放空，只要方向看對賺 1.5R 還是有賺"
+        },
+        {
+          "id": "pass_friction_kill",
+          "label": "直接放棄這筆放空（PASS）！事前固定摩擦成本已高達 0.9R，結構性負期望值不值得出手"
+        },
+        {
+          "id": "double_size",
+          "label": "把空單放大成兩倍攤薄 Locate 費用"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "日內當沖平倉就完全免收 Locate 費"
+        },
+        {
+          "id": "friction_eats_edge",
+          "label": "Locate 費＋寬點差一進場就先扣近 0.9R（不管輸贏先虧），贏變小贏、輸變 -1.9R，徹底摧毀期望值"
+        },
+        {
+          "id": "pdt_only",
+          "label": "只影響隔夜利息，不影響當沖期望值"
+        }
+      ],
+      "correctSetup": "pass_friction_kill",
+      "correctRisk": "friction_eats_edge",
+      "bars": {
+        "settledPct": 35,
+        "unsettledPct": 0,
+        "marginPct": 65,
+        "stressNote": "算給你看：1R = $60，但你還沒進場就先付掉 $36～$42 Locate 費＋$18 點差滑價 ≈ $54～$60！等於你每筆交易是從「-0.9R 起跑」，停損實虧將近 -2R、賺 +1.5R 扣完只剩 +0.6R，長期必虧！"
+      },
+      "proDebrief": "散戶做空最常死在「忽略 Locate 費用與隱形摩擦」。專業空頭在點借券按鈕前一定先算 `(Locate費 + 預期點差滑價) ÷ 1R`：只要摩擦就吃掉 > 25% 的 1R，直接 PASS 換流動性更好的 ETB 標的！",
+      "officialUrl": "https://www.sec.gov/investor/pubs/regsho.htm"
+    },
+    {
+      "id": "g2-ac-06",
+      "mode": "account",
+      "stage": 4,
+      "level": 3,
+      "title": "帳戶沙盒 06｜小資金價格帶選擇摩擦（$3,500 本金打 $260 高價股）",
+      "params": [
+        {
+          "cash": 3500,
+          "riskUsd": 35,
+          "stockPrice": 260,
+          "stopDist": 3.5
+        },
+        {
+          "cash": 4000,
+          "riskUsd": 40,
+          "stockPrice": 320,
+          "stopDist": 4.2
+        }
+      ],
+      "briefTemplate": "你剛進入極小倉真倉過渡期（本金 **${{cash}}**，嚴格設定 **1R = ${{riskUsd}}**）。你看到一檔 **${{stockPrice}} 高價權值股** 出現 5 分 K 承壓結構，失效線距離為 ${{stopDist}}，點差約 $0.12。",
+      "setupOptions": [
+        {
+          "id": "force_high_price",
+          "label": "硬打高價股，為了好分批出場把股數加到 20 股（把風險拉高到 2R）"
+        },
+        {
+          "id": "fit_price_band",
+          "label": "嚴守 1R 只買 9 股（放棄分批）或直接優先篩選 $15～$80 價格帶高流動性股，讓 1R 倉位具合理股數彈性且不爆購買力"
+        },
+        {
+          "id": "jump_penny",
+          "label": "為了買很多股數，乾脆全部改去打 $1.50 的低價仙股"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "本金大小完全不影響選股價格帶"
+        },
+        {
+          "id": "size_friction",
+          "label": "高價股在極小 1R 下最多僅能買 9 股（耗用 67% 本金且無法分批）；若為了多買股數而放大風險或轉戰 $1 仙股，都會破壞風控與流動性"
+        },
+        {
+          "id": "gfv_only",
+          "label": "只會有手續費變高的問題"
+        }
+      ],
+      "correctSetup": "fit_price_band",
+      "correctRisk": "size_friction",
+      "bars": {
+        "settledPct": 33,
+        "unsettledPct": 0,
+        "marginPct": 67,
+        "stressNote": "小資金算術：$35 ÷ ($3.50+$0.12) = 9 股，9 股 × $260 = $2,340（單筆吃掉 67% 本金，卻只能買個位數股數）。反觀選 $30～$70 高流動性股，同一個 1R=$35 可買 60～100 股，控管精準度天差地別！"
+      },
+      "proDebrief": "選股價格帶必須與你的帳戶規模與 1R 綁定！切忌兩個極端：① 本金小卻硬衝高價股還為了湊股數偷放大 1R；② 為了追求「買很多股的爽感」跑去打點差寬、滿地 424B5 稀釋地雷的 $1～$3 仙股。",
+      "officialUrl": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/microcap-stock-basics"
+    },
+    {
+      "id": "g2-ac-07",
+      "mode": "account",
+      "stage": 4,
+      "level": 3,
+      "title": "帳戶沙盒 07｜雙券商正確隔離設計＋單日風控額度分配",
+      "params": [
+        {
+          "totalCap": 20000,
+          "dailyMaxR": 2,
+          "oneR": 100
+        },
+        {
+          "totalCap": 30000,
+          "dailyMaxR": 2,
+          "oneR": 150
+        }
+      ],
+      "briefTemplate": "你進入實盤階段後累計資金達 **${{totalCap}}**，準備同時運行「主動日內裁量（主力）」與「獨立備援／不同借券池」，設定**全帳戶單日總虧損 Kill Switch = -{{dailyMaxR}}R（-${{oneR}} × 2）**。今天主力券商 A 已經連虧兩筆達到 -2R。",
+      "setupOptions": [
+        {
+          "id": "switch_b_revenge",
+          "label": "既然券商 A 已經觸發 -2R 鎖機，立刻切換去券商 B 再開兩筆把今天的虧損賺回來"
+        },
+        {
+          "id": "global_kill_switch",
+          "label": "將單日 -2R Kill Switch 綁定在「全人／全帳戶總淨值」——券商 A 觸及即代表今日全盤收工，嚴禁換券商 B 繞過風控翻本"
+        },
+        {
+          "id": "hedge_across_ab",
+          "label": "在券商 A 留住虧損多單，改去券商 B 放空同檔股票「鎖倉」"
+        }
+      ],
+      "riskOptions": [
+        {
+          "id": "safe",
+          "label": "分開兩家券商就是為了讓 A 爆掉時還能用 B 翻本"
+        },
+        {
+          "id": "bypass_kill_switch",
+          "label": "拿雙券商繞過單日 Kill Switch 是最常見的 Tilt 爆倉途徑——風控鎖保護的是「今天的你」，不是單一券商帳號"
+        },
+        {
+          "id": "ssr_only",
+          "label": "只會觸發 SSR 限制"
+        }
+      ],
+      "correctSetup": "global_kill_switch",
+      "correctRisk": "bypass_kill_switch",
+      "bars": {
+        "settledPct": 60,
+        "unsettledPct": 0,
+        "marginPct": 40,
+        "stressNote": "雙券商雙面刃：設計得好是「當機備援＋借券互補」；設計得壞會變成「報復交易的後門」！永遠記住：Kill Switch 是鎖住處於 Tilt 邊緣的大腦，不是鎖住單一券商。"
+      },
+      "proDebrief": "任何雙券商架構都必須寫死一條總憲法：當日合併虧損達 -2R 時，全帳戶立刻停止開新倉（且絕不在 A 留虧損多單去 B 開空單假鎖倉，那只是多付雙倍摩擦與借券費的鴕鳥行為）。",
+      "officialUrl": "https://www.finra.org/investors/investing/investing-basics/risk"
+    }
+  ]
+}

@@ -1,0 +1,3509 @@
+{
+  "packVersion": "2026.11.28-v10",
+  "tier": 3,
+  "cases": [
+    {
+      "id": "v10-l3-scr-multi-pick1",
+      "difficulty": 3,
+      "domain": "screen",
+      "quadrants": [
+        "catalyst",
+        "sec_dilution",
+        "sizing_1r"
+      ],
+      "conceptId": "multi-ticker-premarket-triage",
+      "twinId": "v10-l3-scr-multi-allpass",
+      "stageReq": 3,
+      "lessonQid": "q22",
+      "fatalOnWrong": true,
+      "errorCause": "missed_pull",
+      "neutralTitle": "盤前掃描｜09:05 ET 三檔異動股同步對決",
+      "revealTitle": "盤前 3 選 1：查核 EDGAR 與空間後唯一合規標的（雙胞胎 A）",
+      "etClock": "09:05 ET",
+      "sessionRegime": "開盤前 25 分鐘主清單定案窗",
+      "scanProtocol": "premarket",
+      "panels": {
+        "multiQuotes": [
+          {
+            "id": "A",
+            "ticker": "ACRX",
+            "price": 19.6,
+            "gap": "+21.0%",
+            "rvol": "7.2x",
+            "preVol": "6.5M",
+            "spread": "$0.11 (0.56%)",
+            "vwap": 19.1,
+            "float": "12M",
+            "levels": "PMH $20.10 / PDH $16.40",
+            "note": "生技新藥二期臨床數據摘要發布"
+          },
+          {
+            "id": "B",
+            "ticker": "DYNX",
+            "price": 86.4,
+            "gap": "+6.4%",
+            "rvol": "4.6x",
+            "preVol": "3.8M",
+            "spread": "$0.04 (0.05%)",
+            "vwap": 85.75,
+            "float": "185M",
+            "levels": "PMH $87.10 / 日線壓力 $94.50",
+            "note": "Form 8-K 季報 ARR 年增 36% 並上調全年指引"
+          },
+          {
+            "id": "C",
+            "ticker": "RIVX",
+            "price": 41.85,
+            "gap": "+5.1%",
+            "rvol": "3.1x",
+            "preVol": "1.1M",
+            "spread": "$0.16 (0.38%)",
+            "vwap": 41.4,
+            "float": "64M",
+            "levels": "PDH $42.10 日線巨量套牢牆",
+            "note": "券商報告上調評等至買進並調高目標價"
+          }
+        ],
+        "vault": {
+          "maxPulls": 2,
+          "criticalKeys": [
+            "edgar_a",
+            "macro_ctx"
+          ],
+          "items": {
+            "edgar_a": {
+              "label": "🏛️ 查核 ACRX / DYNX SEC EDGAR 申報",
+              "content": "ACRX 於 08:49 送出 Form 424B5，以 $15.50 折價發行新股附 1:1 權證；DYNX 近 12 月無任何增發申報，8-K Item 2.02 完整揭露自由現金流上調。"
+            },
+            "macro_ctx": {
+              "label": "🌐 查核大盤期貨、10Y 債息與總經日曆",
+              "content": "今日 08:30 失業金符合預期、無重大美聯儲事件；SPY +0.35%、QQQ +0.52%、10Y 債息 -2.5 bp、VIX 15.8。"
+            },
+            "social_buzz": {
+              "label": "💬 查核盤前社群討論熱度排行",
+              "content": "ACRX 居散戶熱搜第一名，討論區普遍預期開盤挑戰 $25；DYNX 社群討論度平平。"
+            },
+            "rivx_hist": {
+              "label": "📊 查核 RIVX 日線前高套牢量能",
+              "content": "RIVX 在 $42.10–$42.30 區間為上月財報跳空缺口上緣，距現價僅 $0.25（不到 0.4R 空間）。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "multi_pick",
+        "actionSpectrum": [
+          {
+            "id": "A",
+            "label": "🟢 選 A（ACRX）"
+          },
+          {
+            "id": "B",
+            "label": "🟢 選 B（DYNX）"
+          },
+          {
+            "id": "C",
+            "label": "🟢 選 C（RIVX）"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 全部放棄 (All PASS)"
+          }
+        ],
+        "correctAction": "B",
+        "prompt": "善用 2 次主動查核配額，從三檔異動股中選出唯一符合實戰風控的主觀察標的（或全 PASS）並鎖定理由：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "選 B（DYNX）：ACRX 藏折價 424B5、RIVX 貼近套牢牆且點差偏寬；僅 DYNX 具 8-K 真催化與充裕空間",
+            "ok": true,
+            "why": "完美示範盤前多檔篩選：排掉 424B5 殺豬盤（A）與上方無空間的弱催化（C），鎖定籌碼乾淨、空間充裕且順大盤的 DYNX。"
+          },
+          {
+            "id": "o2",
+            "text": "選 A（ACRX）：RVOL 高達 7.2x 且盤前換手 650 萬股，臨床數據催化配小流通盤爆發力遠勝大型股，設好停損即可承接波動",
+            "ok": false,
+            "why": "漏查或輕忽 EDGAR 08:49 的 $15.50 折價 424B5 與附贈權證：現價 $19.60 溢價 26%，機構隨時倒貨砸穿停損。"
+          },
+          {
+            "id": "o3",
+            "text": "選 C（RIVX）：投行上調買進評等加上漲幅溫和未過熱，緊貼 $42.10 前高一旦開盤放量突破將立刻引發空頭回補加速段",
+            "ok": false,
+            "why": "在未突破前高牆、距套牢區僅 $0.25（空間不到 0.4R）且點差 $0.16 的弱催化股直接進場，事前風險報酬嚴重失衡。"
+          },
+          {
+            "id": "o4",
+            "text": "全部 PASS：三檔均已跳空逾 5%，盤前拉升過多顯示早盤獲利回吐賣壓沉重，應等開盤半小時全面回檔再重新篩選",
+            "ok": false,
+            "why": "DYNX 具一手 8-K 強財報與全年指引上調、大盤順風、無稀釋、點差僅 0.05%，無故放棄頂級焦點股屬過度防衛偏差。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "ACRX 藏 08:49 $15.50 折價 424B5、RIVX 僅靠研報且距 $42.10 套牢牆只剩 $0.25 空間；唯獨 DYNX 籌碼乾淨、催化硬、空間大。",
+        "boundaryFlip": "若連 DYNX 也在 09:15 突發 424B5 增資或今日 10:00 有聯準會緊急聲明，則本題立刻翻轉為 All PASS。",
+        "memoryHook": "多檔排雷口訣：先查 EDGAR 砍稀釋、再看 PDH 空間與點差，留最乾淨的一檔！",
+        "simR": {
+          "correct": 1.7,
+          "wrong": -2.1,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "424B5",
+          "8-K",
+          "PDH / PMH",
+          "Bid-Ask Spread"
+        ],
+        "provenance": {
+          "tier": "archetype",
+          "badge": "🔬 真實盤前掃描篩選原型（對齊 SEC 規則）",
+          "title": "美股盤前多檔焦點股篩選：SEC 424B5 排雷 × 日線空間 × 點差對照",
+          "summary": "真實盤前清單常同時混雜折價增發小盤股、緊貼壓力牆的弱研報股與具一手財報催化的高流動性標的。",
+          "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/registered-offerings",
+          "scanKeywords": [
+            "Form 424B5",
+            "Previous Day High (PDH)",
+            "Form 8-K Item 2.02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-scr-multi-allpass",
+      "difficulty": 3,
+      "domain": "screen",
+      "quadrants": [
+        "sec_dilution",
+        "sizing_1r",
+        "regime_clock_vix"
+      ],
+      "conceptId": "multi-ticker-premarket-triage",
+      "twinId": "v10-l3-scr-multi-pick1",
+      "stageReq": 3,
+      "lessonQid": "q22",
+      "fatalOnWrong": true,
+      "errorCause": "missed_pull",
+      "neutralTitle": "盤前掃描｜09:08 ET 三檔異動股同步對決",
+      "revealTitle": "盤前 3 選 1 全軍覆沒：三檔各藏致命瑕疵（雙胞胎 B：All PASS）",
+      "etClock": "09:08 ET",
+      "sessionRegime": "開盤前 22 分鐘主清單定案窗",
+      "scanProtocol": "premarket",
+      "panels": {
+        "multiQuotes": [
+          {
+            "id": "A",
+            "ticker": "ACRX",
+            "price": 19.6,
+            "gap": "+21.0%",
+            "rvol": "7.2x",
+            "preVol": "6.5M",
+            "spread": "$0.11 (0.56%)",
+            "vwap": 19.1,
+            "float": "12M",
+            "levels": "PMH $20.10 / PDH $16.40",
+            "note": "生技新藥二期臨床數據摘要發布"
+          },
+          {
+            "id": "B",
+            "ticker": "DYNX",
+            "price": 86.4,
+            "gap": "+6.4%",
+            "rvol": "4.6x",
+            "preVol": "3.8M",
+            "spread": "$0.04 (0.05%)",
+            "vwap": 85.75,
+            "float": "185M",
+            "levels": "PMH $87.10 / PDH $86.65 強壓",
+            "note": "財報營收略超預期，待查電話會議細項"
+          },
+          {
+            "id": "C",
+            "ticker": "MNAX",
+            "price": 32.02,
+            "gap": "+24.5%",
+            "rvol": "18.0x",
+            "preVol": "14.2M",
+            "spread": "$0.02 (0.06%)",
+            "vwap": 32.0,
+            "float": "95M",
+            "levels": "收購報價 $32.25 現金併購",
+            "note": "宣布獲私募基金全現金收購協議"
+          }
+        ],
+        "vault": {
+          "maxPulls": 2,
+          "criticalKeys": [
+            "edgar_all",
+            "dynx_call"
+          ],
+          "items": {
+            "edgar_all": {
+              "label": "🏛️ 查核 ACRX / MNAX SEC EDGAR 申報",
+              "content": "ACRX 於 08:49 送出 $15.50 折價 424B5；MNAX 遞交 8-K 簽署每股 $32.25 全現金確定性併購協議（無競標預期，股價釘死 $32.00–$32.10）。"
+            },
+            "dynx_call": {
+              "label": "🎙️ 查核 DYNX 電話會議與指引細項",
+              "content": "DYNX 管理層於 08:50 Q&A 鬆口下季大客戶延遲拉貨、毛利率將季減 350 bps；且現價 $86.40 距 PDH 強壓 $86.65 僅餘 $0.25。"
+            },
+            "macro_ctx": {
+              "label": "🌐 查核今日總經與大盤",
+              "content": "SPY -0.10%、QQQ -0.25%、VIX 17.5，今日無重大總經發布。"
+            },
+            "social_buzz": {
+              "label": "💬 查核論壇討論熱度",
+              "content": "MNAX 因 1,420 萬股天量登上盤前成交王，社群熱議是否挑戰 $40。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "multi_pick",
+        "actionSpectrum": [
+          {
+            "id": "A",
+            "label": "🟢 選 A（ACRX）"
+          },
+          {
+            "id": "B",
+            "label": "🟢 選 B（DYNX）"
+          },
+          {
+            "id": "C",
+            "label": "🟢 選 C（MNAX）"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 全部放棄 (All PASS)"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "查核關鍵一手來源後，本組三檔盤前異動股的最佳決策是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "全部 PASS：A 藏折價 424B5、B 電話會議下修毛利且頂著 $86.65 壓力牆、C 為 $32.25 現金併購股價已釘死無日內波動空間",
+            "ok": true,
+            "why": "與雙胞胎 A 外殼極像，但這次 B 的電話會議指引轉弱＋貼牆，C 是經典現金併購天量定價鎖死陷阱，三檔皆無正期望值。"
+          },
+          {
+            "id": "o2",
+            "text": "選 C（MNAX）：RVOL 高達 18x、盤前量 1,420 萬股且點差僅 $0.02，屬於流動性最完美的當日主戰場，可順勢追突破",
+            "ok": false,
+            "why": "全現金併購一旦定價 $32.25，套利基金就會把股價死死釘在 $32.00–$32.15 之間（價差僅反映時間貼現與審批風險），完全沒有日內趨勢空間！"
+          },
+          {
+            "id": "o3",
+            "text": "選 B（DYNX）：雖然電話會議對毛利率保守，但點差僅 0.05% 且開盤前仍維持 +6.4% 漲幅，仍優於另外兩檔可列為必選標的",
+            "ok": false,
+            "why": "不要落入「三選一一定要硬挑一檔出來做」的強迫症！當 B 同時出現毛利下修＋貼著 $86.65 強壓牆，空手 PASS 才是高手。"
+          },
+          {
+            "id": "o4",
+            "text": "選 A（ACRX）：臨床數據常在正規盤引發多波軋空行情，只要改用 0.5R 降倉進場即可對沖 424B5 帶來的盤中震盪風險",
+            "ok": false,
+            "why": "面對 $15.50 折價 424B5（現價 $19.60 溢價 26%）直接降倉進場，只是把「虧大錢」改成「高機率虧半個 R」，期望值依然嚴重為負。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "跟雙胞胎 A 比對：A 有 424B5、B 在電話會議翻空且貼 PDH 牆、C 是 $32.25 全現金併購定價鎖死（天量只是套利換手），空手 All PASS 滿分。",
+        "boundaryFlip": "若 MNAX 屬於溢價競標戰（出現第二家買方公開喊出更高收購價），股價突破 $32.25 才重新具備事件波動價值。",
+        "memoryHook": "全現金併購（Cash Buyout）的 18x 天量只是套利換手，股價釘死在收購價附近毫無日內空間！",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -1.65,
+          "suboptimal": -0.25
+        },
+        "termsTagged": [
+          "424B5",
+          "Guidance",
+          "PDH / PMH",
+          "Action Bias"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ SEC M&A 併購揭露與 424B5 規則依據",
+          "title": "SEC Investor.gov：企業併購（Mergers & Acquisitions）現金收購定價收斂機制",
+          "summary": "全現金併購協議定案後，標的市價會迅速收斂並鎖定於收購價下方微小折價處，喪失一般動能股之日內趨勢空間。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/merger",
+          "scanKeywords": [
+            "All-Cash Acquisition",
+            "Merger Arbitrage Pin",
+            "Gross Margin Guidance Cut"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-scr-short-powderkeg",
+      "difficulty": 3,
+      "domain": "screen",
+      "quadrants": [
+        "short_asymmetry",
+        "micro_exec"
+      ],
+      "conceptId": "short-squeeze-powderkeg",
+      "twinId": null,
+      "stageReq": 2,
+      "lessonQid": "q15",
+      "fatalOnWrong": true,
+      "errorCause": "friction_1r",
+      "neutralTitle": "VLCX｜09:48 ET 暴漲小盤股盤口與借券量化檢核",
+      "revealTitle": "Float 7.5M＋換手 4.8x＋Short Float 31%＋HTB 165%＋SSR 軋空火藥桶",
+      "etClock": "09:48 ET",
+      "sessionRegime": "早盤高波動爆量期",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "VLCX",
+          "price": 11.8,
+          "gap": "+54.0%",
+          "rvol": "19.2x",
+          "preVol": "36.0M 股",
+          "vwap": 10.65,
+          "spread": "$0.12 (1.02%)",
+          "levels": {
+            "pmh": 12.15,
+            "pml": 8.4,
+            "pdh": 7.75,
+            "pdl": 7.1,
+            "keyWall": "無明顯上方日線套牢壓"
+          },
+          "shortData": {
+            "float": "7.5M 股",
+            "shortFloat": "31.4%",
+            "turnover": "4.8x 流通盤",
+            "borrow": "HTB (年化 165% + Locate $0.09/股)",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.40% (偏多)",
+            "qqq": "+0.65% (偏多)",
+            "us10y": "-2.0 bp",
+            "sector": "小型 AI 題材活絡",
+            "vix": "15.2（低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "08:05",
+            "src": "新聞摘要",
+            "role": "risk",
+            "text": "公司宣布與中型工業軟體商簽署產品整合合作意向，未揭露合約金額；上季財報營運現金流仍為負值。"
+          },
+          {
+            "phase": 1,
+            "time": "09:46",
+            "src": "盤口觀察",
+            "role": "core",
+            "text": "開盤 16 分鐘累計成交已達 3,600 萬股（4.8 倍流通股），股價穩守 VWAP $10.65 上方並逼近盤前高 $12.15。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "short_1r",
+            "label": "🔴 趁基本面空虛且暴漲 +54% 搶空回落"
+          },
+          {
+            "id": "short_half",
+            "label": "🟠 先用 0.5R 輕倉在 PMH $12.15 前摸頭放空"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 等下午跌破 VWAP 且結構徹底反轉再看借券成本"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 軋空火藥桶＋高借券摩擦，堅決不摸頭放空 (Hard PASS)"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "這檔公司基本面虧損、新聞無金額，卻已暴漲 +54%。對照完整做空量化盤口，正確處置是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "低 Float 750 萬股配 5 倍換手、31.4% 高空單比與 HTB 高 Locate 費且站穩 VWAP，屬極端軋空結構必 PASS",
+            "ok": true,
+            "why": "基本面爛絕對不是「現在就能摸頭放空」的理由！小流通盤＋高空單比例＋爆量站穩 VWAP＋高昂 HTB 成本，隨便一波空頭回補就能連拉兩個向上 LULD 停牌把空單直接炸穿。"
+          },
+          {
+            "id": "o2",
+            "text": "既然新聞未揭露合約金額且公司持續燒錢，+54% 漲幅純屬非理性炒作，在 PMH $12.15 前設緊停損摸頭放空具備極高盈虧比",
+            "ok": false,
+            "why": "這正是美股做空新手爆倉第一名劇本：在「多頭還沒轉弱、穩守 VWAP、空單高達 31%」時拿基本面去對抗短線軋空動能，緊停損極易被跳空穿價滑成 -3R。"
+          },
+          {
+            "id": "o3",
+            "text": "只要將倉位縮減為 0.5R 就能安全抵禦軋空波動，且早盤於 PMH 附近先建立底倉，後續跌回前收 $7.65 可賺取數倍獲利",
+            "ok": false,
+            "why": "0.5R 在連續 LULD 向上熔斷復牌跳空 +25% 時一樣會變成 -2.5R 實虧，外加 Locate $0.09 與 1% 點差雙重抽血。"
+          },
+          {
+            "id": "o4",
+            "text": "基本面雖弱但目前尚未觸發 SSR 限制，正好趁還可以直接砸 Bid 成交時搶先進場放空，以免午後跌 10% 後受限於 Uptick",
+            "ok": false,
+            "why": "還沒出現任何空頭破位結構就為了怕以後遇到 SSR 而提前逆勢搶空，完全本末倒置。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "基本面差 ≠ 立刻可放空！Float 7.5M ＋ 換手 4.8x ＋ Short Float 31.4% ＋ 穩守 VWAP ＋ HTB Locate 費 ＝ 標準軋空火藥桶，絕不在強勢站穩 VWAP 時摸頭。",
+        "boundaryFlip": "若這檔股價明確放量跌破 VWAP 並形成無力反抽的破位結構、且為 ETB 零 Locate 費大型股，才具備健康空單條件。",
+        "memoryHook": "小 Float＋高 Short Float＋爆量換手＋站穩 VWAP＝摸頭放空墳場！",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -3.1,
+          "suboptimal": -0.6
+        },
+        "termsTagged": [
+          "Float",
+          "Short Float",
+          "HTB",
+          "LULD",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ FINRA 放空軋空與 LULD 停牌官方風險依據",
+          "title": "FINRA Short Selling Risk：低流通盤高空單比例軋空與無上限虧損風險",
+          "summary": "做空虧損理論無上限，在低流通股、高空單比例與高難借費用條件下逆勢放空極易遭遇連鎖強平與跳空穿損。",
+          "url": "https://www.finra.org/investors/insights/short-selling",
+          "scanKeywords": [
+            "Short Float > 20%",
+            "Low Float Turnover",
+            "Short Squeeze Risk"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-scr-pdh-wall-trap",
+      "difficulty": 3,
+      "domain": "screen",
+      "quadrants": [
+        "sizing_1r",
+        "kline_structure"
+      ],
+      "conceptId": "room-to-target-pdh-wall",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q21",
+      "fatalOnWrong": false,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "PLTX｜10:08 ET 結構進場前之大週期價位空間評估",
+      "revealTitle": "結構、催化與點差全優，但正上方僅剩 0.42R 即撞上日線巨量強壓牆",
+      "etClock": "10:08 ET",
+      "sessionRegime": "早盤黃金窗（檢視上檔阻礙空間）",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "PLTX",
+          "price": 74.55,
+          "gap": "+3.8%",
+          "rvol": "3.4x",
+          "preVol": "2.6M 股",
+          "vwap": 73.7,
+          "spread": "$0.03 (0.04%)",
+          "levels": {
+            "pmh": 74.88,
+            "pml": 72.9,
+            "pdh": 74.95,
+            "pdl": 71.2,
+            "keyWall": "$74.95–$75.05（PDH ＋ 200 日均線 ＋ 整數關卡三重壓力）"
+          },
+          "shortData": {
+            "float": "210M 股",
+            "shortFloat": "5.2%",
+            "turnover": "0.02x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.28% (VWAP 上)",
+            "qqq": "+0.42% (偏強)",
+            "us10y": "-1.5 bp",
+            "sector": "軟體溫和偏多",
+            "vix": "15.9（正常）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "07:20",
+            "src": "SEC 8-K",
+            "role": "core",
+            "text": "宣布獲大型政府雲端續約，合約金額較前期小幅成長 14%，營運展望穩健。"
+          },
+          {
+            "phase": 1,
+            "time": "10:06",
+            "src": "結構位置",
+            "role": "core",
+            "text": "目前價格已反彈至 $74.55，短線合理承壓失效點位在 VWAP 下方 $73.60（每股風險約 $0.98 含點差）；上方僅 $0.40 處即面臨 $74.95–$75.05 三重強壓牆。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 催化與大盤皆正，立刻於 $74.55 全倉做多"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 搶在 $75.00 突破前先用 0.5R 提早卡位"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 不在強壓牆腳買進，等待有效放量站穩 $75.05 上方回踩再評估"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 直接永久拉黑全天不再看"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "催化、大盤與點差均達標，但現價 $74.55 距停損 $73.60 需冒 $0.98 風險、距上方三重壓力牆僅 $0.40。最佳決策是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "此刻進場等於冒 1R 風險去買只剩 0.41R 即撞上 PDH／200MA／整數三重強壓的狹窄空間，應耐心條件觀察，等突破站穩 $75.05 回踩再進",
+            "ok": true,
+            "why": "事前空間評估 ≠ 僵化 2R 停利！在巨量壓力牆腳下進場，一撞牆反轉你就虧滿 -1R，過關前沒有空間優勢就該用 Wait 等它證明能站上去。"
+          },
+          {
+            "id": "o2",
+            "text": "因為我們不採用機械化固定 2:1 停利規則，只要動能尚存就算上方僅剩 0.4R 撞牆空間也應立刻進場賺取短線價差",
+            "ok": false,
+            "why": "誤用「不機械套 2R 停利」原則！不設僵化停利是指出場看動能，絕不代表進場前可以無視正前方 0.4R 處的巨量三重阻力牆。"
+          },
+          {
+            "id": "o3",
+            "text": "既然 $75.00 整數關卡與 PDH 重疊必然引發突破追買潮，趁 $74.55 提前用半倉卡位才能比突破後進場取得更佳均價",
+            "ok": false,
+            "why": "在壓力牆下方提前猜突破，一旦開盤買盤撞牆失敗折返，你會立刻吞下整段由 $74.55 跌回 $73.60 的滿格止損。"
+          },
+          {
+            "id": "o4",
+            "text": "碰到 200 日均線與 PDH 重疊代表大週期空頭格局無法逆轉，即使後續放量收在 $75.05 之上也應整天徹底放棄",
+            "ok": false,
+            "why": "強壓一旦被放量有效突破並完成回踩承接，壓力會轉為強力承壓支撐，因此只需 Wait 而非 Hard PASS 永久拉黑。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "區分兩件事：不機械死等 2R 停利（出場彈性）≠ 進場前可以不在乎上方撞牆空間！冒 $0.98 風險去搶 $0.40 牆腳空間屬事前負期望值，正確動作是 Wait。",
+        "boundaryFlip": "若價格在 09:50 回踩至 $73.85（距失效點僅 $0.28、距 $74.95 牆有近 4R 空間），則在回踩承壓區進場完全具備充裕空間優勢。",
+        "memoryHook": "別在巨量壓力牆腳下買單！要麼等回踩拉開空間，要麼等放量站穩牆上再做。",
+        "simR": {
+          "correct": 0.9,
+          "wrong": -1.0,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "PDH / PMH",
+          "1R",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 經典結構空間評估原則（對齊第 2～3 站書單）",
+          "title": "Adam Grimes《關鍵買賣點》：進場前上方阻力空間（Room to Target）與風險不對稱評估",
+          "summary": "專業交易員在觸發進場前必檢核關鍵日線與前日高低點位置，避免直接對著重重供給牆進場。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-order",
+          "scanKeywords": [
+            "Room to Target",
+            "PDH / 200MA Confluence",
+            "Wait for Confirmation"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-cht-upthrust-bd",
+      "difficulty": 3,
+      "domain": "chart",
+      "quadrants": [
+        "kline_structure",
+        "ab_discipline"
+      ],
+      "conceptId": "upthrust-reversing-breakdown",
+      "twinId": null,
+      "stageReq": 4,
+      "lessonQid": "q31",
+      "fatalOnWrong": true,
+      "errorCause": "ab_violation",
+      "neutralTitle": "SIM-C3｜10:25 ET 60m + 15m 匿名實盤價量切片",
+      "revealTitle": "假突破誘多後急速倒轉實體收破失效線（L3 進場前合約＋猶豫滑價考）",
+      "etClock": "10:25 ET",
+      "sessionRegime": "早盤結構轉換窗",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SIM-C3",
+          "price": 51.8,
+          "gap": "+3.5%",
+          "rvol": "3.3x",
+          "preVol": "2.1M 股",
+          "vwap": 51.55,
+          "spread": "$0.05 (0.10%)",
+          "levels": {
+            "pmh": 52.45,
+            "pml": 50.6,
+            "pdh": 52.35,
+            "pdl": 49.4,
+            "keyWall": "PMH $52.45 附近供給密集"
+          },
+          "shortData": {
+            "float": "140M 股",
+            "shortFloat": "6.8%",
+            "turnover": "0.03x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.15% (震盪轉弱)",
+            "qqq": "-0.10% (跌破開盤高)",
+            "us10y": "+3.0 bp",
+            "sector": "轉弱分歧",
+            "vix": "17.8（雙向）"
+          }
+        },
+        "chart": {
+          "code": "REAL-03",
+          "htfLabel": "60m",
+          "ltfLabel": "15m",
+          "entry": 57.73,
+          "invalidation": 57.27,
+          "unitR": 0.46,
+          "frictionR": 0.1,
+          "startReveal": 4,
+          "idealBars": [
+            7
+          ],
+          "idealAction": "cut",
+          "htfBars": [
+            {
+              "o": 56.16,
+              "h": 57.35,
+              "l": 55.47,
+              "c": 56.13,
+              "v": 1184,
+              "vwap": 56.82
+            },
+            {
+              "o": 56.13,
+              "h": 56.7,
+              "l": 56.05,
+              "c": 56.63,
+              "v": 451,
+              "vwap": 56.75
+            },
+            {
+              "o": 56.61,
+              "h": 58.46,
+              "l": 56.43,
+              "c": 58.03,
+              "v": 660,
+              "vwap": 56.94
+            },
+            {
+              "o": 58.04,
+              "h": 59.18,
+              "l": 57.99,
+              "c": 59.17,
+              "v": 673,
+              "vwap": 57.28
+            },
+            {
+              "o": 59.16,
+              "h": 59.44,
+              "l": 58.91,
+              "c": 59.23,
+              "v": 425,
+              "vwap": 57.48
+            },
+            {
+              "o": 59.23,
+              "h": 59.42,
+              "l": 58.95,
+              "c": 59.02,
+              "v": 473,
+              "vwap": 57.65
+            },
+            {
+              "o": 59.02,
+              "h": 59.7,
+              "l": 58.83,
+              "c": 59.58,
+              "v": 817,
+              "vwap": 57.91
+            },
+            {
+              "o": 61.34,
+              "h": 61.75,
+              "l": 60.65,
+              "c": 61.62,
+              "v": 1211,
+              "vwap": 58.53
+            },
+            {
+              "o": 61.62,
+              "h": 62.2,
+              "l": 61.53,
+              "c": 61.76,
+              "v": 696,
+              "vwap": 58.85
+            },
+            {
+              "o": 61.75,
+              "h": 61.9,
+              "l": 61.26,
+              "c": 61.5,
+              "v": 481,
+              "vwap": 59.01
+            }
+          ],
+          "bars": [
+            {
+              "o": 58.0,
+              "h": 58.1,
+              "l": 57.53,
+              "c": 57.6,
+              "v": 1165,
+              "vwap": 57.74,
+              "st": "pre",
+              "tape": "開盤動能展開，成交量放大。"
+            },
+            {
+              "o": 57.6,
+              "h": 57.69,
+              "l": 57.56,
+              "c": 57.6,
+              "v": 536,
+              "vwap": 57.7,
+              "st": "pre",
+              "tape": "早盤震盪換手，觀察承壓反應。"
+            },
+            {
+              "o": 57.6,
+              "h": 57.8,
+              "l": 57.53,
+              "c": 57.77,
+              "v": 523,
+              "vwap": 57.7,
+              "st": "pre",
+              "tape": "回踩測試低點承接，準備確認結構。"
+            },
+            {
+              "o": 57.75,
+              "h": 57.78,
+              "l": 57.5,
+              "c": 57.73,
+              "v": 497,
+              "vwap": 57.7,
+              "st": "valid_hold",
+              "tape": "✅ 【進場 $57.73】承壓結構確認進場，事前失效線嚴守 $57.27 (-1R)。"
+            },
+            {
+              "o": 57.72,
+              "h": 57.75,
+              "l": 57.57,
+              "c": 57.59,
+              "v": 465,
+              "vwap": 57.69,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $57.27 上方震盪測試（尚未收破，保持警戒）。"
+            },
+            {
+              "o": 57.59,
+              "h": 57.77,
+              "l": 57.55,
+              "c": 57.57,
+              "v": 479,
+              "vwap": 57.68,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $57.27 上方震盪測試（尚未收破，保持警戒）。"
+            },
+            {
+              "o": 57.56,
+              "h": 57.59,
+              "l": 57.33,
+              "c": 57.48,
+              "v": 912,
+              "vwap": 57.64,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $57.27 上方震盪測試（尚未收破，保持警戒）。",
+              "noise": "💬 盤口雜訊：「剛才才創高，現在量縮回來應該是洗盤吧？」"
+            },
+            {
+              "o": 57.48,
+              "h": 57.49,
+              "l": 57.16,
+              "c": 57.21,
+              "v": 545,
+              "vwap": 57.6,
+              "st": "invalidated",
+              "tape": "🚨 誘多失敗轉殺，收盤正式擊穿失效線！",
+              "noise": "🔥 盤口雜訊：「才剛進場 2 根就砍好丟臉，社群還在喊創新高！」"
+            },
+            {
+              "o": 57.21,
+              "h": 57.25,
+              "l": 57.06,
+              "c": 57.21,
+              "v": 737,
+              "vwap": 57.55,
+              "st": "invalidated",
+              "tape": "🚨 失守失效線後賣壓延續擴大（收 $57.21）！"
+            },
+            {
+              "o": 57.22,
+              "h": 57.23,
+              "l": 57.01,
+              "c": 57.04,
+              "v": 641,
+              "vwap": 57.5,
+              "st": "invalidated",
+              "tape": "🚨 失守失效線後賣壓延續擴大（收 $57.04）！"
+            }
+          ],
+          "hesitationSec": 14,
+          "contractOptions": [
+            {
+              "id": "c_strict",
+              "text": "合約 A：若 15m K 線實體收破進場失效參考線即無條件止損（若出現高量長上影滯漲則主動小賺走）",
+              "valid": true
+            },
+            {
+              "id": "c_loose",
+              "text": "合約 B：只要 60m 未跌破前日低點，15m 破位先續抱 3 根等反彈再決定",
+              "valid": false
+            }
+          ]
+        }
+      },
+      "commit": {
+        "kind": "chart_manage",
+        "correctAction": "cut",
+        "prompt": "先簽訂進場前作戰合約，再逐根推進觀察量價演變（破位後超過 14 秒猶豫將觸發實盤滑價擴大），最後鎖定精準理由：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "衝高遭拒絕形成假突破後反手放量實體收破失效線，屬於威科夫 Upthrust 轉破位，必須依進場前合約立刻止損",
+            "ok": true,
+            "why": "上衝未能站穩隨即反手實體收破失效線，多頭套牢盤湧出將引發停損連鎖，果斷執行合約把損失鎖定在 -1.1R 內。"
+          },
+          {
+            "id": "o2",
+            "text": "上一段拉升已證明買盤具備突破潛力，目前跌破失效線屬劇烈洗盤震倉，應維持多單等待下一根收腳反轉",
+            "ok": false,
+            "why": "實體收破失效線且伴隨量能擴大，已經不是下影線洗盤，而是買盤誘多失敗後的真實多殺多起點。"
+          },
+          {
+            "id": "o3",
+            "text": "由於大盤 SPY 仍維持在平盤上方 +0.15%，個股短線破位屬超跌偏離，可改以較小倉位續抱看是否收復 VWAP",
+            "ok": false,
+            "why": "個股在 SPY 仍紅盤時反而率先放量破位，代表極端相對弱勢（RW）與籌碼派發，絕不能拿大盤平盤當續抱藉口。"
+          },
+          {
+            "id": "o4",
+            "text": "既然已經略為跌破失效參考線，應在原失效價上方掛限價賣單等待反彈微幅抽回成交，以節省 0.1R 滑價成本",
+            "ok": false,
+            "why": "假突破倒轉破位往往伴隨連續急殺，執著掛原價限價單想省 0.1R 滑價，最常見下場是漏單直接一路抱到 -2.5R。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "誘多假突破失敗後直接實體收破失效線＝雙重多頭套牢踩踏訊號，絕不違背進場前合約、也不為省 0.1R 掛死限價單賭反彈。",
+        "boundaryFlip": "若第 7 根僅收出長下影測低並立刻收回失效線上方，且成交量縮減無後續賣壓，則不構成確認破位。",
+        "memoryHook": "假突破倒轉破位＝多殺多加速度最快的一種死法，合約簽好就一秒不拖！",
+        "simR": {
+          "correct": -1.1,
+          "wrong": -2.3,
+          "suboptimal": -0.6
+        },
+        "termsTagged": [
+          "Thesis Invalidation",
+          "Slippage",
+          "RS / RW"
+        ],
+        "provenance": {
+          "tier": "real_kline",
+          "badge": "📊 真實公開歷史數據去識別化切片（REAL-03）",
+          "title": "美股真實 60m/15m 切片 ＋ David H. Weis《專業盤勢判讀》Upthrust 假突破反轉",
+          "summary": "真實歷史價量呈現衝高失敗反手收破結構的典型多頭陷阱，檢驗合約紀律與盤中破位果斷執行力。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders",
+          "scanKeywords": [
+            "Upthrust Failure",
+            "Pre-Trade Contract",
+            "Stop Cascade"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-cht-wick-then-true-bd",
+      "difficulty": 3,
+      "domain": "chart",
+      "quadrants": [
+        "kline_structure",
+        "ab_discipline"
+      ],
+      "conceptId": "wick-hold-then-true-break",
+      "twinId": "v10-l3-cht-noise-hold",
+      "stageReq": 4,
+      "lessonQid": "q31",
+      "fatalOnWrong": true,
+      "errorCause": "ab_violation",
+      "neutralTitle": "SIM-D4｜10:45 ET 60m + 15m 匿名實盤價量切片",
+      "revealTitle": "先下影刺破守住（扛過洗盤）→ 後續才真正放量實體收破（雙胞胎 A）",
+      "etClock": "10:45 ET",
+      "sessionRegime": "早盤中段結構測試期",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SIM-D4",
+          "price": 62.4,
+          "gap": "+2.9%",
+          "rvol": "2.8x",
+          "preVol": "1.7M 股",
+          "vwap": 62.25,
+          "spread": "$0.05 (0.08%)",
+          "levels": {
+            "pmh": 63.3,
+            "pml": 61.1,
+            "pdh": 62.8,
+            "pdl": 60.2,
+            "keyWall": "PDH $62.80 橫盤反覆測試"
+          },
+          "shortData": {
+            "float": "95M 股",
+            "shortFloat": "8.1%",
+            "turnover": "0.04x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "-0.15% (偏弱)",
+            "qqq": "-0.35% (走弱)",
+            "us10y": "+4.0 bp",
+            "sector": "小幅轉弱",
+            "vix": "18.2（雙向）"
+          }
+        },
+        "chart": {
+          "code": "REAL-04",
+          "htfLabel": "60m",
+          "ltfLabel": "15m",
+          "entry": 116.75,
+          "invalidation": 115.82,
+          "unitR": 0.93,
+          "frictionR": 0.12,
+          "startReveal": 4,
+          "idealBars": [
+            8
+          ],
+          "idealAction": "cut",
+          "htfBars": [
+            {
+              "o": 109.69,
+              "h": 113.77,
+              "l": 108.45,
+              "c": 111.27,
+              "v": 1376,
+              "vwap": 113.51
+            },
+            {
+              "o": 111.24,
+              "h": 112.53,
+              "l": 109.59,
+              "c": 110.57,
+              "v": 557,
+              "vwap": 113.0
+            },
+            {
+              "o": 110.49,
+              "h": 114.69,
+              "l": 109.8,
+              "c": 113.05,
+              "v": 514,
+              "vwap": 112.93
+            },
+            {
+              "o": 113.0,
+              "h": 117.02,
+              "l": 112.79,
+              "c": 116.86,
+              "v": 591,
+              "vwap": 113.32
+            },
+            {
+              "o": 116.89,
+              "h": 119.88,
+              "l": 116.37,
+              "c": 119.57,
+              "v": 684,
+              "vwap": 114.09
+            },
+            {
+              "o": 119.57,
+              "h": 120.09,
+              "l": 118.41,
+              "c": 119.24,
+              "v": 532,
+              "vwap": 114.62
+            },
+            {
+              "o": 119.19,
+              "h": 120.48,
+              "l": 118.41,
+              "c": 120.24,
+              "v": 560,
+              "vwap": 115.12
+            },
+            {
+              "o": 124.59,
+              "h": 124.81,
+              "l": 118.21,
+              "c": 119.93,
+              "v": 1204,
+              "vwap": 116.13
+            },
+            {
+              "o": 120.01,
+              "h": 122.85,
+              "l": 119.7,
+              "c": 122.62,
+              "v": 528,
+              "vwap": 116.53
+            },
+            {
+              "o": 122.64,
+              "h": 123.39,
+              "l": 121.51,
+              "c": 122.02,
+              "v": 320,
+              "vwap": 116.76
+            }
+          ],
+          "bars": [
+            {
+              "o": 118.0,
+              "h": 118.45,
+              "l": 117.53,
+              "c": 118.1,
+              "v": 849,
+              "vwap": 118.03,
+              "st": "pre",
+              "tape": "開盤動能展開，成交量放大。"
+            },
+            {
+              "o": 118.1,
+              "h": 118.3,
+              "l": 117.29,
+              "c": 117.74,
+              "v": 576,
+              "vwap": 117.93,
+              "st": "pre",
+              "tape": "早盤震盪換手，觀察承壓反應。"
+            },
+            {
+              "o": 117.74,
+              "h": 117.83,
+              "l": 117.13,
+              "c": 117.18,
+              "v": 664,
+              "vwap": 117.75,
+              "st": "pre",
+              "tape": "回踩測試低點承接，準備確認結構。"
+            },
+            {
+              "o": 117.16,
+              "h": 117.18,
+              "l": 116.35,
+              "c": 116.75,
+              "v": 591,
+              "vwap": 117.53,
+              "st": "valid_hold",
+              "tape": "✅ 【進場 $116.75】承壓結構確認進場，事前失效線嚴守 $115.82 (-1R)。"
+            },
+            {
+              "o": 116.75,
+              "h": 116.86,
+              "l": 116.49,
+              "c": 116.76,
+              "v": 377,
+              "vwap": 117.43,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $115.82 上方震盪測試（尚未收破，保持警戒）。"
+            },
+            {
+              "o": 116.73,
+              "h": 116.73,
+              "l": 115.75,
+              "c": 116.08,
+              "v": 691,
+              "vwap": 117.2,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $115.82 上方震盪測試（尚未收破，保持警戒）。"
+            },
+            {
+              "o": 116.05,
+              "h": 116.37,
+              "l": 115.82,
+              "c": 116.19,
+              "v": 495,
+              "vwap": 117.08,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $115.82 上方震盪測試（尚未收破，保持警戒）。"
+            },
+            {
+              "o": 116.15,
+              "h": 116.53,
+              "l": 116.02,
+              "c": 116.22,
+              "v": 477,
+              "vwap": 116.99,
+              "st": "valid_hold",
+              "tape": "價格在失效線 $115.82 上方震盪測試（尚未收破，保持警戒）。",
+              "noise": "💬 心理雜訊：「剛抄底在低點附近，跌破一點點應該會彈吧？」"
+            },
+            {
+              "o": 116.17,
+              "h": 116.22,
+              "l": 114.88,
+              "c": 115.03,
+              "v": 1099,
+              "vwap": 116.69,
+              "st": "invalidated",
+              "tape": "🚨 反彈承壓徹底瓦解，收破失效線且大週期空頭重新接管！",
+              "noise": "🔥 滑價警戒：大週期本就偏空，賣壓湧現跌穿失效線！再拖延一根滑價會雪球式擴大！"
+            },
+            {
+              "o": 115.03,
+              "h": 115.21,
+              "l": 114.69,
+              "c": 114.76,
+              "v": 680,
+              "vwap": 116.5,
+              "st": "invalidated",
+              "tape": "🚨 失守失效線後賣壓延續擴大（收 $114.76）！"
+            }
+          ],
+          "hesitationSec": 14,
+          "contractOptions": [
+            {
+              "id": "c_strict",
+              "text": "合約 A：下影線刺破收回不亂砍，但一旦實體收破失效參考線立刻執行認賠",
+              "valid": true
+            },
+            {
+              "id": "c_loose",
+              "text": "合約 B：第一次刺破收回後代表該支撐極強，後續跌破亦可再給一次反抽機會",
+              "valid": false
+            }
+          ]
+        }
+      },
+      "commit": {
+        "kind": "chart_manage",
+        "correctAction": "cut",
+        "prompt": "仔細區分第 6 根的「刺破收回」與第 9 根的「實體收破」！簽合約後逐根推進並精準選擇最佳時機與理由：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "第 6 根僅下影刺探隨即收回（應扛住洗盤），但後續反彈無力並於第 9 根放量實體收破失效線，確認承壓耗盡立刻止損",
+            "ok": true,
+            "why": "完美區分兩階段：第一次刺探守住是正常吸收，但二次回測直接實體收破代表下方承接籌碼已耗盡，立刻認賠避開 -2.14R 崩跌！"
+          },
+          {
+            "id": "o2",
+            "text": "第 6 根下影線刺破失效位瞬間即證明承壓結構出現裂痕，最安全作法是在第 6 根當下直接止損，無需等後續反抽",
+            "ok": false,
+            "why": "過度敏感把第一次下影刺探收回當成確認破位，在實盤會導致你在極多健康回測局裡反覆提前砍單。"
+          },
+          {
+            "id": "o3",
+            "text": "既然第 6 根已經證明失效線附近存在強大買盤承接，第 9 根收破大概率仍是二次誘空洗盤，應續抱等待雙底反轉",
+            "ok": false,
+            "why": "最致命的錨定錯誤！把「第 6 根守住過」當成「第 9 根永遠守得住」的保證，忽視實體收破與買盤耗盡的決定性差異。"
+          },
+          {
+            "id": "o4",
+            "text": "盤中已震盪超過四根且大盤 QQQ 偏弱，無論第 9 根是否實體收破都應直接反手建立同等 1R 空單賺取跌勢",
+            "ok": false,
+            "why": "止損離場與反手放空是兩套獨立決策：未確認空方失效點與空間前就情緒性反手開空，極易遭遇雙面巴掌。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "同一張圖裡同時考兩個刀鋒邊界：第 6 根下影收回（結構尚存，扛住）vs. 第 9 根放量實體收破（承接耗盡，立刻認賠）。",
+        "boundaryFlip": "若第 9 根同樣收出縮量長下影站回失效線上方且隨後放量突破前高，則屬雙次測試成功應續抱。",
+        "memoryHook": "下影收回＝先守紀律扛住；再回頭實體收破＝支撐已被吃光，立刻撤離！",
+        "simR": {
+          "correct": -1.12,
+          "wrong": -2.26,
+          "suboptimal": -0.7
+        },
+        "termsTagged": [
+          "Thesis Invalidation",
+          "Slippage"
+        ],
+        "provenance": {
+          "tier": "real_kline",
+          "badge": "📊 真實公開歷史數據去識別化切片（REAL-04）",
+          "title": "美股真實 60m/15m 切片：初測收回（Testing）vs. 二測放量收破（Exhaustion Breakdown）",
+          "summary": "真實歷史切片完整呈現「先下影守住、後實體破位加速」的兩階段結構演變，考驗動態辨識能力。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders",
+          "scanKeywords": [
+            "Secondary Test Failure",
+            "Close Below Invalidation",
+            "Demand Exhaustion"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-cht-wyckoff-effort",
+      "difficulty": 3,
+      "domain": "chart",
+      "quadrants": [
+        "momentum_exit",
+        "kline_structure"
+      ],
+      "conceptId": "wyckoff-effort-no-result",
+      "twinId": null,
+      "stageReq": 4,
+      "lessonQid": "q31",
+      "fatalOnWrong": false,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "SIM-H8｜10:50 ET 60m + 15m 匿名實盤價量切片",
+      "revealTitle": "爆量長上影「努力無果」派發訊號（L3 威科夫量價動能離場）",
+      "etClock": "10:50 ET",
+      "sessionRegime": "早盤末段高檔換手窗",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SIM-H8",
+          "price": 112.4,
+          "gap": "+5.2%",
+          "rvol": "4.5x",
+          "preVol": "3.2M 股",
+          "vwap": 109.8,
+          "spread": "$0.05 (0.04%)",
+          "levels": {
+            "pmh": 110.5,
+            "pml": 107.2,
+            "pdh": 108.1,
+            "pdl": 104.5,
+            "keyWall": "$114.00 心理關卡與乖離擴張帶"
+          },
+          "shortData": {
+            "float": "160M 股",
+            "shortFloat": "7.5%",
+            "turnover": "0.05x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.30% (高檔整理)",
+            "qqq": "+0.45% (高檔放緩)",
+            "us10y": "-0.5 bp",
+            "sector": "動能趨緩",
+            "vix": "15.6（低波）"
+          }
+        },
+        "chart": {
+          "code": "REAL-08",
+          "htfLabel": "60m",
+          "ltfLabel": "15m",
+          "entry": 37.77,
+          "invalidation": 37.47,
+          "unitR": 0.3,
+          "frictionR": 0.08,
+          "startReveal": 4,
+          "idealBars": [
+            8,
+            9
+          ],
+          "idealAction": "momentum",
+          "htfBars": [
+            {
+              "o": 34.81,
+              "h": 35.28,
+              "l": 33.42,
+              "c": 34.19,
+              "v": 1733,
+              "vwap": 35.47
+            },
+            {
+              "o": 34.16,
+              "h": 34.78,
+              "l": 34.12,
+              "c": 34.63,
+              "v": 658,
+              "vwap": 35.28
+            },
+            {
+              "o": 34.58,
+              "h": 36.18,
+              "l": 34.16,
+              "c": 35.88,
+              "v": 853,
+              "vwap": 35.31
+            },
+            {
+              "o": 35.81,
+              "h": 37.37,
+              "l": 35.79,
+              "c": 37.21,
+              "v": 455,
+              "vwap": 35.45
+            },
+            {
+              "o": 37.2,
+              "h": 38.0,
+              "l": 36.83,
+              "c": 37.77,
+              "v": 543,
+              "vwap": 35.67
+            },
+            {
+              "o": 37.78,
+              "h": 37.9,
+              "l": 37.28,
+              "c": 37.39,
+              "v": 386,
+              "vwap": 35.8
+            },
+            {
+              "o": 37.38,
+              "h": 37.65,
+              "l": 37.09,
+              "c": 37.59,
+              "v": 821,
+              "vwap": 36.01
+            },
+            {
+              "o": 39.84,
+              "h": 39.96,
+              "l": 37.5,
+              "c": 38.45,
+              "v": 833,
+              "vwap": 36.31
+            },
+            {
+              "o": 38.47,
+              "h": 39.09,
+              "l": 38.47,
+              "c": 39.06,
+              "v": 260,
+              "vwap": 36.4
+            },
+            {
+              "o": 39.06,
+              "h": 39.47,
+              "l": 38.95,
+              "c": 39.06,
+              "v": 293,
+              "vwap": 36.5
+            }
+          ],
+          "bars": [
+            {
+              "o": 38.0,
+              "h": 38.3,
+              "l": 37.9,
+              "c": 38.25,
+              "v": 618,
+              "vwap": 38.15,
+              "st": "pre",
+              "tape": "開盤動能展開，成交量放大。"
+            },
+            {
+              "o": 38.26,
+              "h": 38.28,
+              "l": 37.98,
+              "c": 38.12,
+              "v": 594,
+              "vwap": 38.14,
+              "st": "pre",
+              "tape": "早盤震盪換手，觀察承壓反應。"
+            },
+            {
+              "o": 38.12,
+              "h": 38.14,
+              "l": 37.78,
+              "c": 37.79,
+              "v": 637,
+              "vwap": 38.06,
+              "st": "pre",
+              "tape": "回踩測試低點承接，準備確認結構。"
+            },
+            {
+              "o": 37.77,
+              "h": 37.91,
+              "l": 37.67,
+              "c": 37.77,
+              "v": 463,
+              "vwap": 38.0,
+              "st": "valid_hold",
+              "tape": "✅ 【進場 $37.77】承壓結構確認進場，事前失效線嚴守 $37.47 (-1R)。"
+            },
+            {
+              "o": 37.78,
+              "h": 37.8,
+              "l": 37.48,
+              "c": 37.52,
+              "v": 603,
+              "vwap": 37.92,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $37.52），結構尚健。"
+            },
+            {
+              "o": 37.52,
+              "h": 37.65,
+              "l": 37.35,
+              "c": 37.63,
+              "v": 605,
+              "vwap": 37.85,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $37.63），結構尚健。"
+            },
+            {
+              "o": 37.63,
+              "h": 37.8,
+              "l": 37.49,
+              "c": 37.76,
+              "v": 585,
+              "vwap": 37.83,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $37.76），結構尚健。"
+            },
+            {
+              "o": 37.7,
+              "h": 38.11,
+              "l": 37.63,
+              "c": 38.08,
+              "v": 588,
+              "vwap": 37.84,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $38.08），結構尚健。"
+            },
+            {
+              "o": 38.08,
+              "h": 38.67,
+              "l": 37.99,
+              "c": 38.5,
+              "v": 731,
+              "vwap": 37.92,
+              "st": "momentum_fade",
+              "tape": "⚠️ 全場最大量能灌出，但 K 線收盤卻回落收長上影——經典威科夫「努力大、結果小」！",
+              "noise": "💬 盤口雜訊：「成交量創今日最大耶！爆量就是主力拉抬要噴出了吧？」"
+            },
+            {
+              "o": 38.5,
+              "h": 38.54,
+              "l": 38.31,
+              "c": 38.34,
+              "v": 1077,
+              "vwap": 38.0,
+              "st": "momentum_fade",
+              "tape": "⚠️ 買盤推力持續鈍化無法創高，動能明顯衰退！",
+              "noise": "💬 盤口雜訊：「成交量創今日最大耶！爆量就是主力拉抬要噴出了吧？」"
+            }
+          ],
+          "hesitationSec": 16,
+          "contractOptions": [
+            {
+              "id": "c_strict",
+              "text": "合約 A：若高檔出現爆量卻推不動收盤（長上影／努力無果）即依動能衰退主動落袋",
+              "valid": true
+            },
+            {
+              "id": "c_loose",
+              "text": "合約 B：高檔爆量一律代表主力積極拉抬，無視上影與推進幅度死抱到底",
+              "valid": false
+            }
+          ]
+        }
+      },
+      "commit": {
+        "kind": "chart_manage",
+        "correctAction": "momentum",
+        "prompt": "對照均量虛線觀察高檔成交量與實體推進幅度的背離關係，決定處置與理由：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "連續拉升至高檔後放出顯著超均量，卻留下明顯上影且收盤推進大幅縮短（威科夫努力無果），應依動能衰退主動獲利離場",
+            "ok": true,
+            "why": "威科夫經典「大努力（爆量）卻換來極小結果（推不上去、留長上影）」＝隱形供給趁買盤狂熱大量派發，主動收割近 +2.6R 精華段！"
+          },
+          {
+            "id": "o2",
+            "text": "高檔放出全場最大成交量代表新一批機構資金正強勢接棒追高，留上影僅是短線換手，應堅定續抱甚至順勢加碼",
+            "ok": false,
+            "why": "把「高檔爆量滯漲（派發）」誤讀成「強勢換手加碼訊號」，是交易員在主升段末端把豐厚利潤大半吐回的主因。"
+          },
+          {
+            "id": "o3",
+            "text": "雖然出現高量滯漲，但因價格仍遠高於 VWAP 與原始失效線，未跌破均線前不應任何理由主動結束趨勢多單",
+            "ok": false,
+            "why": "遠離 VWAP 乖離擴大後若死等跌回 VWAP 才走，往往會平白吐掉超過 1.5R～2R 的已到手利潤。"
+          },
+          {
+            "id": "o4",
+            "text": "第 6 根盤中曾小幅回測下影線就已經顯示多頭體質脆弱，最理性的作法應在第 6 根提前小賺落袋避開後續波動",
+            "ok": false,
+            "why": "第 6 根只是健康下影測低收回並隨即展開最強主升段，過早把正常回測當成衰竭會白白放棄後面近 +2R 空間。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "對照均量虛線看「努力 vs. 結果」：第 9～10 根大幅爆量卻無法有效推升收盤且上檔遭壓回＝隱形供給派發，主動落袋鎖住精華利潤。",
+        "boundaryFlip": "若爆量當根收出飽滿光頭長紅、實體收在最高點附近且後續量縮橫盤不跌，則屬真突破加速而非努力無果。",
+        "memoryHook": "高檔爆天量卻推不動價格（努力無果）＝大資金正在借買盤出貨，主動收網！",
+        "simR": {
+          "correct": 2.55,
+          "wrong": 1.35,
+          "suboptimal": 0.6
+        },
+        "termsTagged": [
+          "Momentum Deterioration",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "real_kline",
+          "badge": "📊 真實公開歷史數據去識別化切片（REAL-08）",
+          "title": "美股真實 60m/15m 切片 ＋ David H. Weis《成功預測交易的專業盤勢判讀》努力與結果定律",
+          "summary": "呈現趨勢延伸末段成交量顯著高於均量但價格進展顯著縮小的典型派發徵兆。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/volume",
+          "scanKeywords": [
+            "Effort vs Result",
+            "Shortening of Thrust",
+            "High-Volume Stall"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-cht-thrust-shorten",
+      "difficulty": 3,
+      "domain": "chart",
+      "quadrants": [
+        "momentum_exit",
+        "regime_clock_vix"
+      ],
+      "conceptId": "shortening-of-thrust-midday",
+      "twinId": null,
+      "stageReq": 4,
+      "lessonQid": "q31",
+      "fatalOnWrong": false,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "SIM-J9｜11:45 ET 60m + 15m 匿名實盤價量切片",
+      "revealTitle": "逼近午盤時段＋推力逐波遞減（L3 時段體制結合動能離場）",
+      "etClock": "11:45 ET",
+      "sessionRegime": "早盤黃金窗尾聲→逼近午盤量縮期",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SIM-J9",
+          "price": 44.3,
+          "gap": "+4.0%",
+          "rvol": "2.6x",
+          "preVol": "1.5M 股",
+          "vwap": 43.8,
+          "spread": "$0.04 (0.09%)",
+          "levels": {
+            "pmh": 44.6,
+            "pml": 42.9,
+            "pdh": 44.85,
+            "pdl": 41.8,
+            "keyWall": "PMH $44.60 與 PDH $44.85 帶狀壓"
+          },
+          "shortData": {
+            "float": "88M 股",
+            "shortFloat": "6.0%",
+            "turnover": "0.03x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.18% (量縮橫盤)",
+            "qqq": "+0.22% (動能降溫)",
+            "us10y": "+0.5 bp",
+            "sector": "步入午盤量縮",
+            "vix": "15.3（低波）"
+          }
+        },
+        "chart": {
+          "code": "REAL-09",
+          "htfLabel": "60m",
+          "ltfLabel": "15m",
+          "entry": 44.57,
+          "invalidation": 43.77,
+          "unitR": 0.8,
+          "frictionR": 0.08,
+          "startReveal": 4,
+          "idealBars": [
+            6,
+            7
+          ],
+          "idealAction": "momentum",
+          "htfBars": [
+            {
+              "o": 44.29,
+              "h": 46.56,
+              "l": 42.07,
+              "c": 44.67,
+              "v": 1214,
+              "vwap": 45.66
+            },
+            {
+              "o": 44.67,
+              "h": 45.57,
+              "l": 44.46,
+              "c": 45.02,
+              "v": 588,
+              "vwap": 45.55
+            },
+            {
+              "o": 45.02,
+              "h": 45.91,
+              "l": 43.99,
+              "c": 45.32,
+              "v": 607,
+              "vwap": 45.48
+            },
+            {
+              "o": 45.23,
+              "h": 47.03,
+              "l": 45.19,
+              "c": 46.38,
+              "v": 454,
+              "vwap": 45.55
+            },
+            {
+              "o": 46.38,
+              "h": 47.88,
+              "l": 46.09,
+              "c": 47.38,
+              "v": 429,
+              "vwap": 45.69
+            },
+            {
+              "o": 47.45,
+              "h": 47.45,
+              "l": 46.43,
+              "c": 46.56,
+              "v": 453,
+              "vwap": 45.78
+            },
+            {
+              "o": 46.51,
+              "h": 46.56,
+              "l": 45.83,
+              "c": 46.26,
+              "v": 349,
+              "vwap": 45.81
+            },
+            {
+              "o": 48.57,
+              "h": 48.63,
+              "l": 45.4,
+              "c": 46.63,
+              "v": 854,
+              "vwap": 45.94
+            },
+            {
+              "o": 46.64,
+              "h": 47.8,
+              "l": 46.6,
+              "c": 47.33,
+              "v": 583,
+              "vwap": 46.05
+            },
+            {
+              "o": 47.33,
+              "h": 47.92,
+              "l": 47.11,
+              "c": 47.49,
+              "v": 511,
+              "vwap": 46.14
+            }
+          ],
+          "bars": [
+            {
+              "o": 46.0,
+              "h": 46.0,
+              "l": 44.31,
+              "c": 45.23,
+              "v": 1874,
+              "vwap": 45.18,
+              "st": "pre",
+              "tape": "開盤動能展開，成交量放大。"
+            },
+            {
+              "o": 45.22,
+              "h": 45.26,
+              "l": 43.77,
+              "c": 44.62,
+              "v": 1051,
+              "vwap": 44.95,
+              "st": "pre",
+              "tape": "早盤震盪換手，觀察承壓反應。"
+            },
+            {
+              "o": 44.62,
+              "h": 45.73,
+              "l": 44.48,
+              "c": 44.78,
+              "v": 806,
+              "vwap": 44.96,
+              "st": "pre",
+              "tape": "回踩測試低點承接，準備確認結構。"
+            },
+            {
+              "o": 44.75,
+              "h": 44.78,
+              "l": 44.38,
+              "c": 44.57,
+              "v": 436,
+              "vwap": 44.92,
+              "st": "valid_hold",
+              "tape": "✅ 【進場 $44.57】承壓結構確認進場，事前失效線嚴守 $43.77 (-1R)。"
+            },
+            {
+              "o": 44.51,
+              "h": 45.43,
+              "l": 44.38,
+              "c": 45.09,
+              "v": 555,
+              "vwap": 44.93,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $45.09），結構尚健。"
+            },
+            {
+              "o": 45.09,
+              "h": 45.39,
+              "l": 44.99,
+              "c": 45.22,
+              "v": 304,
+              "vwap": 44.94,
+              "st": "valid_hold",
+              "tape": "買盤推力延續推進（收 $45.22），結構尚健。"
+            },
+            {
+              "o": 45.22,
+              "h": 45.59,
+              "l": 45.16,
+              "c": 45.39,
+              "v": 438,
+              "vwap": 44.98,
+              "st": "momentum_fade",
+              "tape": "⚠️ 連續無法創高、實體轉弱、盤面買盤主動性明顯退潮！",
+              "noise": "📻 [快訊雜訊] 大盤指數微漲 +0.2%，有人喊「大盤沒跌，個股抱著等尾盤！」"
+            },
+            {
+              "o": 45.39,
+              "h": 45.53,
+              "l": 45.12,
+              "c": 45.32,
+              "v": 445,
+              "vwap": 45.01,
+              "st": "momentum_fade",
+              "tape": "⚠️ 買盤推力持續鈍化無法創高，動能明顯衰退！",
+              "noise": "📻 [快訊雜訊] 大盤指數微漲 +0.2%，有人喊「大盤沒跌，個股抱著等尾盤！」"
+            },
+            {
+              "o": 45.29,
+              "h": 45.29,
+              "l": 44.78,
+              "c": 44.85,
+              "v": 326,
+              "vwap": 45.0,
+              "st": "momentum_fade",
+              "tape": "💥 動能熄火後獲利回吐湧現，帳面獲利大幅蒸發！"
+            },
+            {
+              "o": 44.89,
+              "h": 44.99,
+              "l": 44.72,
+              "c": 44.82,
+              "v": 266,
+              "vwap": 45.0,
+              "st": "momentum_fade",
+              "tape": "💥 動能熄火後獲利回吐湧現，帳面獲利大幅蒸發！"
+            }
+          ],
+          "hesitationSec": 16,
+          "contractOptions": [
+            {
+              "id": "c_strict",
+              "text": "合約 A：逼近午盤且每次創高推力逐波遞減、量能退潮時，主動小賺落袋不賭午盤假突破",
+              "valid": true
+            },
+            {
+              "id": "c_loose",
+              "text": "合約 B：未破失效線前一路死抱過午盤，期待下午尾盤再創日內新高",
+              "valid": false
+            }
+          ]
+        }
+      },
+      "commit": {
+        "kind": "chart_manage",
+        "correctAction": "momentum",
+        "prompt": "結合 11:45 ET 逼近午盤量縮時段與 K 線逐波推力變化，選出最精準的操作與理由：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "首波急拉後每段創高幅度明顯縮短（推力遞減）且正步入 12:00 午盤流動性枯竭窗，應主動小賺離場保住早盤戰果",
+            "ok": true,
+            "why": "推力遞減（Shortening of Thrust）疊加 11:45–12:00 美股午盤量縮體制，後續極高機率陷入陰跌回吐，主動小賺離場完全正確！"
+          },
+          {
+            "id": "o2",
+            "text": "價格尚未跌破開盤以來的上升趨勢與失效線，且成交量縮小代表賣壓不重，應直接抱過午盤等待下午兩點機構回流",
+            "ok": false,
+            "why": "把「午盤前量能枯竭＋創高乏力」誤認為無賣壓健康整理，後續事實證明利潤從 +1.28R 一路緩跌吐回至 +0.31R。"
+          },
+          {
+            "id": "o3",
+            "text": "因為目前帳面獲利仍略低於 1.5R，過早出場會拉低長期平均盈虧比，必須堅持至少見到 2R 目標價才允許獲利了結",
+            "ok": false,
+            "why": "違背你的核心交易紅線！能否續抱取決於盤面推力與時段體制條件，而不是為了湊事後好看的平均盈虧比硬扛衰竭單。"
+          },
+          {
+            "id": "o4",
+            "text": "午盤前量能衰退往往意味多空主力已經離場，此時應直接在平倉多單後立刻放空，賺取午後跌回開盤價的均值回歸段",
+            "ok": false,
+            "why": "午盤低流動性時段同樣是空頭假破位與來回雙巴的地獄，多單收網後應保持空手觀察而非手癢反手開空。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "「推力逐波縮短（Shortening of Thrust）」＋「11:45 ET 逼近午盤流動性枯竭窗」＝ 早盤波段收尾訊號，主動小賺落袋比硬扛午盤陰跌高明得多。",
+        "boundaryFlip": "若在 10:15 黃金窗出現強大成交量再度放量突破 PMH $44.60 且大盤同步拉升，則推力重啟而非衰退。",
+        "memoryHook": "早盤波段走到 11:45 推力遞減＝落袋收工，別讓午盤把早盤利潤磨乾！",
+        "simR": {
+          "correct": 1.1,
+          "wrong": 0.23,
+          "suboptimal": 0.4
+        },
+        "termsTagged": [
+          "Momentum Deterioration",
+          "Time-of-Day Regime"
+        ],
+        "provenance": {
+          "tier": "real_kline",
+          "badge": "📊 真實公開歷史數據去識別化切片（REAL-09）",
+          "title": "美股真實 60m/15m 切片 ＋ Weis 推力縮短（Shortening of Thrust）與美股午盤體制",
+          "summary": "真實歷史切片呈現首波拉升後推力遞減並大幅回吐之走勢，結合美東午盤流動性特徵檢驗主動出場判斷。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/volume",
+          "scanKeywords": [
+            "Shortening of Thrust",
+            "Midday Doldrums (12:00-13:30 ET)",
+            "Momentum Fade"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-cht-noise-hold",
+      "difficulty": 3,
+      "domain": "chart",
+      "quadrants": [
+        "kline_structure",
+        "catalyst"
+      ],
+      "conceptId": "wick-hold-then-true-break",
+      "twinId": "v10-l3-cht-wick-then-true-bd",
+      "stageReq": 3,
+      "lessonQid": "q21",
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "SIM-N13｜10:30 ET 60m + 15m 切片與盤中快訊幹擾",
+      "revealTitle": "盤中跳出同業雜訊與社群看空，但 K 線穩守失效線展開主升（雙胞胎 B：抗洗盤）",
+      "etClock": "10:30 ET",
+      "sessionRegime": "早盤中段盤整洗盤期",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SIM-N13",
+          "price": 82.6,
+          "gap": "+4.8%",
+          "rvol": "4.1x",
+          "preVol": "3.0M 股",
+          "vwap": 81.95,
+          "spread": "$0.04 (0.05%)",
+          "levels": {
+            "pmh": 83.4,
+            "pml": 80.5,
+            "pdh": 81.2,
+            "pdl": 78.9,
+            "keyWall": "上方空間開闊至 $86.50"
+          },
+          "shortData": {
+            "float": "175M 股",
+            "shortFloat": "5.8%",
+            "turnover": "0.04x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.32% (穩守 VWAP)",
+            "qqq": "+0.48% (偏多)",
+            "us10y": "-2.0 bp",
+            "sector": "穩健偏多",
+            "vix": "15.5（低波）"
+          }
+        },
+        "chart": {
+          "code": "REAL-13",
+          "htfLabel": "60m",
+          "ltfLabel": "15m",
+          "entry": 97.69,
+          "invalidation": 96.87,
+          "unitR": 0.82,
+          "frictionR": 0.06,
+          "startReveal": 4,
+          "idealBars": [
+            8,
+            9
+          ],
+          "idealAction": "hold",
+          "htfBars": [
+            {
+              "o": 98.66,
+              "h": 99.17,
+              "l": 95.33,
+              "c": 96.48,
+              "v": 1712,
+              "vwap": 99.06
+            },
+            {
+              "o": 96.46,
+              "h": 98.17,
+              "l": 96.38,
+              "c": 97.55,
+              "v": 787,
+              "vwap": 98.67
+            },
+            {
+              "o": 97.48,
+              "h": 100.75,
+              "l": 96.52,
+              "c": 99.51,
+              "v": 604,
+              "vwap": 98.71
+            },
+            {
+              "o": 99.52,
+              "h": 103.36,
+              "l": 99.43,
+              "c": 102.94,
+              "v": 494,
+              "vwap": 99.06
+            },
+            {
+              "o": 102.9,
+              "h": 104.81,
+              "l": 102.28,
+              "c": 104.73,
+              "v": 377,
+              "vwap": 99.44
+            },
+            {
+              "o": 104.73,
+              "h": 104.73,
+              "l": 103.52,
+              "c": 104.15,
+              "v": 400,
+              "vwap": 99.79
+            },
+            {
+              "o": 104.0,
+              "h": 104.5,
+              "l": 103.06,
+              "c": 104.21,
+              "v": 501,
+              "vwap": 100.15
+            },
+            {
+              "o": 108.96,
+              "h": 109.23,
+              "l": 104.94,
+              "c": 106.48,
+              "v": 1040,
+              "vwap": 101.18
+            },
+            {
+              "o": 106.55,
+              "h": 109.36,
+              "l": 106.31,
+              "c": 109.12,
+              "v": 574,
+              "vwap": 101.73
+            },
+            {
+              "o": 109.08,
+              "h": 109.43,
+              "l": 107.54,
+              "c": 107.76,
+              "v": 418,
+              "vwap": 102.08
+            }
+          ],
+          "bars": [
+            {
+              "o": 104.0,
+              "h": 104.19,
+              "l": 97.32,
+              "c": 99.68,
+              "v": 1993,
+              "vwap": 100.4,
+              "st": "pre",
+              "tape": "開盤動能展開，成交量放大。"
+            },
+            {
+              "o": 99.63,
+              "h": 100.95,
+              "l": 98.41,
+              "c": 100.61,
+              "v": 676,
+              "vwap": 100.29,
+              "st": "pre",
+              "tape": "早盤震盪換手，觀察承壓反應。"
+            },
+            {
+              "o": 100.56,
+              "h": 100.88,
+              "l": 97.81,
+              "c": 97.9,
+              "v": 583,
+              "vwap": 100.04,
+              "st": "pre",
+              "tape": "回踩測試低點承接，準備確認結構。"
+            },
+            {
+              "o": 97.87,
+              "h": 98.09,
+              "l": 96.87,
+              "c": 97.69,
+              "v": 802,
+              "vwap": 99.55,
+              "st": "valid_hold",
+              "tape": "✅ 【進場 $97.69】承壓結構確認進場，事前失效線嚴守 $96.87 (-1R)。"
+            },
+            {
+              "o": 97.7,
+              "h": 97.73,
+              "l": 96.05,
+              "c": 97.43,
+              "v": 746,
+              "vwap": 99.16,
+              "st": "valid_hold",
+              "tape": "結構未破失效線 $96.87，量價仍在可控波動範圍（收 $97.43）。",
+              "noise": "📻 [社群雜訊] 論壇狂刷「這檔漲不動了啦，主力出貨快空死它！」（查 SEC 並無任何 424B5／8-K 利空）"
+            },
+            {
+              "o": 97.43,
+              "h": 98.79,
+              "l": 97.28,
+              "c": 98.64,
+              "v": 428,
+              "vwap": 99.08,
+              "st": "valid_hold",
+              "tape": "結構未破失效線 $96.87，量價仍在可控波動範圍（收 $98.64）。",
+              "noise": "📻 [社群雜訊] 論壇狂刷「這檔漲不動了啦，主力出貨快空死它！」（查 SEC 並無任何 424B5／8-K 利空）"
+            },
+            {
+              "o": 98.6,
+              "h": 98.99,
+              "l": 98.27,
+              "c": 98.8,
+              "v": 352,
+              "vwap": 99.06,
+              "st": "valid_hold",
+              "tape": "結構未破失效線 $96.87，量價仍在可控波動範圍（收 $98.80）。"
+            },
+            {
+              "o": 98.77,
+              "h": 99.28,
+              "l": 98.16,
+              "c": 98.21,
+              "v": 363,
+              "vwap": 99.03,
+              "st": "valid_hold",
+              "tape": "結構未破失效線 $96.87，量價仍在可控波動範圍（收 $98.21）。"
+            },
+            {
+              "o": 98.19,
+              "h": 98.23,
+              "l": 97.75,
+              "c": 97.87,
+              "v": 315,
+              "vwap": 98.97,
+              "st": "valid_hold",
+              "tape": "🚀 雜訊洗完浮額後買盤重新主導上攻！",
+              "noise": "🚀 盤整消化完畢放量拉升，推進波段成形！"
+            },
+            {
+              "o": 97.85,
+              "h": 98.69,
+              "l": 97.85,
+              "c": 98.6,
+              "v": 242,
+              "vwap": 98.95,
+              "st": "momentum_fade",
+              "tape": "📈 推升波段進入末段，可依動能放緩主動落袋！"
+            }
+          ],
+          "hesitationSec": 16,
+          "contractOptions": [
+            {
+              "id": "c_strict",
+              "text": "合約 A：僅以一手官方實質衝擊或 K 線實體收破失效線為撤退依據，不被未經證實社群雜訊洗出場",
+              "valid": true
+            },
+            {
+              "id": "c_loose",
+              "text": "合約 B：盤中只要看到任何負面板塊傳聞就立刻無條件平倉，寧可錯殺也不續抱",
+              "valid": false
+            }
+          ],
+          "intradayAlerts": {
+            "5": {
+              "time": "10:15 ET",
+              "src": "市場快訊",
+              "text": "社群討論區熱傳某匿名空頭帳號貼文稱「同產業小型二線廠本季接單放緩，本板塊恐全面見頂」，短線出現一陣獲利回吐賣壓。"
+            },
+            "6": {
+              "time": "10:30 ET",
+              "src": "EDGAR 核對",
+              "text": "查核本檔公司最新申報與新聞：無任何 424B5、無營運下修公告，且盤中回檔量能明顯萎縮。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "chart_manage",
+        "correctAction": "hold",
+        "prompt": "盤中第 6 根突然彈出負面社群傳聞引發短暫回撤！對照 K 線結構與一手核對，正確處置是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "傳聞缺乏本檔一手官方佐證、回撤量縮且始終未收破失效線與 VWAP，應嚴守進場前合約過濾雜訊、耐心續抱",
+            "ok": true,
+            "why": "與雙胞胎 A 的真破位形成強烈對照！實盤每天都有無數社群看空與同業小新聞，只要價格結構未破、無一手實質利空，就絕不自亂陣腳。"
+          },
+          {
+            "id": "o2",
+            "text": "既然社群已開始流傳同業接單放緩的負面消息，為避免發酵成盤中急殺，應在尚未破位前先市價平倉落袋為安",
+            "ok": false,
+            "why": "被匿名社群雜訊與單根量縮回撤嚇出場，正是「Paranoia Bias（過度草木皆兵）」最常見的虧損來源：錯失整段乾淨主升段。"
+          },
+          {
+            "id": "o3",
+            "text": "盤中回撤測試過失效線附近代表上方套牢沉重，即便沒有實質利空亦屬動能衰竭，應立刻依動能離場原則退出",
+            "ok": false,
+            "why": "縮量測試承接不破並隨即恢復推升，與高檔爆量滯漲的動能衰竭完全相反，不應混用離場理由。"
+          },
+          {
+            "id": "o4",
+            "text": "確認匿名空頭貼文屬於假消息後，代表所有賣盤即將被迫認錯回補，應立刻加倍槓桿至 2R 追買博取主升段",
+            "ok": false,
+            "why": "確認沒利空代表「維持原計畫 1R 續抱」，絕不構成情緒性臨時把單筆風險翻倍至 2R 的理由。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "同樣是盤中震盪，雙胞胎 A 是實體收破失效線（真破位），本題是匿名社群雜訊＋量縮不破失效線（抗洗盤續抱）。",
+        "boundaryFlip": "若第 6 根跳出的是本檔自己遞交的 Form 424B5 折價發行且 K 線同步爆量實體收破失效線，則立刻撤離絕不猶豫。",
+        "memoryHook": "盤中聽到利空先看兩樣東西：是不是「本檔一手官方」？「K 線有沒有實體收破」？兩者皆否＝雜訊！",
+        "simR": {
+          "correct": 1.65,
+          "wrong": 0.1,
+          "suboptimal": 0.2
+        },
+        "termsTagged": [
+          "Thesis Invalidation",
+          "Belief Updating",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "real_kline",
+          "badge": "📊 真實公開歷史數據去識別化切片（REAL-13）",
+          "title": "美股真實 60m/15m 切片：量縮洗盤守穩結構 vs. 社群雜訊過濾",
+          "summary": "真實歷史價量呈現盤整守穩後展開正向波段，訓練在雜訊干擾下仍以一手證據與價格結構為核心依據。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/volume",
+          "scanKeywords": [
+            "Signal vs Noise",
+            "Low-Volume Pullback",
+            "Primary Source Verification"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-int-secondary-vs-primary",
+      "difficulty": 3,
+      "domain": "intel",
+      "quadrants": [
+        "sec_dilution",
+        "catalyst"
+      ],
+      "conceptId": "secondary-vs-primary-offering",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q24",
+      "fatalOnWrong": false,
+      "errorCause": "missed_pull",
+      "neutralTitle": "EDGAR｜08:38 ET 機構釋股申報條文解析",
+      "revealTitle": "Secondary Offering（老股轉讓非稀釋）vs. Primary 新股增發之精細分水嶺",
+      "etClock": "08:38 ET",
+      "sessionRegime": "盤前籌碼定價細審窗",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "PLNT-S",
+          "price": 62.1,
+          "gap": "-4.8%",
+          "rvol": "4.2x",
+          "preVol": "2.8M 股",
+          "vwap": 61.9,
+          "spread": "$0.05 (0.08%)",
+          "levels": {
+            "pmh": 62.6,
+            "pml": 60.8,
+            "pdh": 65.5,
+            "pdl": 64.1,
+            "keyWall": "定價 $61.50 機構承銷價格帶"
+          },
+          "shortData": {
+            "float": "118M 股",
+            "shortFloat": "4.1%",
+            "turnover": "0.02x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.25% (平穩)",
+            "qqq": "+0.35% (偏強)",
+            "us10y": "-1.5 bp",
+            "sector": "消費成長偏穩",
+            "vix": "15.8（正常）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "07:12",
+            "src": "快訊標題",
+            "role": "risk",
+            "text": "快訊：公司宣布透過承銷商以每股 $61.50 定價發行 600 萬股普通股，盤前股價回落至 $62.10（-4.8%）。"
+          },
+          {
+            "phase": 1,
+            "time": "07:45",
+            "src": "論壇討論",
+            "role": "noise",
+            "text": "散戶論壇有人發文稱「公司又缺錢印股票稀釋了，今天開盤準備腰斬崩盤！」。"
+          },
+          {
+            "phase": 2,
+            "time": "08:35",
+            "src": "盤口追蹤",
+            "role": "risk",
+            "text": "股價自盤前低點 $60.80 迅速放量拉回 $62.10（高於承銷定價 $61.50）並站上盤前 VWAP。"
+          }
+        ],
+        "vault": {
+          "maxPulls": 2,
+          "criticalKeys": [
+            "edgar_text"
+          ],
+          "items": {
+            "edgar_text": {
+              "label": "🏛️ 調閱 SEC 424B5 募集資金用途與售股方條文",
+              "content": "條文載明：本次 100% 為 Selling Stockholders（早期創投基金）出售既有老股（Secondary Offering），公司不發行任何新股、不拿資金、總股本零稀釋，且承銷超額認購無附贈權證。"
+            },
+            "balance_sheet": {
+              "label": "📑 查核最新 10-Q 資產負債表",
+              "content": "公司現金流為正、帳上現金充裕且無短期債務壓力，並非燒錢缺現金企業。"
+            },
+            "peer_news": {
+              "label": "🌐 查核同板塊消費股盤前動態",
+              "content": "同業今日均無重大消息，表現隨標普指數小幅震盪。"
+            },
+            "analyst_old": {
+              "label": "📄 查核上季分析師研報",
+              "content": "上季多數券商維持持有與買進評等，未涉及本次老股轉讓事件。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "requireWave1Intent": true,
+        "requireFeedMark": true,
+        "actionSpectrum": [
+          {
+            "id": "wait",
+            "label": "⏳ 不盲目放空！屬無稀釋老股折價轉讓，等開盤確認 $61.50 定價承接再評估方向"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 認定增資稀釋崩盤，開盤直接追空看跌 20%"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 認定完全沒賣壓，盤前直接滿倉搶反彈"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 直接歸類為燒錢公司增資拉黑"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "請先標記關鍵線索、調閱 SEC 條文並推進兩波情報。對比快訊標題與條文真相，正確的實戰定性是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "條文屬老股轉讓（Secondary Offering，零新股無權證），非缺錢印股崩盤；開盤以 $61.50 承銷價觀察承接",
+            "ok": true,
+            "why": "完美區分「Secondary 老股轉讓（總股本不變、常見機構買盤在承銷價承接反拉）」與「Primary 缺錢折價發新股＋權證倒貨」，既不盲空也不亂搶。"
+          },
+          {
+            "id": "o2",
+            "text": "只要出現 Form 424B5 折價售股一律代表籌碼毀滅性稀釋，盤前反彈回 $62.10 正是機構誘多出貨，應於開盤立刻市價放空",
+            "ok": false,
+            "why": "漏看條文中「100% Selling Stockholders、零新股稀釋、超額認購無權證」的決定性差異，在 $61.50 機構承接價上方盲空極易被軋回前收。"
+          },
+          {
+            "id": "o3",
+            "text": "既然公司沒有增發新股且財務穩健，代表這次 600 萬股轉讓對盤口完全不具任何短線供給壓力，盤前即可滿倉搶多博取回補缺口",
+            "ok": false,
+            "why": "老股轉讓雖不稀釋 EPS，但 600 萬股仍會在開盤瞬間帶來短線換手賣壓，盤前直接滿倉搶反彈未等開盤確認承接過於躁進。"
+          },
+          {
+            "id": "o4",
+            "text": "早期創投選擇出售持股必然代表公司核心業務即將爆發財務危機，其利空嚴重度遠勝公司自行增發新股，必須果斷放空",
+            "ok": false,
+            "why": "創投基金依基金存續期分批獲利了結屬美股常態，且最新 10-Q 確認公司現金流健康，不能憑猜測將其等同於財務危機。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "同樣是 Form 424B5，關鍵分水嶺在條文內是否寫著「Selling Stockholders / Secondary Offering（老股轉讓、零新股、無權證）」：它有短線承銷價換手壓力，但絕非燒錢稀釋崩盤，開盤盯 $61.50 承接定方向。",
+        "boundaryFlip": "若條文寫著「Primary Offering by the Company（新發新股）」且折價 25% 附贈 1:1 權證，則立刻翻轉為高危稀釋砸盤。",
+        "memoryHook": "看到 424B5 先看誰在賣股：老股轉讓（Secondary）盯承銷價承接；公司缺錢發新股＋權證才是稀釋殺豬盤！",
+        "simR": {
+          "correct": 1.1,
+          "wrong": -1.7,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "Secondary Offering",
+          "424B5",
+          "Warrants"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ SEC 證券發行分類官方依據",
+          "title": "SEC Investor.gov：Secondary Offering（次級老股轉讓）與 Primary Offering 之差異",
+          "summary": "Secondary Offering 為既有股東轉讓股份，不增加流通總股數亦不稀釋 EPS，與公司增發新股募資機制不同。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/secondary-offering",
+          "scanKeywords": [
+            "Selling Stockholders",
+            "Secondary Offering",
+            "Will Not Receive Any Proceeds"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-int-fomc-presser-flip",
+      "difficulty": 3,
+      "domain": "intel",
+      "quadrants": [
+        "macro_pricing",
+        "regime_clock_vix"
+      ],
+      "conceptId": "fomc-statement-vs-presser",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q12",
+      "fatalOnWrong": true,
+      "errorCause": "wave_anchor",
+      "neutralTitle": "聯準會日｜14:05 → 14:38 ET 兩波總經事件追蹤",
+      "revealTitle": "14:00 FOMC 聲明偏鴿急拉 → 14:35 記者會口風轉鷹反殺（雙波抗錨定）",
+      "etClock": "14:38 ET",
+      "sessionRegime": "FOMC 雙波定價反轉窗",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "QQQ-REF",
+          "price": 504.2,
+          "gap": "+1.1%",
+          "rvol": "3.6x",
+          "preVol": "48M 股",
+          "vwap": 502.4,
+          "spread": "$0.06 (0.01%)",
+          "levels": {
+            "pmh": 506.8,
+            "pml": 499.5,
+            "pdh": 503.1,
+            "pdl": 497.2,
+            "keyWall": "14:05 急拉高點 $506.80 轉為套牢壓"
+          },
+          "shortData": {
+            "float": "ETF",
+            "shortFloat": "N/A",
+            "turnover": "高流動性",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.9%→+0.2% 回吐",
+            "qqq": "+1.5%→+0.4% 急殺",
+            "us10y": "-6 bp → +5 bp 逆轉",
+            "sector": "科技領跌回吐",
+            "vix": "21.2（急升）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "14:00",
+            "src": "聯準會聲明",
+            "role": "risk",
+            "text": "FOMC 維持基準利率不變，聲明稿刪除了前次「不排除再升息」措辭，市場首波解讀偏鴿，QQQ 五分鐘內飆升 +1.5%，10Y 債息急跌 6 bp。"
+          },
+          {
+            "phase": 1,
+            "time": "14:12",
+            "src": "快訊評論",
+            "role": "noise",
+            "text": "多家媒體頭條打出「聯準會正式轉向寬鬆週期！科技股啟動軋空行情」。"
+          },
+          {
+            "phase": 2,
+            "time": "14:35",
+            "src": "記者會逐字",
+            "role": "core",
+            "text": "主席於記者會 Q&A 明確回擊市場降息預期：「現在討論下季降息仍言之過早，若核心服務通膨黏性未消，利率將維持高檔更長時間。」"
+          },
+          {
+            "phase": 2,
+            "time": "14:37",
+            "src": "債市與盤口",
+            "role": "core",
+            "text": "2 年期與 10 年期美債殖利率瞬間由跌翻漲逾 11 bp，QQQ 放量長黑吞噬 14:05 漲幅大半並跌回開盤拉升中軸。"
+          }
+        ],
+        "vault": {
+          "maxPulls": 2,
+          "criticalKeys": [
+            "fed_watch"
+          ],
+          "items": {
+            "fed_watch": {
+              "label": "🏛️ 查核 CME FedWatch 即時降息機率變化",
+              "content": "記者會 Q&A 後短短 4 分鐘內，市場定價下季降息機率由 68% 驟降至 39%，利率期貨全面轉鷹。"
+            },
+            "sep_table": {
+              "label": "📊 查核本次是否發布 SEP 點陣圖",
+              "content": "本次為非季度會議未更新點陣圖，市場定價完全聚焦聲明措辭與主席口頭指引。"
+            },
+            "retail_flow": {
+              "label": "💬 查核社群多空情緒",
+              "content": "多數散戶仍在討論 14:00 聲明轉鴿，認為 14:37 回檔是上車好機會。"
+            },
+            "gold_tick": {
+              "label": "🌐 查核美元指數（DXY）反應",
+              "content": "美元指數 DXY 同步急拉突破當日高點，風險資產全面承壓。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "requireWave1Intent": true,
+        "requireFeedMark": true,
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 趁 14:37 回檔照 14:00 鴿派結論逢低追多科技股"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 立刻推翻 14:00 偏多假設！空手觀察 14:45 後結構重定價，絕不接飛刀"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 減半倉接多博取記者會結束前反彈"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 直接結束今日科技股多頭操作並嚴防尾盤跳水"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "第 1 波聲明看似轉鴿、第 2 波主席記者會正面潑冷水且債息逆轉 11 bp！考驗 Belief Updating 修正能力：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "主席記者會明確否認近期降息，已驅動利率期貨降息機率由 68% 驟降至 39% 與債息逆轉，必須立刻推翻 14:00 偏多錨定、絕不逢低搶多",
+            "ok": true,
+            "why": "FOMC 日最經典的「14:00 假方向、14:35 真方向」翻盤！利率期貨與 10Y 債息瞬間逆轉 11 bp 已宣判 14:00 偏多假設死刑，立刻更新信念。"
+          },
+          {
+            "id": "o2",
+            "text": "正式書面聲明已刪除升息措辭，主席口頭表態僅屬平衡市場情緒的例行太極，14:37 回落正好提供接多科技股的絕佳買點",
+            "ok": false,
+            "why": "典型的「第一波錨定錯誤」！忽視 CME FedWatch 降息機率暴跌近 30 個百分點與美債殖利率翻紅，硬接機構倒貨飛刀。"
+          },
+          {
+            "id": "o3",
+            "text": "目前 QQQ 仍維持在 +0.4% 且高於盤中 VWAP，代表整體多頭結構毫髮無傷，先以 0.5R 逢低布局即可穩健參與尾盤拉升",
+            "ok": false,
+            "why": "14:35 剛觸發劇烈利率重定價，+0.4% 只是正在急跌途中的中繼快照，剛轉鷹的債市賣壓常在 14:45–15:30 持續倒貨殺穿 VWAP。"
+          },
+          {
+            "id": "o4",
+            "text": "FOMC 會議後兩小時內多空完全隨機無任何趨勢可言，無論記者會釋出何種信號，美債殖利率與降息機率都不具盤中參考價值",
+            "ok": false,
+            "why": "14:35 記者會配合利率期貨與 10Y 債息同向劇烈重定價，往往能驅動尾盤極具方向性的單邊大趨勢，並非無意義隨機雜訊。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "14:00 聲明只是第一波；14:35 記者會把降息機率從 68% 打到 39% 且債息急翻 +11 bp，必須秒殺早先偏多錨定，空手等新結構重定價。",
+        "boundaryFlip": "若 14:35 記者會主席順著聲明確認「已接近降息門檻」且 10Y 債息繼續破底，才構成雙波共振的真突破多頭。",
+        "memoryHook": "FOMC 日 14:00 的第一波常是假動作！真方向永遠看 14:35 記者會＋10Y 債息＋降息機率！",
+        "simR": {
+          "correct": 0.9,
+          "wrong": -1.9,
+          "suboptimal": -0.2
+        },
+        "termsTagged": [
+          "FOMC SEP",
+          "Belief Updating",
+          "Time-of-Day Regime"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ Federal Reserve FOMC 雙階段發布機制依據",
+          "title": "Federal Reserve：FOMC Statement (14:00 ET) 與 Chair's Press Conference (14:30 ET)",
+          "summary": "聯準會決議分聲明與記者會兩階段釋出訊息，市場常於記者會問答環節大幅修正第一階段之利率預期。",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "scanKeywords": [
+            "FOMC Press Conference 14:30 ET",
+            "Rate Cut Probability Repricing",
+            "Higher for Longer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-int-midday-quad-witch",
+      "difficulty": 3,
+      "domain": "intel",
+      "quadrants": [
+        "regime_clock_vix",
+        "micro_exec"
+      ],
+      "conceptId": "quad-witching-midday-chop",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q22",
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "盤中時段｜12:35 ET 四巫日午盤量能異動判讀",
+      "revealTitle": "四巫日（Quadruple Witching）撞上 12:35 ET 午盤低流動性假突破",
+      "etClock": "12:35 ET",
+      "sessionRegime": "季月第三個週五・午盤流動性枯竭窗",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "NVDA-S",
+          "price": 134.95,
+          "gap": "+1.4%",
+          "rvol": "1.3x",
+          "preVol": "31M 股",
+          "vwap": 134.6,
+          "spread": "$0.04 (0.03%)",
+          "levels": {
+            "pmh": 135.4,
+            "pml": 133.2,
+            "pdh": 135.0,
+            "pdl": 132.1,
+            "keyWall": "$135.00 週期權巨量未平倉釘價區（Pinning）"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "1.2%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.15% (窄幅橫盤)",
+            "qqq": "+0.20% (量縮橫盤)",
+            "us10y": "+0.5 bp",
+            "sector": "午盤無方向",
+            "vix": "14.4（低波釘盤）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "12:25",
+            "src": "衍生品日曆",
+            "role": "core",
+            "text": "今日為季月第三個週五「四巫日（Quadruple Witching）」，股指期貨、股指選擇權、個股選擇權與單一股票期貨同日到期結算。"
+          },
+          {
+            "phase": 1,
+            "time": "12:34",
+            "src": "盤口狀態",
+            "role": "core",
+            "text": "美東 12:34 午盤時段，標的價格兩度微幅戳穿 $135.00 整數關卡後隨即縮量跌回 $134.90，在 $135.00 履約價周邊累積龐大當日到期選擇權未平倉。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 趁第 3 次嘗試突破 $135.00 全倉追多"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 認定 $135.00 必成鐵頂直接滿倉放空"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 跳過午盤期權釘價磨盤，等下午放量脫離區間再看"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 四巫日全天嚴禁做任何大型權值股"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "結合 12:35 ET 午盤時段與四巫日 $135.00 選擇權巨量未平倉釘價現象，最精準的盤中操作是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "四巫日午盤疊加 $135.00 巨量選擇權造市商 Gamma 對沖釘價（Pinning），極易反覆假突破雙巴，應空手觀望等待放量脫離區間",
+            "ok": true,
+            "why": "到期日最大痛點與造市商 Delta/Gamma 對沖常把股價死釘在整數履約價附近，加上 12:35 ET 午盤本身流動性低，硬追突破只是反覆被停損割韭菜。"
+          },
+          {
+            "id": "o2",
+            "text": "既然已經兩次測試 $135.00 沒有大跌，代表上方賣盤已被吸收殆盡，第三次突破必引發巨量空頭回補單邊大行情，應立刻滿倉追進",
+            "ok": false,
+            "why": "忽略了四巫日 $135.00 選擇權到期釘價效應與 12:35 午盤量能退潮，這時測試整數關卡多半是造市商對沖抽插而非真突破。"
+          },
+          {
+            "id": "o3",
+            "text": "兩度上攻 $135.00 失敗代表買盤徹底枯竭，且大盤窄幅橫盤無推力，應在 $134.95 直接滿倉放空博取急殺跌破前日低點",
+            "ok": false,
+            "why": "在低波釘盤（Pinning）裡做空跟追多一樣慘：價格跌到 $134.60 造市商又會買回來把你拉回 $135.00 掃損。"
+          },
+          {
+            "id": "o4",
+            "text": "四巫日結算機制會令全市場所有個股從早盤到收盤完全無法形成趨勢，因此遇到四巫日一律應整天關機不得交易任何標的",
+            "ok": false,
+            "why": "四巫日早盤有獨立重磅催化的個股及尾盤 15:30 結算失衡依然可能出現大波動；應避開的是「午盤無催化＋履約價釘盤磨損」。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "12:35 ET 午盤量縮 ＋ 四巫日 $135.00 巨量選擇權到期釘價（Pin Risk）＝ 追多追空都會被來回雙巴的磨肉機，空手 Wait 勝率最高。",
+        "boundaryFlip": "若該股今日有獨立重磅 8-K 財報且於 10:15 早盤黃金窗挾 RVOL 5x 強勢脫離所有到期履約價密集區，則不受午盤釘價束縛。",
+        "memoryHook": "四巫日＋午盤＋整數履約價磨盤＝造市商釘價區，手癢做突破就是送停損費！",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -1.3,
+          "suboptimal": -0.1
+        },
+        "termsTagged": [
+          "Time-of-Day Regime",
+          "Action Bias",
+          "VIX"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ CME / OCC 衍生品到期結算機制依據",
+          "title": "CME Group：Quarterly Equity Index Expiration（Quadruple Witching）與 Pin Risk",
+          "summary": "季月第三個週五多重衍生品同步到期，常於午盤無新聞段引發整數履約價釘盤與尾盤巨量調倉波動。",
+          "url": "https://www.cmegroup.com/education/courses/introduction-to-equity-index-products.html",
+          "scanKeywords": [
+            "Quadruple Witching",
+            "Option Pinning",
+            "Midday Chop"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-int-treasury-auction",
+      "difficulty": 3,
+      "domain": "intel",
+      "quadrants": [
+        "macro_pricing",
+        "regime_clock_vix"
+      ],
+      "conceptId": "treasury-auction-tail-shock",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q12",
+      "fatalOnWrong": false,
+      "errorCause": "missed_pull",
+      "neutralTitle": "盤中異動｜13:03 ET 午後美股與債息突發連動",
+      "revealTitle": "美東 13:00 長天期美債拍賣出現大幅尾差（Tail）引發盤中急殺",
+      "etClock": "13:03 ET",
+      "sessionRegime": "美東午後 13:00 債券拍賣突發窗口",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "SOXL-REF",
+          "price": 38.4,
+          "gap": "+1.9%",
+          "rvol": "2.1x",
+          "preVol": "22M 股",
+          "vwap": 38.65,
+          "spread": "$0.04 (0.10%)",
+          "levels": {
+            "pmh": 39.2,
+            "pml": 37.8,
+            "pdh": 38.9,
+            "pdl": 37.1,
+            "keyWall": "剛放量跌破盤中 VWAP $38.65"
+          },
+          "shortData": {
+            "float": "高流動性",
+            "shortFloat": "N/A",
+            "turnover": "高流動性",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.45%→+0.05% 急跌",
+            "qqq": "+0.70%→+0.08% 急跌",
+            "us10y": "+7.8 bp 瞬間拉升",
+            "sector": "科技與高久期股全面急挫",
+            "vix": "19.5（突升）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "12:55",
+            "src": "盤面狀態",
+            "role": "risk",
+            "text": "午後盤面原本平穩，科技板塊維持在當日高檔區間，今日並無安排 FOMC 或 CPI 數據。"
+          },
+          {
+            "phase": 2,
+            "time": "13:02",
+            "src": "市場異動",
+            "role": "core",
+            "text": "美東 13:01 剛過，10 年期與 30 年期美債殖利率無預警飆升近 8 bp，納指期貨兩分鐘內垂直下殺 0.6%，科技股同步放量摜破 VWAP。"
+          }
+        ],
+        "vault": {
+          "maxPulls": 2,
+          "criticalKeys": [
+            "treasury_res"
+          ],
+          "items": {
+            "treasury_res": {
+              "label": "🏛️ 查核美國財政部 13:00 ET 國債拍賣結果",
+              "content": "30 年期美國公債拍賣需求慘澹：得標殖利率高於拍賣前二級市場利率（When-Issued）達 3.8 bps（大幅 Tail 尾差），海外間接投標比例創年內新低。"
+            },
+            "fed_cal": {
+              "label": "🗓️ 查核今日聯準會官員演說表",
+              "content": "今日 13:00 前後並無聯準會官員發表公開演說。"
+            },
+            "chip_news": {
+              "label": "📰 查核半導體公司突發新聞",
+              "content": "各大晶片廠並無任何公司層級負面新聞或財報警告。"
+            },
+            "social_rumor": {
+              "label": "💬 查核社群突發傳聞",
+              "content": "社群紛紛猜測是否爆發地緣戰事或某家銀行倒閉。"
+            }
+          }
+        }
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "requireWave1Intent": true,
+        "requireFeedMark": true,
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 確認科技股無公司利空，立刻趁急跌抄底撿便宜"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 確認為長債拍賣大幅 Tail 引發的系統性利率衝擊，停止做多並觀察債息是否止漲"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 直接認定市場爆發未公開地緣黑天鵝而盲目追空"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 買進半倉科技股賭 13:15 迅速深 V 彈回高點"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "13:01 無預警股債雙殺！調閱一手來源釐清真正觸發點後，最專業的盤中應對是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "30 年期美債拍賣出現 3.8 bps 大幅尾差（Tail）代表長債買盤疲弱推升殖利率，屬於實質系統性估值壓縮，絕不可因科技股無個別利空就逆勢接多",
+            "ok": true,
+            "why": "許多交易員只看 CPI 與 FOMC，卻漏掉每月 13:00 ET 的 10Y／30Y 美債拍賣！大幅 Tail 會直接抽高長端殖利率，對高估值科技股造成真實午後壓盤。"
+          },
+          {
+            "id": "o2",
+            "text": "既然查證所有半導體廠均無個別利空、也沒有聯準會官員談話，這波 13:01 急殺純屬演算法錯殺，應趁跌破 VWAP 立刻抄底做多",
+            "ok": false,
+            "why": "查錯方向或不懂美債拍賣 Tail 的殺傷力，把系統性長債利率衝擊誤判為「沒有新聞的無故錯殺」，接刀極易連吃數段陰跌。"
+          },
+          {
+            "id": "o3",
+            "text": "30 年期美債拍賣僅影響銀行與債券基金配置，與當日科技股短線資金流向毫無直接傳導機制，應完全忽略並維持原本做多計畫",
+            "ok": false,
+            "why": "長端美債殖利率是所有高估值成長股折現率的分母，30Y 拍賣慘澹瞬間就能打爆整個納指當日的多頭格局。"
+          },
+          {
+            "id": "o4",
+            "text": "拍賣出現尾差代表美國政府債務即刻違約危機爆發，應不計點差立刻滿倉市價放空所有科技股並預計留倉過夜",
+            "ok": false,
+            "why": "3.8 bps 尾差屬常見的需求疲弱利率重定價事件，過度恐慌誇大成債務違約並盲目追空留倉同樣違反日內紀律。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "美東 13:00 ET 的 10Y／30Y 美債拍賣出現大幅 Tail（得標利率遠高於拍前利率）＝ 實質推高殖利率的午後核彈，不可把科技股急挫當無故錯殺去抄底。",
+        "boundaryFlip": "若 13:00 拍賣需求爆棚出現「Stop-Through（得標利率低於拍前水準）」且 10Y 債息急跌，反而會引爆午後科技股強勢拉升。",
+        "memoryHook": "每月 13:00 ET 盯緊 10Y/30Y 美債拍賣：出現大幅 Tail（尾差）＝債息飆、成長股承壓！",
+        "simR": {
+          "correct": 0.6,
+          "wrong": -1.6,
+          "suboptimal": -0.2
+        },
+        "termsTagged": [
+          "Time-of-Day Regime",
+          "VIX",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ 美國財政部國債拍賣官方機制依據",
+          "title": "TreasuryDirect / U.S. Treasury：10-Year & 30-Year Treasury Note/Bond Auction 結果機制",
+          "summary": "長天期美債拍賣於美東 13:00 截止並公布 High Yield 與投標倍數，需求疲弱（Tail）常即刻推升美債殖利率衝擊股市。",
+          "url": "https://www.treasurydirect.gov/auctions/how-auctions-work/",
+          "scanKeywords": [
+            "Treasury Auction 13:00 ET",
+            "Auction Tail (bps)",
+            "Indirect Bidders"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-int-moc-late-entry",
+      "difficulty": 3,
+      "domain": "intel",
+      "quadrants": [
+        "regime_clock_vix",
+        "micro_exec"
+      ],
+      "conceptId": "moc-imbalance-late-session",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q22",
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "尾盤時段｜15:48 ET 突發放量突破評估",
+      "revealTitle": "15:48 ET 尾盤逼近 MOC 失衡公布窗：不為最後 12 分鐘開新當沖倉",
+      "etClock": "15:48 ET",
+      "sessionRegime": "尾盤最後 12 分鐘（15:50 MOC 失衡前夕）",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "CRWD-S",
+          "price": 342.8,
+          "gap": "+2.2%",
+          "rvol": "1.6x",
+          "preVol": "3.1M 股",
+          "vwap": 340.9,
+          "spread": "$0.11 (0.03%)",
+          "levels": {
+            "pmh": 342.6,
+            "pml": 337.1,
+            "pdh": 342.5,
+            "pdl": 334.8,
+            "keyWall": "剛於 15:47 放量越過日高 $342.60"
+          },
+          "shortData": {
+            "float": "230M 股",
+            "shortFloat": "2.4%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.45% (高檔)",
+            "qqq": "+0.60% (高檔)",
+            "us10y": "-1.5 bp",
+            "sector": "資安溫和偏強",
+            "vix": "14.9（低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "15:47",
+            "src": "盤面觀察",
+            "role": "core",
+            "text": "美東 15:47（距離 16:00 正規盤收盤僅剩 13 分鐘，距離 15:50 交易所公布 MOC 尾盤失衡量僅剩 3 分鐘），標的突破當日高點 $342.60，今日你尚未有任何該股部位。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 趁尾盤放量創日高立刻全倉追多衝刺最後 10 分鐘"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 降半倉進場若 16:00 沒漲就順便留倉過夜"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 拒絕在 15:48 MOC 失衡前新開當沖倉 (Hard PASS)"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 賭尾盤必然獲利了結直接市價放空"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "15:48 ET 出現看似完美的創日高突破，但距離收盤僅剩 12 分鐘且 15:50 將公布 MOC 失衡。純日內當沖的正確紀律是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "距收盤僅 12 分鐘且即將進入 15:50 MOC 機構被動調倉失衡隨機掃盤期，純當沖時間空間皆嚴重不足應堅決 PASS 收工",
+            "ok": true,
+            "why": "最後 10 分鐘受指數基金 MOC 買賣失衡主導，常常 15:50 一公布反向失衡就瞬間垂直抽插 1%，完全不是技術結構能控制的戰場。"
+          },
+          {
+            "id": "o2",
+            "text": "突破整天盤整高點出現在 15:47 代表大機構正在尾盤搶籌，立刻滿倉進場可穩穩吃下最後 12 分鐘的單邊拉尾盤紅利",
+            "ok": false,
+            "why": "在 15:50 MOC 公布前追高，一旦該股被納入被動基金尾盤賣方失衡（Sell Imbalance），15:51 瞬間就會反向急砸讓你措手不及。"
+          },
+          {
+            "id": "o3",
+            "text": "考量剩餘時間較短先降半倉進場，若 16:00 收盤前漲幅不如預期就直接留倉過夜，等隔天跳空開高再從容獲利了結",
+            "ok": false,
+            "why": "絕不把「當沖交易」臨時偷換成「隔夜波段」來掩飾進場時機錯誤！盤後突發財報或總經跳空風險完全超出日內 1R 模型。"
+          },
+          {
+            "id": "o4",
+            "text": "尾盤最後 15 分鐘屬於當沖獲利回吐高發期，所有創日高突破必然反轉收黑，應直接趁 $342.80 反向放空賺取尾盤下殺",
+            "ok": false,
+            "why": "同理，若 15:50 公布的是巨額買方失衡（Buy Imbalance），尾盤反手放空會在最後 5 分鐘被機構被動買盤一路拉高碾壓。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "15:48 ET 距收盤僅 12 分鐘且 15:50 即將公布 MOC 被動基金失衡量，純日內交易已喪失結構演進時間並面臨隨機掃盤，堅決 PASS 絕不轉隔夜。",
+        "boundaryFlip": "若同一組突破結構發生在 10:15 ET 早盤黃金窗（且有 5 小時演進空間與乾淨 RVOL），則是優質順勢進場點。",
+        "memoryHook": "15:45 後只收網不開新倉！別把最後 10 分鐘的 MOC 隨機失衡當成技術突破。",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -1.25,
+          "suboptimal": -0.2
+        },
+        "termsTagged": [
+          "MOC Imbalance",
+          "Time-of-Day Regime",
+          "Action Bias"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ NYSE / Nasdaq 收盤競價（MOC）官方規則依據",
+          "title": "Nasdaq Closing Cross（15:50 ET NOII Imbalance）尾盤失衡與機構被動調倉機制",
+          "summary": "交易所於 15:50 ET 開始揭露收盤競價買賣不平衡量，大量指數基金收盤價單會主導最後 10 分鐘非結構性波動。",
+          "url": "https://www.nasdaq.com/solutions/nasdaq-closing-cross",
+          "scanKeywords": [
+            "Closing Cross (15:50 ET)",
+            "MOC Imbalance",
+            "No Intraday-to-Overnight Drift"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-qnt-sector-correlation",
+      "difficulty": 3,
+      "domain": "quant",
+      "quadrants": [
+        "account_risk",
+        "sizing_1r"
+      ],
+      "conceptId": "correlated-portfolio-exposure",
+      "twinId": null,
+      "stageReq": 5,
+      "lessonQid": "q41",
+      "fatalOnWrong": true,
+      "errorCause": "friction_1r",
+      "neutralTitle": "帳戶風控｜10:18 ET 同時持倉三檔同板塊標的檢核",
+      "revealTitle": "帳戶級相關性重複曝險：三檔半導體股各 1R ＝ 實質單押同方向 3R",
+      "etClock": "10:18 ET",
+      "sessionRegime": "早盤帳戶整體曝險控管",
+      "scanProtocol": "quant",
+      "panels": {
+        "quote": {
+          "ticker": "MRVL-S",
+          "price": 88.4,
+          "gap": "+3.9%",
+          "rvol": "3.6x",
+          "preVol": "2.4M 股",
+          "vwap": 87.9,
+          "spread": "$0.04 (0.05%)",
+          "levels": {
+            "pmh": 89.1,
+            "pml": 86.5,
+            "pdh": 87.2,
+            "pdl": 84.8,
+            "keyWall": "上方空間開闊至 $92.00"
+          },
+          "shortData": {
+            "float": "860M 股",
+            "shortFloat": "2.8%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.45% (偏多)",
+            "qqq": "+0.85% (強勢)",
+            "us10y": "-3.0 bp",
+            "sector": "半導體 SMH +2.1%",
+            "vix": "15.4（低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "10:16",
+            "src": "帳戶風控面板",
+            "role": "core",
+            "text": "帳戶當前狀態：單日最大總虧損上限設為 -2.5R。你目前盤中已經持有 NVDA 多單（風險 1R，尚未移保本）與 AMD 多單（風險 1R，尚未移保本）。此刻同板塊 MRVL 出現標準 A 級多單結構。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "long_1r",
+            "label": "🟢 MRVL 本身是 A 級結構且風險僅 1R，直接再開第 3 筆全倉 1R 多單"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 拒絕加開同板塊第 3 筆曝險！帳上總相關風險已逼近單日上限，須先鎖住既有風險或放棄"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 改用 0.5R 進場就不會超過單日 -2.5R 虧損鎖"
+          },
+          {
+            "id": "wait",
+            "label": "⏳ 同時放空半導體 ETF 來讓自己多開第 3 檔多單"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "帳戶單日最大虧損上限 -2.5R，已同時持有兩檔半導體多單（各冒 1R 風險未鎖利）。面對第 3 檔 A 級半導體多單，正確的帳戶風控決策是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "三檔半導體股日內高度正相關（常同漲同殺），再開 1R 等於單押同一因子 3R 曝險，一根大盤長黑就能同步打穿 -2.5R 單日底線，應否決新單",
+            "ok": true,
+            "why": "帳戶層級風控凌駕個股訊號！高度相關的三檔同板塊多單不是「分散投資」，而是把 1 筆交易拆成 3 倍槓桿，一根突發新聞就能全部同時觸發停損直接擊穿單日虧損鎖。"
+          },
+          {
+            "id": "o2",
+            "text": "因為每一筆交易皆各自獨立遵守 1R 停損規範，同時持有三檔不同公司股票屬於良性風險分散，可按原規則直接開滿第 3 筆 1R",
+            "ok": false,
+            "why": "這是散戶最常踩的「偽分散陷阱」：NVDA、AMD、MRVL 在盤中大盤或晶片消息面衝擊下相關係數常超過 0.85，實質是單一風險押注 3R。"
+          },
+          {
+            "id": "o3",
+            "text": "只要把第 3 筆 MRVL 縮為 0.5R 進場，三筆加總剛好等於 -2.5R 未超過單日底線，因此在風控數學上完全安全無虞",
+            "ok": false,
+            "why": "把三檔高相關股同時押滿到單日底線 -2.5R，只要遇到一點盤中滑價（例如每筆多滑 0.15R）就會直接炸穿 -2.95R，且徹底喪失當日容錯空間。"
+          },
+          {
+            "id": "o4",
+            "text": "與其放棄 A 級半導體多單，不如同時放空等值半導體 ETF 做配對對沖，即可無限放大多單開倉數量不受單日風險限制",
+            "ok": false,
+            "why": "臨時硬湊 ETF 對沖會額外增加摩擦成本、點差與基差風險，破壞原本純粹的單邊短線承壓策略架構。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "高度正相關的同板塊持倉不是分散而是倍數疊加！未鎖利前同時持有 3 檔半導體多單＝把單一風險放大成 3R，一根反轉長黑同步掃損就會擊穿單日虧損鎖。",
+        "boundaryFlip": "若前兩檔多單已大漲並將保護離場位鎖在獲利區（淨開放風險降為 0R），或新標的是與科技完全低相關之獨立事件股，帳戶才具備安全風險預算。",
+        "memoryHook": "三檔同板塊一起做多不是分散，是 3 倍槓桿單押！帳戶級風控永遠大於個股訊號。",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -2.95,
+          "suboptimal": -0.4
+        },
+        "termsTagged": [
+          "Kill Switch",
+          "1R",
+          "RS / RW"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 組合風險與日內曝險控管原則（對齊第 5 站書單）",
+          "title": "Van K. Tharp《創造自己的聖盃》＆ Ernest P. Chan：相關性曝險與帳戶總風險上限",
+          "summary": "高相關性標的同向持倉於市場衝擊時會呈現尾端相關趨近於 1，必須以組合總開放風險控管而非單筆孤立視之。",
+          "url": "https://www.finra.org/investors/investing/investing-basics/risk",
+          "scanKeywords": [
+            "Correlated Exposure",
+            "Open Portfolio Heat",
+            "Daily Max Loss Cap"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-qnt-ssr-exec-trap",
+      "difficulty": 3,
+      "domain": "quant",
+      "quadrants": [
+        "short_asymmetry",
+        "micro_exec"
+      ],
+      "conceptId": "ssr-execution-ask-queue",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q15",
+      "fatalOnWrong": false,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "委託執行｜10:22 ET 空方盤口與 SSR 掛單檢核",
+      "revealTitle": "SSR 啟動中想放空急殺破位：市價砸 Bid 失效與掛 Ask 排隊成交落差",
+      "etClock": "10:22 ET",
+      "sessionRegime": "早盤急跌波（標的已觸發 SSR）",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "PLTR-S",
+          "price": 26.8,
+          "gap": "-11.5%",
+          "rvol": "5.4x",
+          "preVol": "9.5M 股",
+          "vwap": 27.65,
+          "spread": "$0.04 (0.15%)",
+          "levels": {
+            "pmh": 28.4,
+            "pml": 26.85,
+            "pdh": 30.6,
+            "pdl": 29.8,
+            "keyWall": "剛跌破盤前低 $26.85"
+          },
+          "shortData": {
+            "float": "1.6B 股",
+            "shortFloat": "4.2%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Active（已啟動 Rule 201）"
+          },
+          "marketCtx": {
+            "spy": "-0.65% (破低)",
+            "qqq": "-1.05% (走弱)",
+            "us10y": "+6.0 bp",
+            "sector": "軟體全面轉弱",
+            "vix": "20.2（偏高）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "10:21",
+            "src": "盤口狀態",
+            "role": "core",
+            "text": "標的開盤已較前收下跌 11.5% 觸發 SSR（Active），且為 ETB 易借大型股。目前剛跌破盤前低 $26.85，買盤報價 $26.78 / 賣盤報價 $26.82。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "choice",
+        "prompt": "在 SSR（Active）狀態下計畫順勢建立空單，關於實盤委託執行的正確認知與下單方式是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "SSR 禁止直接砸向 $26.78 Bid 成交，放空只能掛在 $26.82（Best Ask）或以上等反抽買盤吃單，急殺追空極易漏單或等到反彈才成交",
+            "ok": true,
+            "why": "精準掌握 SSR 實戰執行細節！因為只能掛 Ask 被動排隊，追破位急殺往往眼睜睜看它一路跌走漏單；老手在 SSR 下多選擇等反抽受阻時預掛 Ask 成交。"
+          },
+          {
+            "id": "o2",
+            "text": "只要改送市價放空單（Market Short Order），交易所系統就會自動豁免 Rule 201 限制並立刻以 $26.78 最佳買價成交",
+            "ok": false,
+            "why": "市價空單一樣受 Rule 201 規範，交易所會自動將其轉為高於當前最佳買價 1 tick 的非主動掛單，並不會直接砸向 Bid 立即成交。"
+          },
+          {
+            "id": "o3",
+            "text": "因為本檔標示為 ETB 易借大型權值股，SSR 放空價格限制僅適用於 HTB 小盤股，因此可照一般無限制方式直接砸盤放空",
+            "ok": false,
+            "why": "SEC Rule 201 適用於所有 NMS 掛牌美股，與標的為 ETB 還是 HTB、市值大小毫無關係，只要跌滿 10% 一律啟動。"
+          },
+          {
+            "id": "o4",
+            "text": "既然已經觸發 SSR 代表放空已被禁止，唯一合法的日內做空替代方案是盤中賣出零股或等隔天開盤再重新進場",
+            "ok": false,
+            "why": "SSR 既沒有完全禁止放空，也不會隔天開盤就解除（持續至「當日＋次一交易日收盤」），只是限制成交價必須高於最佳買價。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "SSR（Rule 201）下無論限價或市價放空皆不可直接砸 Bid，只能掛於 Ask 排隊等買盤吃單；因此 SSR 股不適合追急殺破位，應等縮量反抽壓力位預掛 Ask。",
+        "boundaryFlip": "若為平倉既有空單（Buy to Cover）或賣出原本持有的多單（Long Sale），則完全不受 SSR 限制，可隨時市價成交。",
+        "memoryHook": "SSR 股追急殺空不進去！要空 SSR 股＝等反抽壓力區掛 Ask 讓買盤自己撞上來。",
+        "simR": {
+          "correct": 0.8,
+          "wrong": -0.7,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "SSR",
+          "Bid-Ask Spread",
+          "Slippage"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ SEC Rule 201 委託執行實務官方依據",
+          "title": "SEC Regulation SHO Rule 201 FAQ：SSR 期間市價與限價放空委託之定價撮合規則",
+          "summary": "所有 NMS 證券觸發 Rule 201 後，交易中心須阻止任何低於或等於全國最佳買價（NBB）之放空撮合。",
+          "url": "https://www.sec.gov/divisions/marketreg/rule201faq.htm",
+          "scanKeywords": [
+            "NBB Uptick Execution",
+            "Short on Bounce",
+            "Rule 201 Applies to All NMS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-qnt-code-survivorship",
+      "difficulty": 3,
+      "domain": "quant",
+      "quadrants": [
+        "quant_audit"
+      ],
+      "conceptId": "survivorship-bias-backtest",
+      "twinId": null,
+      "stageReq": 5,
+      "lessonQid": "q42",
+      "fatalOnWrong": true,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "程式審計｜美股日內突破回測樣本清單檢核",
+      "revealTitle": "Python 量化回測經典隱形毒藥：只抓「今日現存成分股」造成存活者偏誤",
+      "etClock": "盤後程式審計",
+      "sessionRegime": "AI 寫碼四道防線審計（樣本偏誤）",
+      "scanProtocol": "quant",
+      "panels": {
+        "code": {
+          "filename": "universe_backtest.py",
+          "bugLines": [
+            3
+          ],
+          "lines": [
+            "def build_backtest_universe(start='2018-01-01', end='2025-12-31'):",
+            "    # 抓取 2026 年今日最新指數成分股清單來回測過去 8 年多頭策略",
+            "    tickers = fetch_current_nasdaq100_members(as_of='2026-11-28')",
+            "    bars = download_historical_ohlcv(tickers, start, end)",
+            "    bars['sig'] = (bars['close'] > bars['high'].rolling(10).max().shift(1)).shift(1)",
+            "    bars['ret'] = bars['sig'] * (bars['close'] - bars['open']) / bars['open']",
+            "    return evaluate_sharpe(bars['ret'])"
+          ]
+        }
+      },
+      "commit": {
+        "kind": "code_audit",
+        "prompt": "請先點擊上方程式碼裡埋藏系統性統計偏誤的那一行，再選出最精準的審計結論：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "存活者偏誤（Survivorship Bias）：第 3 行用 2026 年現存贏家成分股去回測 2018–2025 年，剔除了過去 8 年破產、暴跌遭剔除的失敗標的，嚴重高估多頭期望值",
+            "ok": true,
+            "why": "注意第 5 行其實有正確寫 `.shift(1)` 沒犯基礎未來函數！真正的隱形毒藥在第 3 行：用今天的成分股清單回測 8 年前，等同只回測確定撐過 8 年的長期大贏家。"
+          },
+          {
+            "id": "o2",
+            "text": "未來函數偏誤（Look-ahead Bias）：第 5 行在計算 10 根滾動高點突破時未做時間平移，直接拿當根收盤價去決定同根開盤進場造成作弊",
+            "ok": false,
+            "why": "仔細看第 5 行：`rolling(10).max().shift(1)` 且整條訊號最後又做了 `.shift(1)`，時間索引是合法的！不能看到回測腳本就膝反射猜未來函數。"
+          },
+          {
+            "id": "o3",
+            "text": "API 下單冪等性錯誤（Idempotency）：第 4 行呼叫下載歷史報價函式時未附帶唯一客戶端訂單編號，網路重試時會重複寫入下單紀錄",
+            "ok": false,
+            "why": "此腳本為純歷史資料回測流程，並不涉及實盤送單 API 與重複下單冪等性問題。"
+          },
+          {
+            "id": "o4",
+            "text": "滑價模型設定過嚴（Over-penalization）：第 6 行僅計算開盤到收盤裸報酬而未納入券商借券退佣，導致這份多頭回測績效被嚴重低估",
+            "ok": false,
+            "why": "未扣滑價與點差會「高估」而非低估績效；且此段腳本最核心的結構性樣本漏洞是第 3 行的現存名單存活者偏誤。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "第 5 行時間索引已正確 `.shift(1)`，真正的陷阱在第 3 行用 `as_of='2026-11-28'` 今天的贏家成分股回測 8 年歷史＝標準存活者偏誤（Survivorship Bias）。",
+        "boundaryFlip": "若改用具備「時間點歷史成分股（Point-in-Time Universe，含已下市與被剔除標的）」之資料庫，才可消除存活者偏誤。",
+        "memoryHook": "審計 AI 回測別只看 `.shift(1)`——第 2 眼馬上檢查它是不是偷用「今天的成分股清單」回測過去！",
+        "simR": {
+          "correct": 0.9,
+          "wrong": -1.8,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "Survivorship Bias",
+          "Look-ahead Bias",
+          "Data Snooping"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 量化回測審計基準（對齊第 5 站書單）",
+          "title": "Ernest P. Chan《量化交易从入门到精通》：Survivorship Bias 與 Point-in-Time 歷史清單",
+          "summary": "使用不含下市與除名標的之現存股池進行歷史回測，會系統性誇大多頭策略年化報酬並掩蓋真實最大回撤。",
+          "url": "https://docs.alpaca.markets/docs/historical-api",
+          "scanKeywords": [
+            "Survivorship Bias",
+            "Point-in-Time Universe",
+            "Delisted Tickers"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-l3-qnt-code-dst-timezone",
+      "difficulty": 3,
+      "domain": "quant",
+      "quadrants": [
+        "quant_audit",
+        "regime_clock_vix"
+      ],
+      "conceptId": "dst-utc-timezone-bug",
+      "twinId": null,
+      "stageReq": 6,
+      "lessonQid": "q53",
+      "fatalOnWrong": true,
+      "errorCause": "near_miss_confuse",
+      "neutralTitle": "程式審計｜美股自動排程開盤與尾盤平倉時區檢核",
+      "revealTitle": "Python 實盤腳本致命時區地雷：寫死 UTC-4 忽略美東冬夏令切換（差 1 小時）",
+      "etClock": "盤後程式審計",
+      "sessionRegime": "AI 寫碼四道防線審計（時區防呆）",
+      "scanProtocol": "quant",
+      "panels": {
+        "code": {
+          "filename": "intraday_scheduler.py",
+          "bugLines": [
+            4
+          ],
+          "lines": [
+            "from datetime import datetime, timezone, timedelta",
+            "def is_safe_entry_window(utc_now: datetime) -> bool:",
+            "    # 避開開盤首 5 分鐘與尾盤 15:45 後不開新倉",
+            "    et_now = utc_now - timedelta(hours=4)  # 轉成美東時間",
+            "    hhmm = et_now.hour * 100 + et_now.minute",
+            "    return 935 <= hhmm <= 1545"
+          ]
+        }
+      },
+      "commit": {
+        "kind": "code_audit",
+        "prompt": "這支腳本預計在 11 月底（美東冬令時間）上線跑盤前／盤中自動風控。請先點擊有致命漏洞的那一行，再選出正確審計診斷：",
+        "options": [
+          {
+            "id": "o1",
+            "text": "冬夏令時區錯位：第 4 行寫死 UTC-4（僅適用夏令 EDT），11 月冬令（EST 為 UTC-5）將整體偏移一小時致盤前誤開單",
+            "ok": true,
+            "why": "美股開盤在夏令 EDT（3–11 月初）為 UTC-4，冬令 EST（11 月初–3 月）為 UTC-5！寫死 `timedelta(hours=4)` 會在每年 11 月第一個週日後整整錯位一小時，必須改用 `ZoneInfo('America/New_York')`！"
+          },
+          {
+            "id": "o2",
+            "text": "時間格式比較邏輯錯誤：第 5 行將小時乘以 100 加上分鐘組成整數 `hhmm` 會造成進位溢出，導致中午 12:00 之後的條件判斷全部回傳 False",
+            "ok": false,
+            "why": "`12 * 100 + 30 = 1230`，介於 `935` 與 `1545` 之間數學完全正確；真正的實盤大禍是第 4 行寫死 UTC-4 沒有處理冬夏令切換。"
+          },
+          {
+            "id": "o3",
+            "text": "缺少跨日交易結算檢查：第 6 行僅阻擋 15:45 之後開新倉卻未阻擋 12:00 午盤，會讓腳本在午盤時段直接觸發券商強制斷線鎖帳",
+            "ok": false,
+            "why": "券商並不會因為午盤交易就斷線鎖帳；而第 4 行時區偏移 1 小時則會直接讓自動化腳本在流動性極薄的盤前 08:35 誤送出正規盤市價單釀成大災！"
+          },
+          {
+            "id": "o4",
+            "text": "未來函數資料洩漏：第 2 行直接傳入伺服器即時系統時間 `utc_now` 會偷看尚未收盤的 K 線時間戳，造成實盤與回測結果完全背離",
+            "ok": false,
+            "why": "傳入即時 `utc_now` 檢查開盤時段是正常實盤排程寫法，並無偷看未來 K 線問題，真正的漏洞在於沒有使用 IANA 時區庫 `America/New_York`。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "美東在夏令（EDT = UTC-4）與冬令（EST = UTC-5）每年切換兩次；任何自動化腳本寫死 `timedelta(hours=4)` 或台灣時間加減 12 小時，換季當天立刻全盤錯位 1 小時。",
+        "boundaryFlip": "改寫為 `from zoneinfo import ZoneInfo; et_now = utc_now.astimezone(ZoneInfo('America/New_York'))` 並搭配交易所日曆檢查半日市（如感恩節隔日 13:00 收盤），才算通過實盤時區防呆。",
+        "memoryHook": "實盤交易碼嚴禁寫死 `UTC-4` 或 `台灣-12h`！唯一合法寫法：`ZoneInfo('America/New_York')`！",
+        "simR": {
+          "correct": 0.9,
+          "wrong": -2.2,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "Time-of-Day Regime",
+          "Pre-Market Limit Only",
+          "Kill Switch"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ Python 標準庫與美股交易所官方交易時段依據",
+          "title": "Python zoneinfo (IANA America/New_York) ＋ Alpaca Market Clock / Calendar API",
+          "summary": "自動化交易必須使用具 DST 感知之 IANA 時區並校驗交易所官方 Clock API，避免冬夏令切換與提前休市日釀災。",
+          "url": "https://docs.alpaca.markets/docs/working-with-assets",
+          "scanKeywords": [
+            "ZoneInfo('America/New_York')",
+            "DST Transition (EDT vs EST)",
+            "Market Clock API"
+          ]
+        }
+      }
+    }
+  ]
+}

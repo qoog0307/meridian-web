@@ -1,0 +1,576 @@
+{
+  "packVersion": "2026.11.28-v10",
+  "glossary": {
+    "RVOL": {
+      "term": "RVOL（相對成交量 / Relative Volume）",
+      "def": "當下時段成交量 ÷ 過去同期平均成交量。用來判斷該股今日是否有異常機構／催化劑資金進場，通常 ≥ 2.0x 才具焦點股潛力。",
+      "boundary": "單看總成交量會被盤子大小誤導；RVOL 必須搭配窄價差與明確催化劑，否則小股量增也可能是對倒洗盤。",
+      "confuse": "常與「絕對成交量（Total Volume）」混淆。",
+      "keywords": [
+        "RVOL",
+        "Relative Volume",
+        "Unusual Volume"
+      ],
+      "url": "https://www.finviz.com/"
+    },
+    "Float": {
+      "zh": "流通股本（機翻常誤譯為「浮動」）",
+      "def": "市場上實際可自由買賣的股票張數（扣除內部人鎖倉）。Float 越小（如 < 1,500 萬股），少量買盤就能引爆極端漲跌與寬點差。",
+      "rule": "觀察「盤前／盤中成交量 ÷ Float」的換手倍數：單日換手 3～5 倍以上的小盤股極易出現劇烈軋空與突然 424B5 增發倒貨。"
+    },
+    "Float Rotation": {
+      "term": "Float Rotation（流通股換手倍數）",
+      "def": "當日累計成交量 ÷ 流通股數。當換手超過 1x 代表整批籌碼理論上已全部易手一次；超過 3x 以上往往伴隨極端波動與高檔派發風險。",
+      "boundary": "高換手代表高度博弈，不等於買盤永遠占優——爆量高換手若價滯不漲，常是主力借流動性倒貨。",
+      "confuse": "常與「單純盤前大成交量」混淆。",
+      "keywords": [
+        "Float Rotation",
+        "Turnover",
+        "Churn"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "Bid-Ask Spread": {
+      "term": "Bid-Ask Spread（買賣價差）",
+      "def": "市場上最高買價（Bid）與最低賣價（Ask）之間的差距。代表你一進場就必須立刻承擔的顯性摩擦成本。",
+      "boundary": "價差若超過單筆 1R 止損寬度的 15%～20%，進場瞬間就先掉進虧損坑，應直接縮倉或 PASS 不做。",
+      "confuse": "常與「手續費（Commission）」混淆；零手續費券商一樣有隱形價差成本。",
+      "keywords": [
+        "Bid-Ask Spread",
+        "Wide Spread",
+        "Illiquid"
+      ],
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/bid-ask-spread"
+    },
+    "Slippage": {
+      "term": "Slippage（滑價）",
+      "def": "預期成交價與實際成交價的落差。在重大數據公布、LULD 復牌或市價停損單撞上薄流動性時，會讓帳面 -1R 實際擴大成 -1.5R～-3R。",
+      "boundary": "高波動標的計入預估滑價緩衝並向下縮減股數，是保護真實 1R 上限的關鍵防線。",
+      "confuse": "常被忽略於紙上回測；實盤必須把滑價當成真實風險距的一部分。",
+      "keywords": [
+        "Slippage",
+        "Market Impact",
+        "Liquidity Vacuum"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "VWAP": {
+      "term": "VWAP（成交量加權平均價）",
+      "def": "當日每一筆成交價按成交量加權計算出的平均價，反映全市場日內真實持倉成本重心，常被機構演算法當作執行基準。",
+      "boundary": "VWAP 是籌碼成本參考，絕不是碰了必彈的神奇支撐線；無催化劑橫盤日價格會在 VWAP 上下反覆穿刺。",
+      "confuse": "常與「簡單移動平均線（SMA）」混淆（SMA 不加權成交量）。",
+      "keywords": [
+        "VWAP",
+        "Volume Weighted Average Price"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "1R": {
+      "term": "1R（事前單筆初始風險單位）",
+      "def": "進場前就鎖定的單筆最大可承受虧損金額。安全股數 = floor(單筆 1R 金額 ÷ 有效每股風險距)，其中有效風險距應含點差與滑價緩衝。",
+      "boundary": "股數永遠是由「結構失效距」反推算出來的，絕不能先買固定整數股再倒推止損價。",
+      "confuse": "常與「事後平均盈虧比（Realized Win/Loss）」混淆。",
+      "keywords": [
+        "Position Sizing",
+        "1R",
+        "Risk Per Trade"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "Initial R:R": {
+      "term": "Initial R:R（事前初始報酬風險比）",
+      "def": "進場前規劃的預期潛在空間 ÷ 事前 1R 風險距。只能於下單前依結構空間估算，無法事後單憑賣出明細倒推。",
+      "boundary": "不可機械硬套固定 2:1 停利；若盤中動能明顯衰退，主動小賺離場完全符合風險管理。",
+      "confuse": "常與「事後已實現平均盈虧比（Realized Avg Win/Loss）」混淆。",
+      "keywords": [
+        "Reward-to-Risk",
+        "Initial R:R",
+        "Expectancy"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "Thesis Invalidation": {
+      "term": "Thesis Invalidation（進場假設證偽停損）",
+      "def": "當市場價格與量能收破你當初進場的核心結構條件（如短線承壓區失效），原始進場理由即已被證偽，必須果斷認賠退出。",
+      "boundary": "針對短線結構進場的部位，即使大週期仍看多，絕不構成續抱已失效短線部位的理由（策略 A／B 紅線）。",
+      "confuse": "常與「固定百分比停損」或「大週期扛單藉口」混淆。",
+      "keywords": [
+        "Invalidation",
+        "Stop Loss",
+        "Thesis"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "Momentum Deterioration": {
+      "term": "Momentum Deterioration（上漲動能衰退離場）",
+      "def": "部位獲利推進中出現爆量滯漲、長上影無法創高或買盤推力枯竭時，主動於結構徹底反轉前落袋保護獲利，離場後仍可重新評估進場。",
+      "boundary": "需區分「健康量縮回踩（低量守結構）」與「爆量滯漲竭盡」，不可僅因帳面浮盈怕回吐就無根據早跑。",
+      "confuse": "常被誤批為「膽小過早停利」；必須檢視當時量價推力證據。",
+      "keywords": [
+        "Exhaustion",
+        "Climax Volume",
+        "Momentum Fade"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "8-K": {
+      "term": "SEC Form 8-K（即時重大事件申報）",
+      "def": "美股上市公司發生影響股東決策的重大突發事件（收購、CEO 異動、財報業績、臨床成敗、融資協議）時，依法向 SEC 遞交的即時報告。",
+      "boundary": "看到新聞標題寫重大利多時，務必回 SEC EDGAR 看 8-K 正文有無隱藏負面條款或非約束性聲明。",
+      "confuse": "常與每季／每年才出的定期財報 `10-Q`／`10-K` 混淆。",
+      "keywords": [
+        "Form 8-K",
+        "Current Report",
+        "Item 2.02",
+        "Item 8.01"
+      ],
+      "url": "https://www.sec.gov/answers/form8k.htm"
+    },
+    "424B5": {
+      "term": "SEC Form 424B5（增資定價補充說明書）",
+      "def": "公司動用擱置發行額度（Shelf）正式對市場定價發售新股或啟動隨行就市增資（ATM）的執行文件，常為小型股暴漲後突然崩盤的頭號元兇。",
+      "boundary": "若屬折價發行或大量附帶認股權證，極易形成強烈供給賣壓；唯有極少數溢價鎖倉策略私募才可能例外。",
+      "confuse": "常與「備而不一定馬上發」的 `S-3` 擱置註冊書混淆。",
+      "keywords": [
+        "424B5",
+        "Prospectus Supplement",
+        "Public Offering",
+        "Dilution"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "S-3 Shelf": {
+      "term": "SEC Form S-3（擱置註冊發行額度 / Shelf）",
+      "def": "上市公司預先向 SEC 申請未來 3 年內可分次籌資的總額度（子彈已上膛），本身尚未立刻發股，但一旦生效隨時可補送 424B5 開槍稀釋。",
+      "boundary": "看到小型股連漲卻背著大額生效中 S-3，代表頭頂隨時懸著增資利劍，追高與隔夜風險極高。",
+      "confuse": "常與正式扣扳機定價發股的 `424B5` 混淆。",
+      "keywords": [
+        "Form S-3",
+        "Shelf Registration",
+        "Mixed Shelf"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "ATM Offering": {
+      "term": "ATM Offering（隨行就市增資 / At-the-Market）",
+      "def": "公司委託承銷商趁股價盤中爆量拉升時，直接把新股分批倒進公開市場變現的增資方式，往往會像無形天花板一樣持續壓死漲勢。",
+      "boundary": "不像隔夜折價增資會一次跳空，ATM 是在盤中悄悄壓著買盤賣，表現為爆量卻屢攻不過關鍵價位。",
+      "confuse": "常與一次公布定價的「隔夜承銷增資（Underwritten Offering）」混淆。",
+      "keywords": [
+        "At-the-Market",
+        "ATM",
+        "Sales Agreement",
+        "424B5"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "Direct Offering": {
+      "term": "Registered Direct Offering（註冊直接發行）",
+      "def": "公司將已註冊新股直接折價賣給少數機構買家，通常盤前或盤中突襲公布定價，股價常瞬間向折價發行價靠攏。",
+      "boundary": "折價幅度越大、附帶 Warrant 越多，現有股東稀釋越慘，切忌在未看清定價前盲目抄底。",
+      "confuse": "常與需鎖倉較久的「私募 PIPE」混淆（Registered Direct 新股可極快流入二級市場）。",
+      "keywords": [
+        "Registered Direct",
+        "Priced Offering",
+        "Discount"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "Warrant Overhang": {
+      "term": "Warrant Overhang（認股權證上檔賣壓）",
+      "def": "公司過去增資附贈給機構大量低履約價認股權證；一旦股價漲破履約價，持有者行權換股並倒貨套利，形成沉重上檔鍋蓋。",
+      "boundary": "即使當日沒有新 424B5，既有大量低價 Warrant 在履約價附近一樣會引發爆量派發。",
+      "confuse": "常與一般「交易所選擇權（Options）」混淆（Warrant 行權會真的增發新股稀釋）。",
+      "keywords": [
+        "Warrants",
+        "Exercise Price",
+        "Pre-Funded Warrants"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "Reverse Split": {
+      "term": "Reverse Split（反分割／合股）",
+      "def": "將多股合併成 1 股（如 10 合 1）以拉高股價保住 Nasdaq 1 美元上市資格。合股後流通股驟減，短線偶有劇烈軋空，但多數伴隨基本面疲弱與後續再增資。",
+      "boundary": "反分割本身不增加公司一毛價值；切忌把合股拉高的股價誤認成基本面轉強。",
+      "confuse": "常與強勢股降價增流動性的「正向拆股（Forward Split）」混淆。",
+      "keywords": [
+        "Reverse Stock Split",
+        "Nasdaq Compliance",
+        "Minimum Bid"
+      ],
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/reverse-stock-splits"
+    },
+    "Lock-up Expiration": {
+      "term": "Lock-up Expiration（IPO 內部人閉鎖期到期）",
+      "def": "公司上市後通常約 180 天，原始股東與高管原本被禁止賣股的期限屆滿，大量潛在供給可能提早或於到期日附近湧出。",
+      "boundary": "市場常在到期前 1～2 週就提前反映籌碼鬆動（資訊提前定價），不見得要等到到期日當天才跌。",
+      "confuse": "常被誤以為只有財報日才會引發大供給。",
+      "keywords": [
+        "Lock-up Period",
+        "180 Days",
+        "Insider Selling"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "Guidance": {
+      "term": "Guidance（財測指引）",
+      "def": "公司管理層在財報電話會議或新聞稿中對「下一季／全年」營收、毛利或獲利的最新展望。市場對未來現金流的定價權重遠大於剛結束的過去一季。",
+      "boundary": "出現「上季超預期（Beat）但下季下修指引（Lower）」時，盤前常直接爆量重挫，須以量價表態為最高仲裁。",
+      "confuse": "常被新手忽略，只盯著新聞標題的過去一季 EPS 是否超標。",
+      "keywords": [
+        "Guidance",
+        "Outlook",
+        "Lowered Forecast",
+        "Raised Guidance"
+      ],
+      "url": "https://www.nasdaq.com/market-activity/earnings"
+    },
+    "Pre-announcement": {
+      "term": "Pre-announcement（財報前業績預告）",
+      "def": "公司在正式財報日之前提前公告初步營收／獲利遠低於或高於原本預期（俗稱預警或預喜），常在非排程盤前引發劇烈重定價。",
+      "boundary": "這是典型的「資訊提前流出視窗」——若等到正式財報日才看，股價早在預告當天就已反應完畢。",
+      "confuse": "常與正式季度 `10-Q` 財報日混淆。",
+      "keywords": [
+        "Preliminary Results",
+        "Pre-announcement",
+        "Revenue Warning"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "FOMC SEP": {
+      "term": "FOMC SEP（聯準會經濟預測摘要與點陣圖）",
+      "def": "每年 3、6、9、12 月 FOMC 會議（14:00 ET）同步公布的官員利率預期點陣圖與通膨／失業率預測，比一般月份會議波動更劇烈。",
+      "boundary": "14:00 聲明與 14:30 主席記者會常出現「先漲後殺」雙向假動作，事件前 10 分鐘應鎖手避開流動性真空。",
+      "confuse": "常誤以為只有「利率有沒有升降」重要，忽略點陣圖中位數與記者會口風。",
+      "keywords": [
+        "FOMC",
+        "Dot Plot",
+        "SEP",
+        "Powell Press Conference"
+      ],
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "FOMC Blackout": {
+      "term": "FOMC Blackout Period（聯準會會前噤聲期）",
+      "def": "每次 FOMC 會議前約 10 天起，聯準會官員禁止公開談論貨幣政策。因此「噤聲期前的最後幾天」常是官員集中放風校準市場預期的關鍵流出視窗。",
+      "boundary": "若噤聲期間突有權威財經記者釋出風向解讀，市場常高度敏感劇烈波動。",
+      "confuse": "常與企業財報前的「公司靜默期（Quiet Period）」混淆。",
+      "keywords": [
+        "Blackout Period",
+        "Fed Speakers",
+        "Quiet Period"
+      ],
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "CPI": {
+      "term": "CPI / Core CPI（消費者物價指數與核心通膨）",
+      "def": "每月約中旬 08:30 ET 由美國勞工統計局（BLS）發布的通膨指標；剔除食品與能源的 Core CPI 更牽動利率路徑與成長股估值。",
+      "boundary": "驅動市場的是「實際值 vs. 共識預期」加上「前值修正」，高於預期通常推升美債殖利率並壓抑高估值科技股。",
+      "confuse": "常與聯準會更偏好的月底通膨指標 `PCE` 混淆。",
+      "keywords": [
+        "CPI",
+        "Core CPI",
+        "YoY",
+        "MoM",
+        "BLS"
+      ],
+      "url": "https://www.bls.gov/cpi/"
+    },
+    "PCE": {
+      "term": "PCE / Core PCE（個人消費支出物價指數）",
+      "def": "美國商務部經濟分析局（BEA）每月底 08:30 ET 公布的通膨數據，為聯準會官方最重視的 2% 通膨目標基準。",
+      "boundary": "因發布晚於 CPI／PPI，市場部分已推算，但一旦出現意外偏差仍會引發債息與指數急震。",
+      "confuse": "常與月中公布的 `CPI` 搞混發布時間與機構。",
+      "keywords": [
+        "Core PCE",
+        "BEA",
+        "Personal Income and Outlays"
+      ],
+      "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+    },
+    "NFP": {
+      "term": "NFP（美國非農就業報告）",
+      "def": "原則上每月第一個週五 08:30 ET 公布的就業重磅報告，包含新增就業人數、失業率、平均時薪增速與「前兩個月數據修正」。",
+      "boundary": "必須同時看「新增就業＋失業率＋薪資增速＋前值修正」四個數字；單看標題新增人數超標卻漏看前值大幅下修，極易判反方向！",
+      "confuse": "常與週三民間機構發布的 `ADP 小非農` 混淆。",
+      "keywords": [
+        "Nonfarm Payrolls",
+        "Unemployment Rate",
+        "Average Hourly Earnings",
+        "Revisions"
+      ],
+      "url": "https://www.bls.gov/schedule/news_release/empsit.htm"
+    },
+    "Jackson Hole": {
+      "term": "Jackson Hole（傑克森霍爾全球央行年會）",
+      "def": "固定於每年 8 月下旬舉行的聯準會年度重磅研討會，主席演說（常在美東週五 10:00）屢次成為下半年貨幣政策轉向的關鍵風向球。",
+      "boundary": "因為不在 FOMC 8 次例會清單裡，新手最容易忘記 8 月底這顆年度固定核彈。",
+      "confuse": "常誤以為 8 月沒有 FOMC 就沒有聯準會重大政策風險。",
+      "keywords": [
+        "Jackson Hole",
+        "Economic Policy Symposium",
+        "Fed Chair Speech"
+      ],
+      "url": "https://www.kansascityfed.org/research/jackson-hole-economic-symposium/"
+    },
+    "Quad Witching": {
+      "term": "Quad Witching（四巫日）",
+      "def": "每年 3、6、9、12 月第三個週五，股指期貨、股指選擇權、個股選擇權與個股期貨同日到期結算，開盤與尾盤最後 15 分鐘爆出天量與劇烈掃針。",
+      "boundary": "尾盤爆量多屬機構換倉／結算對沖流動性，不可誤判為單純基本面突破去追單。",
+      "confuse": "常與「每月第一週五 NFP」記錯日期。",
+      "keywords": [
+        "Quadruple Witching",
+        "OpEx",
+        "Expiration"
+      ],
+      "url": "https://www.cmegroup.com/"
+    },
+    "Russell Reconstitution": {
+      "term": "Russell Reconstitution（羅素指數年度重組）",
+      "def": "每年 6 月最後一個週五收盤競價時段執行的全球最大規模指數成分股調整，尾盤單分鐘湧入數百億美元被動調倉量能。",
+      "boundary": "5 月底起官方就會陸續公布預備名單，6 月底最後週五尾盤極易出現脫離常理的暴量瞬間跳價。",
+      "confuse": "常與每季調整的 S&P 500 成分股變動混淆。",
+      "keywords": [
+        "Russell Reconstitution",
+        "Closing Cross",
+        "Index Rebalance"
+      ],
+      "url": "https://www.lseg.com/en/ftse-russell/russell-reconstitution"
+    },
+    "Window Dressing": {
+      "term": "Window Dressing（機構季底／年底作帳與稅損拋售）",
+      "def": "季底基金為美化持股報表可能買強賣弱；12 月中上旬美國投資人因稅損收割（Tax-Loss Harvesting）集中拋售當年大跌股，1 月初偶有回補反彈（元月效應）。",
+      "boundary": "屬季節性籌碼傾角而非必勝公式，需搭配個股真實量價結構判讀。",
+      "confuse": "不可把 12 月下跌全歸因於公司快倒閉，也不可盲賭 1 月必漲。",
+      "keywords": [
+        "Window Dressing",
+        "Tax-Loss Harvesting",
+        "January Effect"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "LULD": {
+      "term": "LULD（漲跌幅熔斷停牌 / Limit Up-Limit Down）",
+      "def": "美國交易所針對個股在 5 分鐘內急漲或急跌觸及動態價格帶時強制暫停全部撮合（通常先停 5 分鐘），以防極端異常閃崩或狂飆。",
+      "boundary": "停牌期間你的停損單完全無法成交！復牌瞬間極常直接大幅跳空開低／開高，持倉卡在 LULD 裡是當沖最大肥尾風險之一。",
+      "confuse": "常與「仍可正常交易、只限放空價位」的 `SSR` 混淆。",
+      "keywords": [
+        "LULD",
+        "Trading Halt",
+        "Circuit Breaker",
+        "Resumption Gap"
+      ],
+      "url": "https://www.luldplan.com/"
+    },
+    "SSR": {
+      "term": "SSR（放空限制規則 / SEC Rule 201）",
+      "def": "個股盤中跌破昨收 -10% 即自動觸發（持續至當日與次一交易日），放空單只能以高於全國最佳買價（Uptick）被動掛賣，不可直接市價砸買盤。",
+      "boundary": "觸發 SSR 不代表「禁止做空」，也不代表股價一定止跌反彈；但在反彈掛單處仍可能遭空頭壓制，或因空方難以砸盤而出現急促軋空。",
+      "confuse": "常與全面暫停交易的 `LULD 熔斷` 混淆。",
+      "keywords": [
+        "SSR",
+        "Rule 201",
+        "Alternative Uptick Rule"
+      ],
+      "url": "https://www.sec.gov/divisions/marketreg/rule201faq.htm"
+    },
+    "HTB": {
+      "term": "HTB（難借券 / Hard-to-Borrow 與 Locate 費用）",
+      "def": "做空前必須先向券商借券（Locate）。熱門低流通飆股常列為 HTB，借券費率高昂甚至無券可借，且存在被券商強制回補（Buy-in）風險。",
+      "boundary": "做空絕不是做多的鏡像倒圖——算 1R 期望值時若沒算進 Locate 費用與無券風險，帳面小賺實拿可能倒賠！",
+      "confuse": "常與大型權值股的「易借券（ETB / Easy-to-Borrow）」混淆。",
+      "keywords": [
+        "HTB",
+        "Hard to Borrow",
+        "Locate Fee",
+        "Buy-in"
+      ],
+      "url": "https://www.finra.org/investors/insights/short-selling"
+    },
+    "Short Squeeze": {
+      "term": "Short Squeeze（空頭軋空）",
+      "def": "高放空比例或低流通股突遭利多／買盤急拉，空方被迫市價買回止損或遭券商追繳強平，買回單反過來把股價越推越高的正回饋螺旋。",
+      "boundary": "軋空過程中價格能輕易連穿兩三道阻力與停損線且滑價劇烈，逆勢摸頭放空極易爆倉。",
+      "confuse": "常被社群濫用（任何股票小漲就喊軋空）；真正軋空需看放空比例、流通股稀缺與真實爆量急推。",
+      "keywords": [
+        "Short Squeeze",
+        "Short Interest",
+        "Forced Covering"
+      ],
+      "url": "https://www.finra.org/investors/insights/short-selling"
+    },
+    "Liquidity Sweep": {
+      "term": "Liquidity Sweep（流動性掃損／假跌破洗盤）",
+      "def": "價格短暫刺穿明顯前高或前低觸發密集停損單，利用這批被迫成交的流動性完成大單吃貨／派發後，迅速拉回原區間內收線。",
+      "boundary": "關鍵辨別線在於「K 線收盤是否真收破承壓結構並伴隨延續賣壓」，還是刺破瞬間長影收回。",
+      "confuse": "絕不能因為怕遇到假跌破，就把已經放量收破的真失效單硬拗成「只是洗盤」！",
+      "keywords": [
+        "Liquidity Sweep",
+        "Stop Hunt",
+        "False Breakdown"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "T+1 GFV": {
+      "term": "T+1 交割與 GFV（現金帳戶誠信違規）",
+      "def": "美股自 2024/05 改採 T+1（次一營業日）交割。在現金帳戶中，若用「當天剛賣出、尚未 T+1 交割的資金」再買新股，又在原資金交割前賣掉該新股，即觸發 GFV。",
+      "boundary": "12 個月內累計 3 次 GFV 會被鎖帳 90 天僅能用已交割款；現金帳戶當沖應將資金分批輪轉控管。",
+      "confuse": "常與融資帳戶的 `FINRA 26-10` 日內保證金規定混淆。",
+      "keywords": [
+        "T+1",
+        "Good Faith Violation",
+        "GFV",
+        "Cash Account"
+      ],
+      "url": "https://www.sec.gov/oiea/investor-alerts-and-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor"
+    },
+    "FINRA 26-10": {
+      "term": "FINRA Notice 26-10（風險制日內保證金新制）",
+      "def": "2026/06/04 生效之新規，廢除舊制 $25,000 PDT 交易次數門檻，改採風險制日內保證金標準；但各券商享有 18 個月過渡期至 2027/10/20，且可自訂更嚴內規。",
+      "boundary": "不可誤以為現在隨便開哪家融資帳戶就零門檻——$2,000 基本融資門檻仍在，且正式開戶前須逐家查核該券商是否已完成切換。",
+      "confuse": "常被過時文章誤說「$25,000 PDT 永遠不變」，或誤以為連 $2,000 融資門檻也取消了。",
+      "keywords": [
+        "FINRA 26-10",
+        "Intraday Margin",
+        "PDT Repeal"
+      ],
+      "url": "https://www.finra.org/rules-guidance/notices/26-10"
+    },
+    "Cross-Broker Margin": {
+      "term": "跨券商保證金不互抵紅線",
+      "def": "在 A 券商做多、B 券商做空同一關聯對沖部位時，兩邊保證金各自獨立計算不互抵；單邊急拉時虧損邊會直接遭追繳或強平，導致原本對沖瞬間裸奔。",
+      "boundary": "配對交易或 Beta 中性對沖原則上應放於「同一融資帳戶」處理，雙券商分工應切分功能（如主執行 vs 備援／資訊／不同策略倉）。",
+      "confuse": "常被新手誤以為兩家券商盈虧能自動抵銷風險。",
+      "keywords": [
+        "Margin Call",
+        "Cross-Broker",
+        "Portfolio Margin",
+        "Hedging"
+      ],
+      "url": "https://www.finra.org/rules-guidance/key-topics/margin-accounts"
+    },
+    "Look-ahead Bias": {
+      "term": "Look-ahead Bias（未來函數／偷看未來偏誤）",
+      "def": "量化回測或 AI 寫的交易腳本不慎在第 t 根 K 線收盤前就使用了第 t 根收盤價或當日最高／最低價來做決定，造成回測暴賺、實盤必賠的假象。",
+      "boundary": "審計 AI 腳本第一道鐵律：確認所有訊號特徵皆嚴格使用 `t-1` 已完成資料（`.shift(1)`），絕不偷看未來！",
+      "confuse": "常與「過度擬合（Overfitting）」混淆，但未來函數是直接違反時間因果的程式 Bug。",
+      "keywords": [
+        "Look-ahead Bias",
+        "Data Leakage",
+        "shift(1)"
+      ],
+      "url": "https://www.investor.gov/"
+    },
+    "Idempotency": {
+      "term": "Idempotency（下單冪等性與逾時防呆）",
+      "def": "自動化腳本送出委託單若遇網路逾時（Timeout），重試前必須先查詢原 `client_order_id` 是否已成交，避免同一訊號被重複下成雙倍倉位。",
+      "boundary": "實盤無人監看時，缺乏冪等性加上自動重試迴圈，幾秒鐘就能把部位放大 5 倍直接爆倉。",
+      "confuse": "常被寫 Demo 腳本時忽略，卻是實盤執行系統的保命底線。",
+      "keywords": [
+        "Idempotency",
+        "client_order_id",
+        "Retry",
+        "Kill Switch"
+      ],
+      "url": "https://docs.alpaca.markets/docs/orders-at-alpaca"
+    },
+    "MOU": {
+      "term": "MOU（非約束性合作備忘錄）",
+      "def": "企業間簽署的初步合作意向書，通常不具法律約束力且未揭露實際營收金額，常被小型股包裝成盤前利多新聞稿（典型紅鯡魚雜訊）。",
+      "boundary": "看到盤前 MOU 暴漲卻無實際訂單金額、又同時背著 S-3／424B5，往往是絕佳的拉高倒貨或增資前戲。",
+      "confuse": "常與具法律效力且載明具體金額的「正式採購合約（Definitive Agreement）」混淆。",
+      "keywords": [
+        "MOU",
+        "Non-binding",
+        "Letter of Intent",
+        "Definitive Agreement"
+      ],
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    "PDH / PMH": {
+      "zh": "前日高點（PDH）與盤前高點（PMH）",
+      "def": "前一個交易日最高價（Previous Day High）與今日盤前最高價（Pre-Market High），常為日內多空分水嶺與大量套牢／獲利了結掛單密集帶。",
+      "rule": "若進場價緊貼 PDH／PMH（上方空間僅剩 0.4～0.5R，下方停損卻需 1R），即使新聞再好也屬事前空間失衡，應等有效突破站穩或直接 PASS。"
+    },
+    "Short Float": {
+      "zh": "空單佔流通股比例（Short Interest % of Float）",
+      "def": "目前市場上已被借出放空的股數佔總流通股（Float）的百分比。高於 20% 代表空頭擁擠，一旦出現強催化極易踩踏回補。",
+      "rule": "高 Short Float＋低 Float＋高換手＋HTB 難借＝標準「軋空火藥桶」，切勿只因漲幅大就盲目摸頭放空。"
+    },
+    "VIX": {
+      "zh": "標普 500 隱含波動率指數（市場恐慌／體制溫度計）",
+      "def": "反映市場對未來 30 天美股波動幅度的預期。VIX 12–16 屬低波趨勢盤，VIX 25+ 屬高波事件震盪盤。",
+      "rule": "體制切換會改變策略期望值：高 VIX 環境下點差放大、假突破激增，應主動調降單筆倉位（如 0.5R）或拉高進場篩選門檻。"
+    },
+    "RS / RW": {
+      "zh": "相對強勢（Relative Strength）與相對弱勢（Relative Weakness）",
+      "def": "將個股走勢與大盤（SPY／QQQ）同步對照：大盤大跌時個股死守 VWAP 不跌為極致 RS；大盤創新高個股卻不斷破底為極致 RW。",
+      "rule": "做多優先找順大盤或具極致 RS 的標的；切忌在 QQQ 放量破低且個股同步走弱時逆勢接刀。"
+    },
+    "Secondary Offering": {
+      "zh": "次級市場老股轉讓（非公司增發新股）",
+      "def": "由既有大股東或早期創投將「原本已存在的股份」賣給市場，總股本並未膨脹，但短期仍會造成籌碼供給賣壓（常伴隨折價定價）。",
+      "rule": "區分 Secondary（老股轉讓，看定價折價與鎖定期）vs. Primary / ATM / Registered Direct（增發新股直接稀釋 EPS 與流通盤）。"
+    },
+    "Registered Direct": {
+      "zh": "註冊直接增發（機翻常誤譯為「直接提供」）",
+      "def": "公司透過既有 S-3 貨架以 Form 424B5 迅速向特定機構折價發行新股，常每 1 股附贈 1 份認股權證（Warrants）。",
+      "rule": "機構拿到低價新股與權證後常立刻在二級市場逢高倒貨鎖利，盤前若現價大幅溢價於定價，追多等同替機構接刀。"
+    },
+    "Warrants": {
+      "zh": "認股權證（增資附贈稀釋地雷）",
+      "def": "賦予持有者在特定履約價買進新股的權利。小型股折價發行常免費附贈大量 Warrants，形成股價上方的永久潛在賣壓蓋子。",
+      "rule": "看到 424B5 條文出現「pre-funded warrants」或「warrants exercisable at...」，即知上方每逢反彈都會有行權套利賣盤砸出。"
+    },
+    "Supercore CPI": {
+      "zh": "超級核心通膨（剔除住房之核心服務通膨）",
+      "def": "剔除食品、能源與住房後的核心服務通膨，直接反映美國勞動市場薪資推升的內生黏性通膨，是聯準會最緊盯的鷹派指標。",
+      "rule": "若整體 CPI 因油價回落低於預期，但 Core 與 Supercore 同步上行並伴隨前值上修，債市仍會往鷹派（利空高估值成長股）定價。"
+    },
+    "Survivorship Bias": {
+      "zh": "存活者偏誤（量化回測高估陷阱）",
+      "def": "回測時只使用「今天還活著的成分股或現存清單」，漏掉歷史上曾破產、下市或被剔除的股票，導致歷史多頭策略報酬嚴重虛高。",
+      "rule": "審計回測資料來源時，必須確認是否含已下市標的（Delisted Tickers）或僅針對具當日流動性篩選之時間點清單。"
+    },
+    "Data Snooping": {
+      "zh": "資料窺探／過度擬合（Overfitting）",
+      "def": "在同組歷史樣本上反覆微調數十組參數直到回測曲線完美，實質上只是背住了歷史雜訊，一旦上樣本外實盤立刻失效。",
+      "rule": "策略必須保留嚴格樣本外測試（Out-of-Sample）與參數穩健度檢驗（微調參數績效不該瞬間崩盤）。"
+    },
+    "Kill Switch": {
+      "zh": "實盤物理斷電開關（單日最大虧損熔斷鎖）",
+      "def": "自動化交易或券商風控中，當單日已實現＋浮動虧損達上限（如 -2.5R 或 -3R）時，強制平倉並鎖死當日禁止再下新單的硬體／程式保護。",
+      "rule": "人類情緒傾斜（Tilt）時無法靠意志力停手；帳戶級 Kill Switch 必須擁有凌駕所有個股進場訊號的最高否決權。"
+    },
+    "Pre-Market Limit Only": {
+      "zh": "盤前盤後僅限限價單（禁止市價單）",
+      "def": "美股盤前（04:00–09:30 ET）與盤後（16:00–20:00 ET）流動性薄、點差大，多數美股券商強制只接受 Limit Order，禁止 Market Order。",
+      "rule": "盤前下單務必手動設定可接受的最差成交價上限，且切勿以為盤前掛好的 Stop Order 會在盤前觸發（多數止損單僅於正規盤生效）。"
+    },
+    "Time-of-Day Regime": {
+      "zh": "美東盤中時段體制（開盤／黃金窗／午盤／尾盤）",
+      "def": "09:30–09:35 開盤點差寬假動作多；09:45–11:30 為機構方向黃金窗；12:00–13:30 午盤量縮假突破高發；15:45–16:00 為 MOC 尾盤失衡潮。",
+      "rule": "同一張 K 線出現在 10:15 ET 與 12:30 ET 的突破延續期望值截然不同；判讀盤面務必先核對美東時間。"
+    },
+    "MOC Imbalance": {
+      "zh": "尾盤收盤市價單失衡（Market-on-Close Imbalance）",
+      "def": "美東 15:50 交易所公布收盤集合競價的買賣失衡量，最後 10 分鐘機構指數基金強制調倉會造成劇烈無預警抽插。",
+      "rule": "純日內當沖原則上於 15:45–15:50 前收口，避免在最後 10 分鐘新開當沖倉被尾盤隨機雜訊或隔夜風險綁架。"
+    },
+    "Action Bias": {
+      "zh": "過度動作慣性（無聊手癢交易偏差）",
+      "def": "人類在面對空白或盤整時傾向「做點什麼才像有在工作」，在實盤表現為沒出現標準承壓結構卻手癢硬做 C 級爛局。",
+      "rule": "美股當沖 80% 時間都在等待；在條件不成立的無聊局堅決按 PASS，本身就是保護期望值的滿分操作。"
+    },
+    "Regret Bias": {
+      "zh": "踏空後悔偏差（結果論誘發違規）",
+      "def": "當你按「動能衰退」規則合理小賺離場後，價格後續卻意外暴漲，大腦產生劇烈後悔，導致下一筆開始違規死抱不走。",
+      "rule": "只用「離場當下的事前資訊與動能條件」評價該次出場；若後續重新站穩結構，可依規則重新評估 Re-entry，而非事後否定正確離場。"
+    },
+    "Belief Updating": {
+      "zh": "貝氏信念更新（抗第一波錨定能力）",
+      "def": "當新的高權重一手證據（如 08:48 突發 424B5 或記者會翻臉）推翻早盤假設時，立刻放下先入為主的偏見重新定價。",
+      "rule": "最危險的錨定是「07:10 已經愛上這檔股票，08:50 看到稀釋公告還替它找藉口」。"
+    }
+  }
+}

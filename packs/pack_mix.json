@@ -1,0 +1,840 @@
+{
+  "packVersion": "2026.11.28-v10",
+  "tier": 0,
+  "cases": [
+    {
+      "id": "v10-mix-boring-midday-drift",
+      "difficulty": 0,
+      "domain": "screen",
+      "quadrants": [
+        "regime_clock_vix",
+        "catalyst"
+      ],
+      "conceptId": "anti-action-bias-boring-market",
+      "twinId": null,
+      "stageReq": 1,
+      "lessonQid": "q02",
+      "isBoringMix": true,
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "實盤節奏｜12:42 ET 無催化午盤窄幅橫盤檢核",
+      "revealTitle": "無聊死水局（抗手癢測試）：RVOL 0.7x ＋ 無新聞 ＋ 午盤窄幅磨盤",
+      "etClock": "12:42 ET",
+      "sessionRegime": "美東午盤低流動性時段",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "MSFT-S",
+          "price": 424.1,
+          "gap": "+0.3%",
+          "rvol": "0.7x",
+          "preVol": "6.2M 股",
+          "vwap": 423.95,
+          "spread": "$0.05 (0.01%)",
+          "levels": {
+            "pmh": 424.8,
+            "pml": 422.9,
+            "pdh": 425.1,
+            "pdl": 421.8,
+            "keyWall": "過去 90 分鐘全數卡在 $0.60 狹窄死水箱型"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "0.7%",
+            "turnover": "極低",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.08% (極度平淡)",
+            "qqq": "+0.12% (量縮橫盤)",
+            "us10y": "+0.5 bp",
+            "sector": "全場無方向",
+            "vix": "13.2（極低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "12:40",
+            "src": "盤面狀態",
+            "role": "core",
+            "text": "你已經盯盤坐了 75 分鐘沒有任何一筆符合承壓結構的進場訊號。眼前這檔大盤股今日完全沒有財報或重大新聞，RVOL 僅 0.7x，股價在 VWAP 上下 $0.25 來回抽插。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "pass",
+            "label": "🛡️ 拒絕手癢！RVOL 0.7x 無催化午盤死水，滿分空手 PASS"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 盯盤太久了，先用 0.5R 輕倉做個短線突破練手感"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 點差很窄僅 $0.05，趁站上 VWAP 買進全倉 1R"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 攻不上去前高，小倉放空賺回測 $0.40 區間"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "已經枯坐 75 分鐘一單未開，看到點差極窄的權值股貼著 VWAP 橫盤。最能保護期望值的實盤操作是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "無實質催化、RVOL 低於 1x 且處於 12:42 午盤窄幅死水區，此刻開倉只會被隨機雜訊與點差來回磨損，能冷靜按 PASS 不手癢就是滿分操作",
+            "ok": true,
+            "why": "真實美股當沖 80% 時間本來就在等待！沒有催化與 RVOL 的午盤死水局根本沒有不對稱優勢，忍住枯坐 75 分鐘的無聊不亂出手才是高手分水嶺。"
+          },
+          {
+            "id": "o2",
+            "text": "既然點差極窄僅 $0.05 且大盤平穩無崩盤風險，以 0.5R 輕倉進場找找盤感並累積交易樣本，長期對熟悉大盤股節奏大有幫助",
+            "ok": false,
+            "why": "把「無優勢的 C 級死水局」包裝成「練手感」正是 Action Bias（過度動作慣性）最常偽裝的藉口，只會養出手癢壞習慣。"
+          },
+          {
+            "id": "o3",
+            "text": "價格已連續 90 分鐘壓縮在 $0.60 極窄區間代表波動率即將大爆發，應在突破前先全倉 1R 站上 VWAP 提早卡位搶先手",
+            "ok": false,
+            "why": "缺少催化與量能（RVOL 0.7x）的午盤窄幅橫盤只是流動性休眠，不是蓄勢大爆發，提前卡位多半只是被來回洗盤刷停損。"
+          },
+          {
+            "id": "o4",
+            "text": "因為大盤與個股都沒有明顯買盤動能推升，利用午盤高機率均值回歸特性直接放空箱型上緣，勝率遠高於順勢突破策略",
+            "ok": false,
+            "why": "在 0.7x 低波死水箱型裡做 $0.40 區間逆勢短空，光進出滑價加上隨機抽一根 1 分鐘長紅就把原本薄弱空間全部吃光。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "無催化 ＋ RVOL 0.7x ＋ 12:42 午盤死水箱型 ＝ 毫無統計優勢的無聊局；枯坐 75 分鐘依然管得住手按 PASS，本身就是贏過 90% 散戶的實盤紀律。",
+        "boundaryFlip": "若 13:30 突發重大 8-K 併購／財測公告使 RVOL 瞬間衝破 3x 並放量脫離箱型，才重新啟動評估。",
+        "memoryHook": "無聊不是進場的理由！沒有催化與量能的死水盤，空手坐著就是最高勝率操作。",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -0.85,
+          "suboptimal": -0.35
+        },
+        "termsTagged": [
+          "Action Bias",
+          "RVOL",
+          "Time-of-Day Regime"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 經典實戰紀律原則（對齊第 1～2 站書單）",
+          "title": "Andrew Aziz《專業當沖原理》＆ Adam Grimes：遠離低 RVOL 無催化盤整（反過度交易）",
+          "summary": "日內交易多數虧損並非來自看錯大行情，而是源於在缺乏量能與催化的死水盤面手癢強行交易。",
+          "url": "https://www.finra.org/investors/investing/investing-basics/risk",
+          "scanKeywords": [
+            "Action Bias",
+            "RVOL < 1.0x Dead Tape",
+            "Sitting on Hands"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-mix-boring-no-edge-mid",
+      "difficulty": 0,
+      "domain": "screen",
+      "quadrants": [
+        "catalyst",
+        "sizing_1r"
+      ],
+      "conceptId": "anti-action-bias-mediocre-gap",
+      "twinId": null,
+      "stageReq": 1,
+      "lessonQid": "q02",
+      "isBoringMix": true,
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "實盤節奏｜09:14 ET 盤前全市場清淡日檢核",
+      "revealTitle": "盤前清淡無主線日（抗手癢測試）：全清單最高僅 +1.6% 舊聞重提",
+      "etClock": "09:14 ET",
+      "sessionRegime": "盤前清淡日（缺乏一線焦點股）",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "CSCO-S",
+          "price": 56.2,
+          "gap": "+1.6%",
+          "rvol": "1.1x",
+          "preVol": "210K 股",
+          "vwap": 56.05,
+          "spread": "$0.05 (0.09%)",
+          "levels": {
+            "pmh": 56.45,
+            "pml": 55.8,
+            "pdh": 56.3,
+            "pdl": 55.1,
+            "keyWall": "PDH $56.30 就在上方 $0.10 處"
+          },
+          "shortData": {
+            "float": "4.0B 股",
+            "shortFloat": "1.0%",
+            "turnover": "極低",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.12% (平淡)",
+            "qqq": "+0.15% (平淡)",
+            "us10y": "+0.5 bp",
+            "sector": "全面平淡無題材",
+            "vix": "13.9（低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "08:10",
+            "src": "盤前掃描",
+            "role": "core",
+            "text": "今日美股無重磅財報亦無總經數據，全場掃描器幾乎一片死寂；勉強挑出這檔僅漲 +1.6%、RVOL 1.1x、因外電轉述上週產品升級新聞而微幅開高的大型緩慢股。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "pass",
+            "label": "🛡️ 清淡日絕不降格硬做 C 級股！保持空手 PASS 等開盤後有真異動再說"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 既然今天沒別的標的，矮子裡拔將軍照做全倉 1R"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 降低標準用 0.5R 強行做一筆避免今天零成交"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 既然只是舊聞重提，開盤直接放空吃回吐"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "盤前掃描整張市場幾乎找不到像樣的焦點股，眼前這檔是矮子裡挑出來的最好一檔。正確紀律是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "堅持只做符合標準的 A 級焦點股，絕不在清淡日「矮子裡拔將軍」硬做 RVOL 1.1x、無新催化且距 PDH 僅 $0.10 的 C 級緩慢股，空手 PASS 最優",
+            "ok": true,
+            "why": "當沖交易員領的不是「按交易次數算的時薪」，而是「只在有優勢時才出手的期望值」！清淡日零成交就是保護本金的最高紀律。"
+          },
+          {
+            "id": "o2",
+            "text": "盤前已經花時間做完功課，若全天零交易等同浪費這趟盯盤精力，應降倉為 0.5R 參與這檔當日相對最強的標的維持交易節奏",
+            "ok": false,
+            "why": "沉沒成本＋Action Bias 的經典組合！因為花了時間盯盤就強迫自己找 C 級股下單，會把原本該留給好行情的資金一點點磨光。"
+          },
+          {
+            "id": "o3",
+            "text": "既然只是外電轉述上週舊新聞帶動微幅開高 +1.6%，代表買盤毫無基本面支撐，開盤立刻建立 1R 空單即可穩穩賺取回補缺口價差",
+            "ok": false,
+            "why": "在 40 億流通盤、日波幅極窄且大盤偏穩的慢牛權值股裡放空 1.6%，既沒有足夠波動空間，又極易被大盤緩步墊高磨死。"
+          },
+          {
+            "id": "o4",
+            "text": "只要將原本設在 $55.80 的停損大幅收緊至 $56.08 僅冒 $0.12 風險，就能在緩慢股裡創造超高盈虧比，因此清淡日同樣適合全倉操作",
+            "ok": false,
+            "why": "把停損壓到 $0.12（點差就佔了 $0.05＝41%！），只會讓自己被正常 1 分鐘買賣報價跳動瞬間掃損出局。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "「今天沒好標的」本身就是最重要的市場結論！絕不為了避免零成交而矮子裡拔將軍硬做 RVOL 1.1x、舊聞、頂著 PDH 的 C 級緩慢股。",
+        "boundaryFlip": "若盤中 10:30 突然出現突發 8-K 或重磅行業新聞點燃某檔標的 RVOL 破 4x，才重新啟動正常篩選流程。",
+        "memoryHook": "沒有 A 級焦點股的日子，零成交就是 100 分！絕不矮子裡拔將軍。",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -0.75,
+          "suboptimal": -0.3
+        },
+        "termsTagged": [
+          "Action Bias",
+          "RVOL",
+          "PDH / PMH"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 經典實戰選股紀律（對齊第 1 站書單）",
+          "title": "Andrew Aziz《專業當沖原理》：No Stock in Play, No Trade 零強迫交易原則",
+          "summary": "專業日內交易員僅在市場提供明確催化與異常流動性時進場，清淡盤面保持空手為維持正期望值之關鍵。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/volume",
+          "scanKeywords": [
+            "No Stock in Play",
+            "Selective Patience",
+            "Avoid C-Grade Setups"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-mix-boring-post-stop-revenge",
+      "difficulty": 0,
+      "domain": "screen",
+      "quadrants": [
+        "account_risk",
+        "ab_discipline"
+      ],
+      "conceptId": "anti-revenge-after-loss",
+      "twinId": null,
+      "stageReq": 2,
+      "lessonQid": "q03",
+      "isBoringMix": true,
+      "fatalOnWrong": true,
+      "errorCause": "ab_violation",
+      "neutralTitle": "實盤節奏｜10:35 ET 剛吃停損後之下一筆機會檢核",
+      "revealTitle": "連吃兩筆正常止損後冒出模糊 B- 級盤面（抗報復手癢測試）",
+      "etClock": "10:35 ET",
+      "sessionRegime": "早盤連虧後心理防線測試",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "AMD-S",
+          "price": 156.8,
+          "gap": "+1.9%",
+          "rvol": "1.6x",
+          "preVol": "11M 股",
+          "vwap": 156.95,
+          "spread": "$0.06 (0.04%)",
+          "levels": {
+            "pmh": 158.1,
+            "pml": 155.4,
+            "pdh": 157.4,
+            "pdl": 153.2,
+            "keyWall": "目前位於 VWAP 下方震盪、無明確承壓結構"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "2.6%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.05% (震盪洗盤)",
+            "qqq": "-0.12% (雙向震盪)",
+            "us10y": "+2.0 bp",
+            "sector": "半導體方向不明",
+            "vix": "18.6（雙向洗盤）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "10:32",
+            "src": "當日帳戶狀態",
+            "role": "core",
+            "text": "今早剛連續執行兩筆紀律止損（累計 -1.9R，尚未達 -2.5R 單日鎖，仍餘 0.6R 額度）。此刻看到 AMD-S 勉強從 $156.20 反彈回 $156.80（但仍在 VWAP 下方、無新聞催化、大盤震盪雙巴）。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "pass",
+            "label": "🛡️ 剩餘額度絕不拿去賭無結構模糊盤！堅決 PASS 保持冷靜"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 趁還沒觸及單日鎖立刻再打一筆 1R 拚回血翻正"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 剛好剩下 0.6R 額度，拿 0.5R 押這筆反彈不超過上限"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 既然還在 VWAP 下方就改放空把剛才兩筆虧損賺回來"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "今早累計 -1.9R（剩 0.6R 空間），面對這檔無催化、仍在 VWAP 下方且大盤雙向洗盤的模糊反彈，正確處置是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "標的不具催化、仍在 VWAP 下方、大盤雙巴毫無標準承壓結構；連虧後拿剩餘額度硬做勉強的模糊局屬於典型隱性報復交易，必須堅決 PASS",
+            "ok": true,
+            "why": "剩餘 0.6R 風險額度是用來留給「真正無可挑剔的 A+ 級結構」的，絕不是用來在連虧後急著「把紅字打回綠字」而亂塞給模糊 B- 級盤面的！"
+          },
+          {
+            "id": "o2",
+            "text": "既然帳戶尚未觸及 -2.5R 單日硬鎖且剛好剩下 0.6R 額度，拿 0.5R 參與這波反彈在數學上完全合規，也能幫助今天提早翻正",
+            "ok": false,
+            "why": "「合規額度還在」不等於「眼前這檔有正期望值」！用「反正沒破單日鎖」來合理化做一檔沒催化、在 VWAP 下方的模糊股，就是情緒傾斜（Tilt）的前兆。"
+          },
+          {
+            "id": "o3",
+            "text": "前兩筆都按規則完美止損代表今天只是短暫運氣逆風，依大數法則接下來勝率即將回歸均值，此時應果斷再打一筆 1R 把握反彈",
+            "ok": false,
+            "why": "這是「賭徒謬誤（Gambler's Fallacy）」＋打破剩餘額度上限的雙重違規：市場不會因為你連虧兩筆就在第三筆送你勝率。"
+          },
+          {
+            "id": "o4",
+            "text": "既知股價還在 VWAP 下方不適合做多，那反過來直接於 $156.80 放空就順應弱勢結構，正好能靠空單彌補早盤做多吃到的兩次止損",
+            "ok": false,
+            "why": "大盤 SPY +0.05%、QQQ -0.12% 呈現雙向無方向洗盤，且該股無任何利空催化，為翻本而臨時起意放空只會兩邊挨打。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "連虧 -1.9R 後最危險的念頭是「剩 0.6R 額度不用白不用、趕快做一筆把今天翻正」；面對無催化＋大盤雙巴＋無結構的模糊盤，堅決 PASS 才守得住紀律。",
+        "boundaryFlip": "若稍後 11:00 出現具備一手強催化＋明確承壓結構＋大盤同向共鳴的 A+ 級標的，才允許動用剩餘 0.5R 額度謹慎出擊。",
+        "memoryHook": "連虧後只准出手「無可挑剔的 A+ 局」，絕不為了想翻正就把額度浪費在模糊盤上！",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -1.1,
+          "suboptimal": -0.5
+        },
+        "termsTagged": [
+          "Kill Switch",
+          "Action Bias",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 交易心理與期望值獨立性原則（對齊第 2、5 站書單）",
+          "title": "Adam Grimes《關鍵買賣點》：連虧後情緒管理與反賭徒謬誤（Gambler's Fallacy）",
+          "summary": "每筆交易期望值皆取決於當下獨立盤面優勢，連虧後降低篩選標準尋求翻本為導致單日大虧之核心行為模式。",
+          "url": "https://www.finra.org/investors/investing/investing-basics/risk",
+          "scanKeywords": [
+            "Revenge Trading",
+            "Gambler's Fallacy",
+            "Preserve Remaining Daily Risk"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-mix-boring-regret-after-exit",
+      "difficulty": 0,
+      "domain": "intel",
+      "quadrants": [
+        "momentum_exit",
+        "ab_discipline"
+      ],
+      "conceptId": "anti-regret-bias-chase-reentry",
+      "twinId": null,
+      "stageReq": 3,
+      "lessonQid": "q03",
+      "isBoringMix": true,
+      "fatalOnWrong": false,
+      "errorCause": "ab_violation",
+      "neutralTitle": "實盤節奏｜10:48 ET 剛離場標的意外急噴之處置",
+      "revealTitle": "按動能衰退小賺 +0.8R 離場後，價格意外再噴 +3R（抗踏空追高測試）",
+      "etClock": "10:48 ET",
+      "sessionRegime": "盤中情緒抗後悔測試（Regret Bias）",
+      "scanProtocol": "intraday",
+      "panels": {
+        "quote": {
+          "ticker": "META-S",
+          "price": 598.4,
+          "gap": "+3.8%",
+          "rvol": "3.1x",
+          "preVol": "6.8M 股",
+          "vwap": 591.2,
+          "spread": "$0.14 (0.02%)",
+          "levels": {
+            "pmh": 593.5,
+            "pml": 586.2,
+            "pdh": 584.0,
+            "pdl": 577.5,
+            "keyWall": "已垂直連拉 3 根遠離 VWAP $7.20，下方最近結構失效點在 $592.50"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "1.1%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.40% (偏強)",
+            "qqq": "+0.65% (偏強)",
+            "us10y": "-2.0 bp",
+            "sector": "大型科技強勢",
+            "vix": "15.2（低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "10:47",
+            "src": "實盤回顧",
+            "role": "core",
+            "text": "20 分鐘前你在 $592.80 看到高檔連兩根滯漲上影，照自己規則以「動能衰退」主動小賺 +0.8R 離場。不料 10:42 突發同業大單消息，股價一口氣從 $592.80 垂直飆到 $598.40（離 VWAP 乖離 $7.20，沒有任何新的回踩承壓結構）！"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "pass",
+            "label": "🛡️ 拒絕因踏空而情緒追高！承認剛才離場有依據，等形成新承壓回踩才重評（目前 PASS / Wait）"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 剛才不該提早走，立刻市價在 $598.40 追回 1R 把少賺的補回來"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 先追半倉並把未來規則改成一律死等 2R 不再小賺離場"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 既然已經漲太快遠離 VWAP，立刻反手放空報復這波拉升"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "按規則小賺 +0.8R 走掉後，看著它 6 分鐘後噴飛 $5.60 遠離 VWAP 且無新結構。最成熟的交易員處置是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "前次依動能離場完全合規不該事後否定；現已垂直乖離 VWAP $7.20 無近端失效點，嚴禁踏空追高須等新承壓結構再重評",
+            "ok": true,
+            "why": "這正是破除「Regret Bias（踏空後悔偏差）」的終極修煉！允許離場後重新評估進場，前提是「出現了全新的合規承壓結構」，絕不是在垂直噴出乖離 $7.20 處情緒追高接最後一棒！"
+          },
+          {
+            "id": "o2",
+            "text": "事後結果證明剛才的動能衰退只是洗盤，應立刻於 $598.40 市價補回原部位並順勢改寫規則為固定 2R 停利，徹底根治過早賣飛問題",
+            "ok": false,
+            "why": "犯了「結果論自我否定＋踏空追在最遠乖離處」雙重致命傷！這筆追進去停損要設在 $592.50（風險大到離譜），極易瞬間反轉把剛賺到的 +0.8R 連本帶利吐回變 -1.2R。"
+          },
+          {
+            "id": "o3",
+            "text": "因錯失主升段已造成機會損失，此刻先追進 0.5R 確保參與後續行情，同時把停損緊貼在 $597.40 一美元內控制最大虧損",
+            "ok": false,
+            "why": "在垂直拉升乖離處硬捏一個毫無結構依據的「隨意 $1 緊停損」，幾乎 100% 會在下一分鐘正常回呼吸就被直接掃損出局。"
+          },
+          {
+            "id": "o4",
+            "text": "連拉 3 根垂直遠離 VWAP $7.20 必然迎來報復性急跌，趁 $598.40 直接逆勢放空賺取回測 VWAP 的大肉空間",
+            "ok": false,
+            "why": "大盤順風、剛爆發實質產業利多催化且毫無空頭竭盡確認，因踏空不甘心而反手摸頭放空是最昂貴的情緒宣洩。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "離場後可以 Re-entry，但條件是「長出全新的合規承壓結構與合理 1R 空間」，絕不是看著它垂直噴出遠離 VWAP $7.20 因為踏空不甘心而市價追高！",
+        "boundaryFlip": "若 15 分鐘後價格量縮溫和回踩至 $595.20 形成清晰新承壓平台並守穩、止損距僅 $0.90，才屬於紀律性的二次進場（Re-entry）。",
+        "memoryHook": "別用「結果論」否定剛才合規的動能離場！踏空追高＝把賺到手的 +0.8R 親手送回市場。",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -1.35,
+          "suboptimal": -0.4
+        },
+        "termsTagged": [
+          "Regret Bias",
+          "Momentum Deterioration",
+          "VWAP"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 反結果論與二次進場紀律（對齊你的既有核心規則）",
+          "title": "Adam Grimes《關鍵買賣點》：Regret Bias 踏空追高防禦與獨立 Re-entry 條件",
+          "summary": "離場後是否重新進場應嚴格視同全新獨立交易評估結構與風險，不得受前次出場心理後悔左右。",
+          "url": "https://www.finra.org/investors/investing/investing-basics/risk",
+          "scanKeywords": [
+            "Regret Bias",
+            "No FOMO Chasing",
+            "Independent Re-entry Structure"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-mix-boring-pre-holiday-halfday",
+      "difficulty": 0,
+      "domain": "intel",
+      "quadrants": [
+        "regime_clock_vix"
+      ],
+      "conceptId": "halfday-holiday-thin-tape",
+      "twinId": null,
+      "stageReq": 2,
+      "lessonQid": "q12",
+      "isBoringMix": true,
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "實盤節奏｜11:45 ET 感恩節隔日半日市盤面檢核",
+      "revealTitle": "美股半日市（13:00 ET 提前收盤）＋ 機構休假超薄流動性（抗手癢測試）",
+      "etClock": "11:45 ET",
+      "sessionRegime": "美股官方半日市（13:00 ET 收盤）",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "AAPL-S",
+          "price": 234.4,
+          "gap": "+0.4%",
+          "rvol": "0.45x",
+          "preVol": "9.1M 股",
+          "vwap": 234.25,
+          "spread": "$0.08 (0.03%)",
+          "levels": {
+            "pmh": 234.9,
+            "pml": 233.6,
+            "pdh": 234.7,
+            "pdl": 232.8,
+            "keyWall": "美股今日 13:00 ET 提前收盤，全市場量能不到平日一半"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "0.8%",
+            "turnover": "極低",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.18% (超低量)",
+            "qqq": "+0.22% (超低量)",
+            "us10y": "債市 14:00 提前休市",
+            "sector": "機構休假清淡",
+            "vix": "12.8（假期極低波）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "11:40",
+            "src": "交易所行事曆",
+            "role": "core",
+            "text": "今日為美股年度半日市（感恩節隔日 Black Friday / 平安夜），NYSE 與 Nasdaq 將於美東 13:00 提前收盤；全市場成交量 RVOL 僅 0.45x，主要機構交易台休假。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "pass",
+            "label": "🛡️ 半日市 11:45 已進入尾盤收尾期且全場 RVOL 0.45x，直接空手 PASS 休假"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 假期效應美股通常收紅，直接全倉 1R 買進權值股等收盤"
+          },
+          {
+            "id": "long_half",
+            "label": "🟡 用 0.5R 趁人少做一個小型突破單"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 假日量縮必無買盤，順勢放空至 13:00 收盤"
+          }
+        ],
+        "correctAction": "pass",
+        "prompt": "美股半日市（13:00 ET 收盤），現在已 11:45 ET、全市場 RVOL 僅 0.45x。最合理的交易決定是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "半日市機構大舉休假、RVOL 不到平日一半且 11:45 已逼近 13:00 提前收盤尾聲，毫無流動性與結構延續價值，應直接 PASS 收工休息",
+            "ok": true,
+            "why": "感恩節隔日與平安夜半日市往往只有前 60 分鐘略微活躍，過了 11:30 基本進入零量垃圾時間，強行交易既沒空間又容易遭薄盤點差耗損。"
+          },
+          {
+            "id": "o2",
+            "text": "歷史統計顯示感恩節隔日大盤多數小幅收紅，因此 11:45 直接全倉 1R 買進大型權值股抱到 13:00 收盤即具極高正期望值",
+            "ok": false,
+            "why": "微幅收紅（+0.2%）的日內總振幅幾乎與點差滑價相當，毫無合理日內風險回報比，拿 1R 風險去博取幾毛錢假期微漂移嚴重失衡。"
+          },
+          {
+            "id": "o3",
+            "text": "因為華爾街主要機構交易台休假、少掉高頻演算法干擾，半日市反而是散戶技術分析最乾淨有效、最該積極出手的黃金日",
+            "ok": false,
+            "why": "機構缺席帶來的不是「乾淨趨勢」，而是「訂單簿變薄、缺乏跟隨買盤、突破一衝就死」的死水假突破環境！"
+          },
+          {
+            "id": "o4",
+            "text": "雖然今日提前於 13:00 收盤，但只要改到 14:00 之後繼續做盤後延長時段就能補足當日交易時間與獲利機會",
+            "ok": false,
+            "why": "半日市當天的延長交易時段同樣提前於 17:00 結束且流動性近乎歸零，點差極寬完全不適合一般日內當沖。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "半日市（13:00 ET 收盤）疊加機構休假與 RVOL 0.45x，11:45 已進入極薄流動性尾聲，放過自己直接 PASS 才是專業節奏。",
+        "boundaryFlip": "若半日市早盤 09:35–10:30 某檔個股爆出突發重磅併購或監管 8-K（RVOL > 4x），僅該獨立事件股短暫具波動價值。",
+        "memoryHook": "半日市（感恩節隔日／平安夜／獨立日前夕）＝13:00 提前收盤、機構放假，沒爆量催化直接休市！",
+        "simR": {
+          "correct": 0.0,
+          "wrong": -0.65,
+          "suboptimal": -0.25
+        },
+        "termsTagged": [
+          "Time-of-Day Regime",
+          "Action Bias",
+          "RVOL"
+        ],
+        "provenance": {
+          "tier": "official",
+          "badge": "🏛️ NYSE 官方休市與 13:00 ET 半日市行事曆依據",
+          "title": "NYSE Holidays & Trading Hours：Early Closure（1:00 p.m. ET）官方交易時段",
+          "summary": "NYSE 與 Nasdaq 於感恩節隔日、平安夜及獨立日前夕採美東 13:00 提前收盤，市場成交量與機構參與度顯著驟降。",
+          "url": "https://www.nyse.com/markets/hours-calendars",
+          "scanKeywords": [
+            "NYSE Early Close 13:00 ET",
+            "Holiday Thin Tape",
+            "RVOL < 0.5x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v10-mix-boring-spread-chop-no-trigger",
+      "difficulty": 0,
+      "domain": "screen",
+      "quadrants": [
+        "micro_exec",
+        "kline_structure"
+      ],
+      "conceptId": "wait-vs-force-unformed-setup",
+      "twinId": null,
+      "stageReq": 2,
+      "lessonQid": "q11",
+      "isBoringMix": true,
+      "fatalOnWrong": false,
+      "errorCause": "noise_trap",
+      "neutralTitle": "實盤節奏｜10:15 ET 強催化股但結構尚未回踩成形",
+      "revealTitle": "好股票但位置尷尬（抗早熟進場測試）：卡在區間正中央既不靠 VWAP 也不靠前高",
+      "etClock": "10:15 ET",
+      "sessionRegime": "早盤黃金窗（防半山腰隨意進場）",
+      "scanProtocol": "premarket",
+      "panels": {
+        "quote": {
+          "ticker": "PANW-S",
+          "price": 364.2,
+          "gap": "+5.4%",
+          "rvol": "3.8x",
+          "preVol": "3.1M 股",
+          "vwap": 360.8,
+          "spread": "$0.08 (0.02%)",
+          "levels": {
+            "pmh": 367.5,
+            "pml": 357.2,
+            "pdh": 351.4,
+            "pdl": 344.2,
+            "keyWall": "現價 $364.20 懸在 PMH $367.50 與 VWAP $360.80 正中間（半山腰無結構）"
+          },
+          "shortData": {
+            "float": "高流動性大型股",
+            "shortFloat": "3.1%",
+            "turnover": "0.01x",
+            "borrow": "ETB",
+            "ssr": "Off"
+          },
+          "marketCtx": {
+            "spy": "+0.30% (穩健)",
+            "qqq": "+0.45% (偏強)",
+            "us10y": "-1.5 bp",
+            "sector": "資安偏強",
+            "vix": "15.8（正常）"
+          }
+        },
+        "feeds": [
+          {
+            "phase": 1,
+            "time": "07:05",
+            "src": "SEC 8-K",
+            "role": "core",
+            "text": "遞交 Form 8-K（Item 2.02）：季報與指引均優於預期，盤前乾淨無稀釋。"
+          },
+          {
+            "phase": 1,
+            "time": "10:14",
+            "src": "盤面位置",
+            "role": "core",
+            "text": "現價 $364.20 懸浮在「盤前高 $367.50」與「VWAP 承壓帶 $360.80」的正中間無人地帶（No-Man's Land）：往下離最近明確失效結構有 $3.50，往上距 PMH 壓力只剩 $3.30。"
+          }
+        ]
+      },
+      "commit": {
+        "kind": "action_and_choice",
+        "actionSpectrum": [
+          {
+            "id": "wait",
+            "label": "⏳ 好股但位置在半山腰！設警示耐心 Wait，等回踩靠近 VWAP 承壓或放量站穩 PMH 再做"
+          },
+          {
+            "id": "long_1r",
+            "label": "🟢 好財報加上 10:15 黃金窗怕錯過，直接在 $364.20 半山腰買進 1R"
+          },
+          {
+            "id": "pass",
+            "label": "🛡️ 位置不好就永遠拉黑全天不再追蹤"
+          },
+          {
+            "id": "short_1r",
+            "label": "🔴 上不去 PMH 就先在半山腰放空到 VWAP"
+          }
+        ],
+        "correctAction": "wait",
+        "prompt": "好財報＋好大盤＋好時段，但此刻價格正好懸在 VWAP 與 PMH 正中央（半山腰無承壓依據）。最專業處置是？",
+        "options": [
+          {
+            "id": "o1",
+            "text": "標的優質但不該在「半山腰無人地帶」盲目進場：此刻進場既缺乏明確近端承壓失效依據、空間又僅剩 1:1；最優動作是設好價位警示耐心 Wait",
+            "ok": true,
+            "why": "「好股票」不等於「現在這個價格就是好買點」！老手 80% 的紀律體現在：把好股票放進警示單，等它回到你的承壓結構位置或有效突破站穩再扣板機。"
+          },
+          {
+            "id": "o2",
+            "text": "既然催化、大盤與早盤時段全部無可挑剔，若執著等待回踩 $360.80 很可能永遠買不到，應趁 $364.20 立刻全倉 1R 上車免得踏空",
+            "ok": false,
+            "why": "在半山腰買進最常發生的慘劇是：股價完全健康地回測一次 VWAP $361.00 就把你洗出 -1R 止損，然後隨即起飛衝破 $370！錯的不是方向，是進場位置沒有承壓依據。"
+          },
+          {
+            "id": "o3",
+            "text": "只要價格偏離 VWAP 超過 $3.00 代表結構已經徹底破壞失去交易價值，應直接移出觀察名單永久拉黑節省注意力",
+            "ok": false,
+            "why": "這檔 8-K 催化與流動性極佳，只是「當下位置還沒輪到你」；設警示等待回踩承壓區（Wait）比永久拉黑（Hard PASS）更貼合實戰。"
+          },
+          {
+            "id": "o4",
+            "text": "既然往上還有 $3.30 才會到 PMH、往下 $3.40 才是 VWAP，在半山腰進場放空賺取回測 VWAP 的 $3.40 區間正好是雙向皆可做的中立位",
+            "ok": false,
+            "why": "逆著強 8-K 財報與順風大盤在半山腰猜頭放空，不僅缺乏壓力位背靠，且一旦拉向 PMH 你同樣沒有明確空方失效結構。"
+          }
+        ]
+      },
+      "debrief": {
+        "decisionPivot": "區分「標的品質」與「當下位置」：這檔基本面滿分，但價格懸在 VWAP 與 PMH 正中央（No-Man's Land）無承壓結構可背靠，正確動作是設警示 Wait（既不追高、也不拉黑）。",
+        "boundaryFlip": "若 15 分鐘後縮量回測至 $361.30 貼近 VWAP 形成清晰承壓區（失效點 $360.40、距 PMH 空間逾 6R），則立刻從 Wait 轉為標準 1R 進場！",
+        "memoryHook": "好股票在半山腰＝設警示 Wait！只背靠明確承壓結構進場，絕不在無人地帶亂開槍。",
+        "simR": {
+          "correct": 0.9,
+          "wrong": -1.0,
+          "suboptimal": 0.0
+        },
+        "termsTagged": [
+          "Action Bias",
+          "VWAP",
+          "PDH / PMH"
+        ],
+        "provenance": {
+          "tier": "book",
+          "badge": "📘 經典進場位置與結構紀律（對齊第 2 站書單）",
+          "title": "Adam Grimes《關鍵買賣點》：Trade Location（進場位置優勢）vs. No-Man's Land 區間中軸",
+          "summary": "在支撐與壓力正中央進場會同時喪失近端清晰失效點與有利空間比例，應設警示等待價格回到關鍵結構帶。",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-order",
+          "scanKeywords": [
+            "Trade Location",
+            "No-Man's Land",
+            "Alert & Wait"
+          ]
+        }
+      }
+    }
+  ]
+}

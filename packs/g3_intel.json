@@ -1,0 +1,1193 @@
+{
+  "packVersion": "2026.11.28-v11",
+  "folders": [
+    {
+      "id": "edgar_8k",
+      "icon": "🏛️",
+      "name": "SEC EDGAR：8-K / 6-K",
+      "hint": "公司突發重大事件、高層變動、合約或業績摘要官方即時申報"
+    },
+    {
+      "id": "edgar_dil",
+      "icon": "📄",
+      "name": "SEC EDGAR：424B5 / S-3 / S-1",
+      "hint": "公司發新股增資、折價配售稀釋與貨架提款（Takedown）官方書件"
+    },
+    {
+      "id": "macro_gov",
+      "icon": "📊",
+      "name": "BLS / BEA / Fed 官方總經",
+      "hint": "美國官方 CPI 通膨、非農 NFP、PCE 與聯準會 FOMC 政策原文"
+    },
+    {
+      "id": "ir_earn",
+      "icon": "💼",
+      "name": "公司 IR：財報共識與 Guidance",
+      "hint": "實際 EPS／營收對照市場共識預期（Consensus）與下季前瞻指引"
+    },
+    {
+      "id": "pm_tape",
+      "icon": "📈",
+      "name": "盤前量價反應與同業聯動",
+      "hint": "消息落地後的真實盤前跳空、成交量倍率（RVOL）與同業是否共振"
+    },
+    {
+      "id": "social_mt",
+      "icon": "💬",
+      "name": "社群轉述與機翻快訊流",
+      "hint": "未查證論壇熱議與中文化機翻標題（未經核實的論壇轉述與機翻標題）"
+    }
+  ],
+  "missions": [
+    {
+      "id": "g3-01",
+      "stage": 1,
+      "level": 1,
+      "clock": "07:50 ET（台灣 19:50 / 20:50）",
+      "budget": 3,
+      "title": "盤前任務 01｜小盤生技盤前急殺 -21%，論壇喊「機構提供五千萬」",
+      "alert": "小型生技股（昨收 $6.40）於 07:45 盤前急挫至 $5.05（-21%），論壇有人貼出機翻標題「機構提供 5,000 萬美元報價」，但盤前賣單源源不絕。",
+      "keySources": [
+        "edgar_dil",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "最近 7 日僅有一份常規董事會變更 8-K，今日盤前無新 8-K 申報。",
+        "edgar_dil": "【官方原文｜07:40 ET Form 424B5】Pricing of $50M Underwritten Public Offering at $4.80/share（折價 25% 增發 1,041 萬股新股＋等量認股權證 Warrants）。⚠️ 機翻陷阱：Offering = 印新股抽血增資，絕非「機構提供高價收購報價」！",
+        "macro_gov": "今日美東 08:30 無重磅總經數據排程，大盤期貨平盤波動 +0.08%。",
+        "ir_earn": "距離下次季報仍有 42 天，公司 IR 網站今日僅轉貼增資定價公告連結。",
+        "pm_tape": "【盤前量價快照】07:40 後 5 分鐘爆出平常 12 倍盤前巨量，價格直接被壓死在 $4.90～$5.10（貼近 $4.80 增資定價），同業生技 ETF（XBI）完全平盤。",
+        "social_mt": "【論壇熱議串】「笑死，散戶亂砍！翻譯軟體寫機構提供 5,000 萬報價，跌到 $5.05 穩穩翻倍抄底！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "dilution",
+          "options": [
+            {
+              "id": "dilution",
+              "label": "實質折價增資稀釋（424B5 新股供給壓頂）"
+            },
+            {
+              "id": "fake_panic",
+              "label": "社群恐慌造成的假利空錯殺"
+            },
+            {
+              "id": "macro_reprice",
+              "label": "總經利率重定價帶動全板塊下殺"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "no_long_pass",
+          "options": [
+            {
+              "id": "long_dip",
+              "label": "開盤直接找多單抄底博反彈"
+            },
+            {
+              "id": "no_long_pass",
+              "label": "立即移出做多清單（禁做多／僅空手觀望，不盲接刀）"
+            },
+            {
+              "id": "blind_short",
+              "label": "無須查借券直接開盤市價重倉追空"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "reclaim_480_vol",
+          "options": [
+            {
+              "id": "reclaim_480_vol",
+              "label": "若盤中罕見爆巨量吸收所有增資籌碼並站穩昨收 $6.40 之上，才宣告空方供給敘事失效"
+            },
+            {
+              "id": "rsi_oversold",
+              "label": "只要 5 分鐘 RSI 跌破 20 就代表利空出盡立刻翻多"
+            },
+            {
+              "id": "no_inv",
+              "label": "稀釋股一定跌到歸零，不需要失效條件"
+            }
+          ]
+        }
+      },
+      "debrief": "面對小型股盤前突崩 -20%，第一反應永遠是立刻打開 **SEC EDGAR 查 424B5／S-3**，再用盤前量價與同業確認屬「個股供給衝擊」！千萬別把 `Offering` 的中文機翻當利多去接刀。",
+      "officialUrls": [
+        {
+          "label": "SEC EDGAR 全文檢索入口",
+          "url": "https://www.sec.gov/edgar/search/"
+        },
+        {
+          "label": "SEC 投資人指南：認識增資招股書",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/prospectus"
+        }
+      ]
+    },
+    {
+      "id": "g3-02",
+      "stage": 1,
+      "level": 1,
+      "clock": "07:35 ET（台灣 19:35 / 20:35）",
+      "budget": 3,
+      "title": "盤前任務 02｜科技大廠「EPS 超預期」但盤前竟跳空 -9%",
+      "alert": "某大型軟體科技股昨晚盤後公布財報：新聞頭條寫「Q2 營收與 EPS 雙雙優於預期」，但今日 07:35 盤前股價卻放量重挫 -9.2%。",
+      "keySources": [
+        "ir_earn",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "昨日 16:05 提交 Item 2.02 財報 8-K，主文僅摘錄 Q2 已實現數字，詳細展望附於 IR 簡報與法說。",
+        "edgar_dil": "無任何新股增資或稀釋申報（大型獲利科技股現金充裕）。",
+        "macro_gov": "今日無重磅總經數據，納斯達克期貨 QQQ 盤前小漲 +0.35%。",
+        "ir_earn": "【官方原文｜Consensus vs Actual vs Guidance】Q2 EPS 實際 $1.42 vs 共識 $1.38（+2.9% 小幅超預期）；但最關鍵的 **Q3 營收指引 Guidance 下修至 $4.1B（遠低於市場共識 $4.55B，預期差 -9.9%）**，且 CFO 於法說警示企業客戶延後簽約！⚠️ 關鍵原詞：Beat & Lower（本季達標但下季下修）。",
+        "pm_tape": "【盤前量價快照】盤前成交量達日均 5.8 倍，跌破昨日低點後反彈皆量縮無力；同業軟體 ETF（IGV）僅小跌 -0.8%，屬該公司基本面重定價。",
+        "social_mt": "【論壇熱議串】「財報雙超預期還跌 9%？絕對是主力洗盤誘空，開盤閉眼滿倉撈底！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "beat_lower",
+          "options": [
+            {
+              "id": "beat_lower",
+              "label": "典型 Beat & Lower（本季微超但前瞻指引大幅低於共識）"
+            },
+            {
+              "id": "dilution",
+              "label": "暗藏大規模折價增資稀釋"
+            },
+            {
+              "id": "fake_panic",
+              "label": "單純主力洗盤、基本面完全利多"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "bear_or_wait",
+          "options": [
+            {
+              "id": "long_dip",
+              "label": "認定是錯殺，開盤立刻市價抄底做多"
+            },
+            {
+              "id": "bear_or_wait",
+              "label": "尊重負向預期差：不盲目接刀，優先偏空觀察反抽承壓失敗或等待盤中結構確認"
+            },
+            {
+              "id": "ignore_guide",
+              "label": "指引只是猜測不用理會，只看上季 EPS 即可"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "reclaim_gap_vwap",
+          "options": [
+            {
+              "id": "reclaim_gap_vwap",
+              "label": "若開盤後帶量強力收復開盤高點並站穩盤前跌破區上方（顯示長線機構逢低承接），偏空劇本失效"
+            },
+            {
+              "id": "fixed_time",
+              "label": "只要到了 10:00 就自動翻多"
+            },
+            {
+              "id": "no_inv",
+              "label": "Beat & Lower 當天絕對不可能反彈"
+            }
+          ]
+        }
+      },
+      "debrief": "財報交易最核心鐵律：**歷史 EPS 已經過去了，華爾街定價永遠看「前瞻指引 Guidance vs 共識預期差」**！永遠先查 IR 財報三欄（預期／實際／指引）＋盤前量價反應。",
+      "officialUrls": [
+        {
+          "label": "SEC Form 8-K（Item 2.02 業績申報規範）",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k"
+        }
+      ]
+    },
+    {
+      "id": "g3-03",
+      "stage": 1,
+      "level": 1,
+      "clock": "08:33 ET（台灣 20:33 / 21:33）",
+      "budget": 3,
+      "title": "盤前任務 03｜08:30 CPI 剛公布，大盤期貨瞬間急拉後又翻黑",
+      "alert": "美東 08:30 美國 CPI 公布：頭條顯示「整體 CPI 年增率 2.8%（低於上月 3.0%）」，納指期貨先急拉 +0.6%，但 08:32 突然放量翻黑至 -0.5%！",
+      "keySources": [
+        "macro_gov",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "本日為總經驅動日，無單一權值股重大 8-K。",
+        "edgar_dil": "與總經日無關。",
+        "macro_gov": "【官方原文｜BLS 官方 CPI 細項對照】整體 CPI 2.8% 雖低於上月 3.0%，但 **市場共識預期為 2.7%（偏熱 +0.1%）**；更關鍵的 **核心 CPI 月增（Core CPI MoM）公布 +0.4%（大幅高於共識 +0.2%）**，超級核心服務通膨黏性強，壓縮聯準會降息預期！",
+        "ir_earn": "今日盤前無重要權值股財報。",
+        "pm_tape": "【跨資產即時報價】08:31 演算法先抓「低於上月」搶多 30 秒，隨即債市讀完 Core CPI +0.4% 後 **10 年期美債殖利率瞬間飆升 +12 bps**，高估值成長股（QQQ／半導體）全線轉弱、VIX 急彈。",
+        "social_mt": "【論壇熱議串】「CPI 從 3.0% 降到 2.8% 還在跌？空軍亂砸盤啦，快進場搶反彈！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "hot_core_cpi",
+          "options": [
+            {
+              "id": "hot_core_cpi",
+              "label": "核心通膨月增高於共識的「偏熱鷹派意外」，觸發美債殖利率上行壓殺成長股"
+            },
+            {
+              "id": "dovish_boom",
+              "label": "通膨較上月下降的重大鴿派利多"
+            },
+            {
+              "id": "single_stock",
+              "label": "單一權值股籌碼事件"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "cautious_bear_beta",
+          "options": [
+            {
+              "id": "chase_tech_long",
+              "label": "無視債市殖利率飆升，開盤全倉追多高估值科技股"
+            },
+            {
+              "id": "cautious_bear_beta",
+              "label": "避開開盤前 5 分鐘極端雙巴滑價，整體對高估值成長股保持防禦／偏空視角，觀察 10Y 殖利率是否續強"
+            },
+            {
+              "id": "ignore_macro",
+              "label": "當沖個股完全不需要管 CPI 與美債殖利率"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "yield_fade_qqq",
+          "options": [
+            {
+              "id": "yield_fade_qqq",
+              "label": "若 10Y 殖利率回吐全部漲幅翻黑、且 QQQ 放量收復 08:30 公布前高點，鷹派定價失效"
+            },
+            {
+              "id": "wait_close",
+              "label": "總經日盤中永遠不會反轉"
+            },
+            {
+              "id": "prev_month",
+              "label": "因為比上月 3.0% 低所以本來就不可能偏空"
+            }
+          ]
+        }
+      },
+      "debrief": "總經日看一手 BLS 原文必看兩件事：**① 實際值 vs 市場共識（而非比上月）**、**② Core 核心月增率與 10 年期美債殖利率的即時反應**！前 60 秒常是演算法誤判搶跑，等債市定價方向走出來再跟。",
+      "officialUrls": [
+        {
+          "label": "美國勞工統計局 BLS CPI 官方發布頁",
+          "url": "https://www.bls.gov/cpi/"
+        }
+      ]
+    },
+    {
+      "id": "g3-04",
+      "stage": 2,
+      "level": 1,
+      "clock": "08:05 ET（台灣 20:05 / 21:05）",
+      "budget": 3,
+      "title": "盤前任務 04｜「看似利空」的 S-3 貨架申請遭社群誤傳",
+      "alert": "一檔熱門 AI 基礎設施股盤前突跌 -5.5%，社群瘋傳「公司早上剛向 SEC 報備要倒貨增發 3 億美元股票，快逃！」。",
+      "keySources": [
+        "edgar_dil",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "無突發營運利空或合約取消 8-K。",
+        "edgar_dil": "【官方原文｜07:55 ET Form S-3ASR（Shelf Registration）】屬於大型知名發行人的 **三年期通用貨架額度（Shelf Registration）例行更新**，內文明確寫著「Currently no immediate offering or takedown priced（目前並無立即定價發行或配售）」，無任何 424B5 定價書。",
+        "macro_gov": "今日無總經催化，大盤期貨溫和偏多 +0.3%。",
+        "ir_earn": "上週剛公布財報且上修全年展望，基本面未變。",
+        "pm_tape": "【盤前量價快照】07:56 恐慌急殺 -5.5% 僅維持 3 分鐘，隨後盤前買盤迅速承接縮減跌幅至 -1.4%，同業 AI 族群維持紅盤 +0.9%。",
+        "social_mt": "【論壇熱議串】「S-3 就是立刻增發 3 億美元崩盤！我剛開市價追空進去了！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "shelf_not_takedown",
+          "options": [
+            {
+              "id": "shelf_not_takedown",
+              "label": "僅為未定價的 S-3 貨架例行更新（社群誤當 424B5 立即稀釋的過度反應），但保留長期 Overhang 警覺"
+            },
+            {
+              "id": "immediate_424b5",
+              "label": "已定價立刻折價 25% 稀釋的致命利空"
+            },
+            {
+              "id": "earnings_miss",
+              "label": "財報大幅不如預期"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "no_chase_short_watch",
+          "options": [
+            {
+              "id": "blind_short",
+              "label": "跟著社群開盤直接重倉追空"
+            },
+            {
+              "id": "no_chase_short_watch",
+              "label": "拒絕被恐慌帶著追空；等開盤後若量價確認站回結構且無補發 424B5，可中性偏多觀察承壓機會"
+            },
+            {
+              "id": "all_in_premarket",
+              "label": "盤前立刻市價滿倉梭哈"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "new_424b5_or_break",
+          "options": [
+            {
+              "id": "new_424b5_or_break",
+              "label": "若盤中突發補送 424B5 實際定價發行，或開盤放量跌破盤前急殺低點，偏多觀察立即作廢"
+            },
+            {
+              "id": "social_post",
+              "label": "只要論壇還有人看空就放棄"
+            },
+            {
+              "id": "no_inv",
+              "label": "既然是誤傳就保證今天大漲"
+            }
+          ]
+        }
+      },
+      "debrief": "L3/L4 最愛考的「近親概念分水嶺」：**S-3（準備好未來三年的抽屜額度）≠ 424B5（今天真的抽血定價賣新股）**！查完一手檔案再看盤前量價快速收腳，就能避免掉進追空假利空的坑。",
+      "officialUrls": [
+        {
+          "label": "SEC Form S-3 官方說明",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/shelf-registration"
+        }
+      ]
+    },
+    {
+      "id": "g3-05",
+      "stage": 2,
+      "level": 1,
+      "clock": "07:55 ET（台灣 19:55 / 20:55）",
+      "budget": 3,
+      "title": "盤前任務 05｜「Miss & Raise」財報反轉：帳面虧損卻放量急漲",
+      "alert": "一檔半導體設備股公布 Q4 EPS 略低於預期，但盤前先跌 -4% 後竟放量逆轉翻紅 +6.8%！",
+      "keySources": [
+        "ir_earn",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "業績 8-K 附帶宣布新獲一線晶圓大廠兩年期大單。",
+        "edgar_dil": "無增資或稀釋申報。",
+        "macro_gov": "今日無重磅總經數據，費半期貨 +0.5%。",
+        "ir_earn": "【官方原文｜Miss & Raise】Q4 EPS 因一次性重組費用略低預期（$0.92 vs 共識 $0.96）；但 **新年度 Q1 與全年營收指引（Guidance）大幅上調 +14% 遠超共識**，毛利率預期跳升 350 bps！",
+        "pm_tape": "【盤前量價快照】盤前 RVOL 達 7.2 倍，急殺後買單連續掃貨站穩昨收上方 +6.8%，顯示機構資金明確按上修後的新指引重估。",
+        "social_mt": "【論壇熱議串】「EPS 沒達標竟然拉 +6.8%，一定是主力誘多，開盤準備用力放空！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "miss_raise",
+          "options": [
+            {
+              "id": "miss_raise",
+              "label": "典型 Miss & Raise（一次性費用拖累過去數字，但前瞻指引大幅超預期上修）"
+            },
+            {
+              "id": "fake_pump",
+              "label": "無基本面支撐的散戶誘多拉抬"
+            },
+            {
+              "id": "dilution",
+              "label": "增資稀釋前的拉高出貨"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "bull_pullback",
+          "options": [
+            {
+              "id": "fade_short",
+              "label": "因為過去那季 EPS 沒達標，開盤逆勢放空"
+            },
+            {
+              "id": "bull_pullback",
+              "label": "尊重實質指引上修＋機構量價表態：納入今日偏多觀察清單，開盤不追高、等回測承壓結構再規劃"
+            },
+            {
+              "id": "ignore",
+              "label": "EPS 沒達標就絕對不能看多"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "lose_open_gap",
+          "options": [
+            {
+              "id": "lose_open_gap",
+              "label": "若開盤後巨量倒殺跌破開盤區間低點並回補全部漲幅（量價背離），偏多劇本失效"
+            },
+            {
+              "id": "past_eps",
+              "label": "上季 EPS 低於共識就已失效"
+            },
+            {
+              "id": "no_inv",
+              "label": "指引上修必漲停，不用設失效條件"
+            }
+          ]
+        }
+      },
+      "debrief": "與 Beat & Lower 正好成對稱鏡像：**Miss & Raise** 往往是最強的正向預期差！開盤第一分鐘切忌急著市價追漲，等開盤波動消化後找你自己的承壓結構。",
+      "officialUrls": [
+        {
+          "label": "SEC 財報與業績發布解讀資源",
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/financial-statements"
+        }
+      ]
+    },
+    {
+      "id": "g3-06",
+      "stage": 2,
+      "level": 2,
+      "clock": "08:34 ET（台灣 20:34 / 21:34）",
+      "budget": 3,
+      "title": "盤前任務 06｜08:30 非農就業（NFP）雙重矛盾：新增人數低但薪資大漲",
+      "alert": "美東 08:30 美國非農就業公布，新聞標題「新增就業人數大幅低於預期」，但美債殖利率卻不跌反升，期貨上下劇烈洗盤！",
+      "keySources": [
+        "macro_gov",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "無個股 8-K 事件。",
+        "edgar_dil": "與總經無關。",
+        "macro_gov": "【官方原文｜BLS 就業報告三欄對照】新增非農 115K（低於共識 180K，看似偏冷）；但 **失業率意外下降至 3.9%（低於預期 4.1%），且平均時薪（Average Hourly Earnings）月增 +0.5%（遠超預期 +0.3%）**，外加前兩月數據大幅上修 +65K！",
+        "ir_earn": "今日無重磅財報。",
+        "pm_tape": "【跨資產即時報價】SPY／QQQ 上下急掃 ±0.9% 進入典型高噪音雙巴格局，10Y 殖利率先急殺 -7 bps 後瞬間倒拉 +6 bps，方向尚未形成單邊共識。",
+        "social_mt": "【論壇熱議串】「非農大爆冷！聯準會下週肯定緊急降息兩碼，快滿倉做多！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "mixed_macro_chop",
+          "options": [
+            {
+              "id": "mixed_macro_chop",
+              "label": "總經細項內部互相衝突（人數偏冷 vs 薪資與上修偏熱），極易觸發開盤雙巴震盪"
+            },
+            {
+              "id": "pure_dovish",
+              "label": "純粹鴿派單邊大牛市訊號"
+            },
+            {
+              "id": "pure_crash",
+              "label": "立刻崩盤的單邊空頭訊號"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "defensive_wait_clarity",
+          "options": [
+            {
+              "id": "bet_open_long",
+              "label": "開盤第一分鐘重倉押寶單邊做多"
+            },
+            {
+              "id": "defensive_wait_clarity",
+              "label": "提高防禦與耐心：避開開盤初期雙巴洗盤，等債市與大盤走完首 15–30 分鐘消化出真實方向再出手（否則空手 PASS）"
+            },
+            {
+              "id": "bet_open_short",
+              "label": "開盤第一分鐘重倉押寶做空"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "clear_regime_break",
+          "options": [
+            {
+              "id": "clear_regime_break",
+              "label": "若 10:00 後 10Y 殖利率與 QQQ 走出明確單邊突破且放量站穩盤整區外，才從防禦轉為順勢評估"
+            },
+            {
+              "id": "headline_only",
+              "label": "只要標題說人數低於預期就能一直看多"
+            },
+            {
+              "id": "no_inv",
+              "label": "非農日完全不用觀察債市"
+            }
+          ]
+        }
+      },
+      "debrief": "這就是專業交易員最怕的「矛盾數據日（Mixed Data）」——新手只看新聞第一句就衝進去被兩邊打耳光！讀完 BLS 三項核心指標（新增人數＋失業率＋時薪／前值修正）發現互相打架時，**冷靜降頻或等結構明朗才是最賺錢的決定**。",
+      "officialUrls": [
+        {
+          "label": "BLS 美國就業形勢報告（NFP）官方頁面",
+          "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+        }
+      ]
+    },
+    {
+      "id": "g3-07",
+      "stage": 3,
+      "level": 2,
+      "clock": "07:45 → 08:35 ET（兩波推進！）",
+      "budget": 3,
+      "title": "盤前任務 07｜【兩波翻盤】財報開出大漲 +8%，08:35 法說突變臉",
+      "alert": "熱門雲端股 07:30 公布營收與 EPS 雙超預期，盤前大漲 +8.2%，大家正準備開盤做多——請查證一手資料並留意盤前第二波變化！",
+      "keySources": [
+        "ir_earn",
+        "pm_tape"
+      ],
+      "wave2": {
+        "time": "08:35 ET 突發第二波更新（法說會 Q&A）",
+        "text": "CFO 在 08:32 法說問答中突然承認：「AI 資本支出飆升將使未來兩季毛利率壓縮 400 bps，且大客戶導入時程遞延至下半年。」盤前瞬間爆量從 +8.2% 急殺翻黑至 -2.5%！"
+      },
+      "files": {
+        "edgar_8k": "07:30 業績 8-K 顯示 Q4 營收 +24%、EPS 優於預期 6%。",
+        "edgar_dil": "無稀釋申報。",
+        "macro_gov": "今日無重磅總經數據。",
+        "ir_earn": "【官方原文】新聞稿本季數字漂亮，但細看財務附表發現「遞延收入（Remaining Performance Obligations）增速連兩季放緩」，且關鍵毛利率展望留待 08:30 法說說明！",
+        "pm_tape": "【盤前量價快照】07:40 上攻 +8.2% 後高檔量能明顯縮減並留下長上影，08:35 法說發言一出直接爆出開盤前最大 5 分鐘賣量貫穿昨收！",
+        "social_mt": "【論壇熱議串】「+8% 穩了！這家絕對是大牛股，開盤跳空就追進去！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "call_reversal",
+          "options": [
+            {
+              "id": "call_reversal",
+              "label": "法說會前瞻毛利率重擊造成的第二波基本面翻盤（信仰更新必要！）"
+            },
+            {
+              "id": "pure_bull",
+              "label": "單純技術性獲利回吐，原本大漲邏輯不變"
+            },
+            {
+              "id": "macro_shock",
+              "label": "總經通膨引發的全面下殺"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "abort_long_flip",
+          "options": [
+            {
+              "id": "stick_to_long",
+              "label": "既然 07:45 已經計畫做多，堅持原劇本在 -2.5% 抄底"
+            },
+            {
+              "id": "abort_long_flip",
+              "label": "立刻作廢 07:45 的做多劇本（絕不錨定初判！）；開盤嚴禁接刀，視量價結構轉向偏空觀察或移出清單"
+            },
+            {
+              "id": "no_stop_hold",
+              "label": "業績本身超預期，可以不設止損慢慢抱"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "reclaim_premarket_high",
+          "options": [
+            {
+              "id": "reclaim_premarket_high",
+              "label": "唯有開盤後強力吸收法說賣壓並帶量站回 08:35 急殺起跌點之上，負向翻盤才失效"
+            },
+            {
+              "id": "q4_beat",
+              "label": "Q4 財報超預期本身就已經讓利空失效"
+            },
+            {
+              "id": "no_inv",
+              "label": "法說翻黑後絕對不會反彈"
+            }
+          ]
+        }
+      },
+      "debrief": "這就是實盤最常見的 **「錨定偏誤（Anchoring）」陷阱**：07:45 看到 +8% 就愛上這檔股票，08:35 法說重磅翻黑後大腦還捨不得推翻初判！真正老手在看到新的一手證據時，10 秒內就能把原本的多頭劇本直接撕掉。",
+      "officialUrls": [
+        {
+          "label": "SEC 財報 8-K 與法說披露規範（Reg FD）",
+          "url": "https://www.sec.gov/rules/final/33-7881.htm"
+        }
+      ]
+    },
+    {
+      "id": "g3-08",
+      "stage": 3,
+      "level": 2,
+      "clock": "08:10 ET（台灣 20:10 / 21:10）",
+      "budget": 2,
+      "title": "盤前任務 08｜只有 2 步預算！外國 ADR 的 Form 6-K 隱形稀釋",
+      "alert": "一檔在美上市外國 ADR（昨收 $3.20）盤前先炒作 AI 題材漲 +28% 到 $4.10，接著突然閃崩回 $3.05，你只有 2 步時間查證！",
+      "keySources": [
+        "edgar_8k",
+        "edgar_dil"
+      ],
+      "files": {
+        "edgar_8k": "【官方原文｜08:04 ET Form 6-K】外國發行人重大事件報告（外國公司不報 8-K 而報 **6-K**！）公告簽署 $40M Standby Equity Purchase Agreement（SEPA／類似 ATM 隨時市價倒貨協議），發行價可低至市價折價 8%！",
+        "edgar_dil": "【EDGAR 存檔紀錄】去年已有已生效的 **Form F-3（外國公司版貨架）**，搭配今日 6-K 等於立刻打開抽血水龍頭！",
+        "macro_gov": "今日無總經事件。",
+        "ir_earn": "公司英文官網尚未更新，僅有上月新聞稿。",
+        "pm_tape": "盤前從 $4.10 急殺回 $3.05 伴隨連續大筆整數賣單壓在賣一價不斷刷新（典型 ATM 機槍倒貨特徵）。",
+        "social_mt": "【論壇熱議串】「沒看到 8-K 也沒看到 424B5，代表沒有稀釋！快搶反彈！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "foreign_atm_6k",
+          "options": [
+            {
+              "id": "foreign_atm_6k",
+              "label": "外國公司以 Form 6-K + F-3 啟動實質市價倒貨稀釋（SEPA/ATM）"
+            },
+            {
+              "id": "no_dilution",
+              "label": "沒看到 8-K/424B5 代表確定無稀釋"
+            },
+            {
+              "id": "macro_move",
+              "label": "大盤系統性波動"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "blacklist_no_long",
+          "options": [
+            {
+              "id": "long_rebound",
+              "label": "從 $4.10 跌回 $3.05 已經很便宜，開盤搶多反彈"
+            },
+            {
+              "id": "blacklist_no_long",
+              "label": "直接列入黑名單禁做多（並留意低價 ADR 極可能無券或高借券費，不亂追空）"
+            },
+            {
+              "id": "hold_overnight",
+              "label": "趁低買進留倉等明天再漲"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "halt_or_absorb",
+          "options": [
+            {
+              "id": "halt_or_absorb",
+              "label": "這類隨時可市價倒貨的 $3 稀釋股屬結構性風險標的，原則直接剔除不交易"
+            },
+            {
+              "id": "back_to_320",
+              "label": "只要站回 $3.20 就安全無虞"
+            },
+            {
+              "id": "no_inv",
+              "label": "ADR 永遠安全"
+            }
+          ]
+        }
+      },
+      "debrief": "超高含金量知識點：**外國在美掛牌公司（ADR／FPI）用的是 `Form 6-K`（對應 8-K）與 `Form F-3`（對應 S-3）**！只會搜尋 8-K 和 424B5 的交易員，遇到外國低價股拉高倒貨會完全瞎掉！",
+      "officialUrls": [
+        {
+          "label": "SEC 外國私人發行人申報指南（Form 6-K / F-3）",
+          "url": "https://www.sec.gov/divisions/corpfin/internatl/foreign-private-issuers-overview"
+        }
+      ]
+    },
+    {
+      "id": "g3-09",
+      "stage": 3,
+      "level": 2,
+      "clock": "08:15 ET（台灣 20:15 / 21:15）",
+      "budget": 2,
+      "title": "盤前任務 09｜2 步查證：競爭對手爆雷引發的「同業錯殺 vs 產業共跌」",
+      "alert": "A 公司（產業老二）昨晚公布財報大幅下修指引暴跌 -18%，拖累龍頭 B 公司今日盤前跟著跳空 -4.8%。只有 2 步預算，決定對龍頭 B 的態度！",
+      "keySources": [
+        "ir_earn",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "龍頭 B 公司今日完全無任何 8-K 申報，營運並無突發公告。",
+        "edgar_dil": "龍頭 B 無任何籌資稀釋。",
+        "macro_gov": "今日無總經事件，大盤期貨平盤。",
+        "ir_earn": "【官方原文｜拆解老二 A 的利空性質】細讀老二 A 的法說原文：其指引暴跌是因為「**自家高階晶片封裝良率出包，導致重要客戶轉單給龍頭 B！**」——這不是整個產業需求萎縮，反而是對手把市佔送給龍頭 B！",
+        "pm_tape": "【盤前量價快照】龍頭 B 盤前被 ETF 連動賣壓帶跌 -4.8% 後，盤前出現溫和低檔承接量、跌幅快速收斂至 -2.1%，顯著強於產業同業！",
+        "social_mt": "【論壇熱議串】「半導體徹底完蛋了，連龍頭 B 都在跌，趕快全部做空！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "peer_spillover_gain",
+          "options": [
+            {
+              "id": "peer_spillover_gain",
+              "label": "同業個股失誤造成的被動連動錯殺（基本面反而是龍頭 B 受惠轉單）"
+            },
+            {
+              "id": "sector_collapse",
+              "label": "全產業終端需求崩盤的系統性利空"
+            },
+            {
+              "id": "dilution",
+              "label": "龍頭 B 暗藏增資"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "watch_long_reclaim",
+          "options": [
+            {
+              "id": "short_b",
+              "label": "認定整個產業完蛋，開盤追空龍頭 B"
+            },
+            {
+              "id": "watch_long_reclaim",
+              "label": "切忌盲目追空龍頭 B；開盤後觀察若走出明確承壓結構並放量站回開盤價之上，列為優質偏多候選"
+            },
+            {
+              "id": "market_buy_now",
+              "label": "盤前薄盤口立刻下市價全倉搶進"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "b_breaks_pm_low",
+          "options": [
+            {
+              "id": "b_breaks_pm_low",
+              "label": "若開盤後龍頭 B 反而放量跌破盤前低點（顯示機構另有未揭露憂慮），則多方假設失效"
+            },
+            {
+              "id": "a_drops_more",
+              "label": "只要老二 A 繼續跌就代表 B 也要跌"
+            },
+            {
+              "id": "no_inv",
+              "label": "既然受惠轉單就絕對不會再跌"
+            }
+          ]
+        }
+      },
+      "debrief": "這就是「同業聯動（Sympathy Move）」最核心的區分：**對手是因為『全產業需求萎縮』爆雷（共跌），還是因為『對手自家出包把訂單拱手讓人』（錯殺反受惠）？** 翻開一手原文＋看盤前相對強弱一眼分曉！",
+      "officialUrls": [
+        {
+          "label": "SEC EDGAR 同業季報與業績對照檢索",
+          "url": "https://www.sec.gov/edgar/search/"
+        }
+      ]
+    },
+    {
+      "id": "g3-10",
+      "stage": 3,
+      "level": 2,
+      "clock": "13:55 ET（FOMC 利率決議前 5 分鐘！）",
+      "budget": 2,
+      "title": "盤前／盤中任務 10｜FOMC 14:00 利率決議＋14:30 記者會雙波地雷",
+      "alert": "今天是聯準會 FOMC 決議日！現在美東 13:55，許多熱門科技股剛好走出漂亮的 5 分 K 突破形態，盤面看起來極度平靜。",
+      "keySources": [
+        "macro_gov",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "無個股 8-K。",
+        "edgar_dil": "無稀釋申報。",
+        "macro_gov": "【官方原文｜Federal Reserve FOMC 日程】**美東 14:00 整公布利率決議與最新點陣圖（SEP／Dot Plot）**，隨後 **14:30 聯準會主席召開新聞記者會與 Q&A**。點陣圖中位數與主席口風常在 14:00 與 14:35 製造兩波方向完全相反的極端劇烈掃蕩！",
+        "ir_earn": "今日無權值股盤中財報。",
+        "pm_tape": "【盤面量價徵兆】13:00–13:55 大盤成交量萎縮至全天最低（機構全數撤單觀望），點差即將在 13:59 瞬間拉寬 5～10 倍！",
+        "social_mt": "【論壇熱議串】「這根 5 分 K 突破超完美！在 14:00 數據出來前趕快先進場卡位賭一把！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "fomc_two_wave",
+          "options": [
+            {
+              "id": "fomc_two_wave",
+              "label": "FOMC 14:00 聲明＋14:30 記者會雙波核彈窗口（極端流動性真空與雙向跳空風險）"
+            },
+            {
+              "id": "quiet_breakout",
+              "label": "低波動完美技術突破的黃金進場時段"
+            },
+            {
+              "id": "single_catalyst",
+              "label": "單純個股籌碼拉抬"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "flat_before_fomc",
+          "options": [
+            {
+              "id": "gamble_pre_fomc",
+              "label": "趁 13:55 突破先卡位，設好一般止損賭方向"
+            },
+            {
+              "id": "flat_before_fomc",
+              "label": "強制空手避開 13:55～14:40 極端真空期（絕不賭公告！），等記者會後結構與流動性恢復再評估"
+            },
+            {
+              "id": "double_size",
+              "label": "因為波動會變大，把倉位放大兩倍"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "post_presser_structure",
+          "options": [
+            {
+              "id": "post_presser_structure",
+              "label": "待 14:45 後記者會消化完畢、盤口點差回歸正常且大盤走出穩定單邊結構，才重新解除禁令"
+            },
+            {
+              "id": "1401_enter",
+              "label": "14:00 公布完第 1 分鐘方向就確定了"
+            },
+            {
+              "id": "no_inv",
+              "label": "有設 Stop 單就不怕 14:00 跳空滑價"
+            }
+          ]
+        }
+      },
+      "debrief": "在 FOMC 14:00 公布瞬間，造市商會直接抽光盤口掛單，你的 Stop 單可能被滑穿 3～5R！記得美股總經日曆永遠是盤前第一張必看地圖——**任何技術形態在 FOMC 前 5 分鐘都完全無效**。",
+      "officialUrls": [
+        {
+          "label": "聯準會 FOMC 官方會議日程與聲明",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        }
+      ]
+    },
+    {
+      "id": "g3-11",
+      "stage": 4,
+      "level": 3,
+      "clock": "07:40 → 08:25 ET（兩波推進！）",
+      "budget": 3,
+      "title": "盤前任務 11｜【兩波翻盤】盤前 FDA 核准大漲 +45%，08:20 補送關鍵文件",
+      "alert": "小型生技股 07:30 宣布 FDA 臨床數據正面，盤前暴衝 +45%（昨收 $4.00 → $5.80），成交量爆出 2,500 萬股！",
+      "keySources": [
+        "edgar_8k",
+        "edgar_dil"
+      ],
+      "wave2": {
+        "time": "08:22 ET 突發第二波 EDGAR 警訊",
+        "text": "EDGAR 突然跳出 **Form 424B5**：公司趁這波 +45% 暴漲立刻啟動 **$60M ATM（At-the-Market）市價發股計畫**，承銷商可隨時在 $5.00 以上直接對二級市場倒貨！"
+      },
+      "files": {
+        "edgar_8k": "【官方原文】07:30 8-K 確實公告二期臨床達標（屬於真實催化劑，並非假新聞），但公司帳上現金僅剩 4 個月營運資金（Going Concern 警訊，極度缺錢）！",
+        "edgar_dil": "【EDGAR 存檔紀錄】公司上季才剛完成 $150M S-3 貨架生效——也就是「彈藥已經上膛」！果然於 08:22 正式射出 424B5 ATM 抽血！",
+        "macro_gov": "今日無總經催化。",
+        "ir_earn": "上季季報顯示單季燒錢 $1,800 萬、期末現金僅 $2,400 萬。",
+        "pm_tape": "08:22 後高檔爆出單根 300 萬股天量滯漲長上影，股價跌破盤前均價 $5.40 且反彈無力。",
+        "social_mt": "【論壇熱議串】「FDA 利多＋爆量 2,500 萬股！ATM 只是備用不會賣啦，衝上 $10！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "biotech_pump_atm",
+          "options": [
+            {
+              "id": "biotech_pump_atm",
+              "label": "缺錢生技股經典劇本：藉臨床利多拉高流動性，隨即啟動 424B5 ATM 趁高抽血倒貨"
+            },
+            {
+              "id": "pure_biotech_run",
+              "label": "無供給壓力的單純基本面飆股"
+            },
+            {
+              "id": "fake_fda",
+              "label": "完全偽造的假新聞"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "abort_long_atm",
+          "options": [
+            {
+              "id": "chase_long",
+              "label": "趁 $5.30 回檔進場做多賭衝上 $10"
+            },
+            {
+              "id": "abort_long_atm",
+              "label": "08:22 ATM 落地瞬間立刻封鎖做多計畫（絕不幫承銷商接盤！）；若評估做空亦須嚴查 HTB 費率與軋空風險"
+            },
+            {
+              "id": "hold_all_day",
+              "label": "FDA 利多至少可以抱到收盤"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "absorb_60m_supply",
+          "options": [
+            {
+              "id": "absorb_60m_supply",
+              "label": "除非盤中成交金額巨幅超過 $60M 發行額且強勢鎖住盤前高點 $5.80 以上，否則多頭極度危險"
+            },
+            {
+              "id": "just_phase2",
+              "label": "只要二期數據是真的就會一直漲"
+            },
+            {
+              "id": "no_inv",
+              "label": "生技股不需要失效條件"
+            }
+          ]
+        }
+      },
+      "debrief": "美股小型生技股第一生存定律：**只要公司「帳上現金快燒光（Going Concern）＋已備好生效 S-3 貨架」，每一次暴漲利多幾乎都是公司趁高發行 424B5／ATM 救命抽血的提款機**！",
+      "officialUrls": [
+        {
+          "label": "SEC EDGAR 公司財務與 S-3/424B5 聯查",
+          "url": "https://www.sec.gov/edgar/search/"
+        }
+      ]
+    },
+    {
+      "id": "g3-12",
+      "stage": 4,
+      "level": 3,
+      "clock": "08:36 ET（台灣 20:36 / 21:36）",
+      "budget": 2,
+      "title": "盤前任務 12｜2 步盲查：08:30 PCE 符合預期，卻有隱藏修正引爆行情",
+      "alert": "聯準會最重視的 PCE 物價指數剛公布：新聞頭條「核心 PCE 年增 2.6%，完全符合市場預期」，但美債殖利率卻急跌 -9 bps、科技股噴出 +1.2%！只有 2 步找出真正原因！",
+      "keySources": [
+        "macro_gov",
+        "pm_tape"
+      ],
+      "files": {
+        "edgar_8k": "無重大個股 8-K。",
+        "edgar_dil": "無稀釋申報。",
+        "macro_gov": "【官方原文｜BEA 官方 PCE 原文】表面年增 2.6% 看似持平，但細節藏著兩顆鴿派驚喜：① **核心 PCE 月增（MoM）精確到小數第二位僅 +0.14%（低於市場隱含預期 +0.23%）**；② **前兩個月核心 PCE 同步大幅下修 -0.1%**，顯示通膨實質加速降溫！",
+        "ir_earn": "今日無重要財報。",
+        "pm_tape": "【跨資產即時報價】2 年期與 10 年期美債殖利率同步跳水，QQQ 與羅素 2000（IWM）放量單邊上攻、VIX 急挫 -7%，屬高度一致的 Risk-On 體制。",
+        "social_mt": "【論壇熱議串】「數據完全符合預期沒驚喜，盤前漲太多開盤準備反手放空！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "hidden_dovish_pce",
+          "options": [
+            {
+              "id": "hidden_dovish_pce",
+              "label": "小數點月增偏低＋前值下修構成實質鴿派驚喜，債市與股市高度共振 Risk-On"
+            },
+            {
+              "id": "irrational_pump",
+              "label": "無理由亂漲的假行情，適合逆勢摸頭放空"
+            },
+            {
+              "id": "hawkish_trap",
+              "label": "通膨惡化的鷹派訊號"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "respect_risk_on",
+          "options": [
+            {
+              "id": "short_the_rip",
+              "label": "認定沒驚喜，開盤直接逆勢放空強勢科技股"
+            },
+            {
+              "id": "respect_risk_on",
+              "label": "尊重債市與大盤共振的 Risk-On 體制：停止逆勢摸頭，開盤後優先在強勢領漲股尋找回測承壓多方結構"
+            },
+            {
+              "id": "market_chase_0930",
+              "label": "09:30 開盤第 1 秒不看價格直接市價全倉追買"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "yield_reclaim_fade",
+          "options": [
+            {
+              "id": "yield_reclaim_fade",
+              "label": "若 10Y 殖利率收復全部跌幅轉正且 QQQ 放量跌破開盤區間低點，Risk-On 體制失效"
+            },
+            {
+              "id": "rounded_26",
+              "label": "四捨五入都是 2.6% 所以沒差"
+            },
+            {
+              "id": "no_inv",
+              "label": "PCE 利多當天絕對收最高"
+            }
+          ]
+        }
+      },
+      "debrief": "新手看四捨五入的新聞大標（2.6% = 符合預期），專業交易員看 **BEA 原文裡未四捨五入的月增率＋前月修正值＋債市真實表態**！永遠不要跟「債市＋大盤＋VIX 同步共振」的大資金方向作對。",
+      "officialUrls": [
+        {
+          "label": "美國經濟分析局 BEA Personal Income & PCE 官方頁",
+          "url": "https://www.bea.gov/data/personal-consumption-expenditures-price-index"
+        }
+      ]
+    },
+    {
+      "id": "g3-13",
+      "stage": 4,
+      "level": 3,
+      "clock": "07:45 → 08:30 ET（兩波推進！）",
+      "budget": 3,
+      "title": "盤前任務 13｜【兩波翻盤】盤前突傳「遭做空機構狙擊」急殺 -11%",
+      "alert": "一檔高流動性中大型股 07:40 被一家小型空頭報告點名質疑會計問題，盤前放量急殺 -11%！",
+      "keySources": [
+        "edgar_8k",
+        "pm_tape"
+      ],
+      "wave2": {
+        "time": "08:28 ET 第二波一手更新",
+        "text": "公司於 08:25 正式提交 **Form 8-K**，逐條貼出經四大會計師事務所簽證的合約收款憑證，並宣布**立刻啟動 5 億美元庫藏股回購（Share Repurchase）**；盤前瞬間爆量拉回至 -1.5%！"
+      },
+      "files": {
+        "edgar_8k": "【官方原文】07:45 尚無回應，但 08:25 正式提交具法律約束力的 Form 8-K（而非口頭推特否認），附上簽證佐證與實質現金回購授權！",
+        "edgar_dil": "無任何增資稀釋，反而啟動反向回購減少流通股。",
+        "macro_gov": "今日無總經催化。",
+        "ir_earn": "過去 4 季自由現金流皆為正且由四大會計師事務所出具無保留意見。",
+        "pm_tape": "【盤前量價快照】07:45 恐慌低點量能極大但未再破底，08:25 8-K 一出空頭回補急拉，買盤強勢收復盤前跌幅近 9 成。",
+        "social_mt": "【論壇熱議串】「做空報告一出這家一定下市啦！快融資重倉追空！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "short_report_rebuttal",
+          "options": [
+            {
+              "id": "short_report_rebuttal",
+              "label": "做空報告衝擊遭具法律效力之 8-K 證據＋實質回購強勢反擊，極易觸發空頭擠壓"
+            },
+            {
+              "id": "confirmed_fraud",
+              "label": "已由 SEC 正式起訴定罪的財務造假"
+            },
+            {
+              "id": "macro_drop",
+              "label": "總經引發下跌"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "no_chase_short_squeeze",
+          "options": [
+            {
+              "id": "heavy_short",
+              "label": "無視 8-K 反擊，趁反彈到 -1.5% 加碼做空"
+            },
+            {
+              "id": "no_chase_short_squeeze",
+              "label": "立即撤除盲目做空計畫（防範劇烈軋空！）；若開盤確認站穩並形成多方承壓，可改以高波動控倉觀察多方，否則空手"
+            },
+            {
+              "id": "blind_all_in",
+              "label": "保證漲回 +20%，不設止損全倉買進"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "rebreak_rebuttal_low",
+          "options": [
+            {
+              "id": "rebreak_rebuttal_low",
+              "label": "若開盤後反擊買盤潰散、放量跌破 08:25 8-K 發布前起漲區，顯示市場仍不買單公司澄清"
+            },
+            {
+              "id": "social_fud",
+              "label": "只要空頭推特還在罵就無效"
+            },
+            {
+              "id": "no_inv",
+              "label": "有庫藏股就絕對不會再跌"
+            }
+          ]
+        }
+      },
+      "debrief": "面對做空機構報告，既不要盲信空頭（也不要盲信口頭喊冤）——**盯緊有沒有具備證券法責任的正式 `Form 8-K` 實證與盤前量價表態**！遇到強勢反擊硬去追空，最容易撞上慘烈軋空。",
+      "officialUrls": [
+        {
+          "label": "SEC Form 8-K 即時申報查詢",
+          "url": "https://www.sec.gov/edgar/search/"
+        }
+      ]
+    },
+    {
+      "id": "g3-14",
+      "stage": 4,
+      "level": 3,
+      "clock": "08:00 ET（台灣 20:00 / 21:00）",
+      "budget": 2,
+      "title": "盤前任務 14｜2 步盲查：看似「反分割大漲」的合股（Reverse Split）毒餌",
+      "alert": "昨收 $0.42 的低價股今天打開看盤軟體「暴漲到 $8.40（+1,900%）」！盤前波動劇烈、社團都在轉發。只有 2 步預算！",
+      "keySources": [
+        "edgar_8k",
+        "edgar_dil"
+      ],
+      "files": {
+        "edgar_8k": "【官方原文｜Form 8-K Item 5.03】公司今日起生效 **1-for-20 反向拆股（Reverse Stock Split）**——20 股舊股合併成 1 股新股，股價從 $0.42 變成 $8.40 **總市值完全沒變（0% 獲利）**，目的是為了避免連續低於 $1 遭納斯達克強制下市！",
+        "edgar_dil": "【EDGAR 存檔紀錄】合股後流通股大幅縮水且保留巨額已授權未發行股數，歷史上此類求生合股極高機率在合股拉高數日內隨即發新股稀釋！",
+        "macro_gov": "今日無總經催化。",
+        "ir_earn": "公司連虧 12 季，帳上現金不足。",
+        "pm_tape": "開盤前價格在 $8.40 附近瞬間暴衝到 $9.80 又閃崩回 $7.10，點差高達 $0.35、掛單極薄。",
+        "social_mt": "【論壇熱議串】「一天飆 1,900% 的妖股出現了！流通股超小一定會飆到 $25！」"
+      },
+      "slots": {
+        "nature": {
+          "correct": "reverse_split_trap",
+          "options": [
+            {
+              "id": "reverse_split_trap",
+              "label": "1 合 20 反向拆股保殼（市值零成長），伴隨極薄盤口與高度潛在稀釋風險"
+            },
+            {
+              "id": "real_20x",
+              "label": "公司研發突破造成的真實 20 倍基本面重估"
+            },
+            {
+              "id": "macro_boom",
+              "label": "總經利多拉抬"
+            }
+          ]
+        },
+        "bias": {
+          "correct": "hard_pass",
+          "options": [
+            {
+              "id": "chase_squeeze",
+              "label": "流通股變小超好拉，開盤直接追多"
+            },
+            {
+              "id": "hard_pass",
+              "label": "堅決剔除禁碰（Hard PASS）：不追多、也不在點差 $0.35 隨時軋空 50% 的微型股盲目做空"
+            },
+            {
+              "id": "market_short",
+              "label": "保殼合股必跌，開盤立刻市價重倉放空"
+            }
+          ]
+        },
+        "invalidation": {
+          "correct": "structural_exclude",
+          "options": [
+            {
+              "id": "structural_exclude",
+              "label": "此類點差極寬、流動性扭曲的保殼合股直接屬於交易規則外的排除名單，無需浪費注意力"
+            },
+            {
+              "id": "hold_840",
+              "label": "站穩 $8.40 就值得進場"
+            },
+            {
+              "id": "no_inv",
+              "label": "只要設 1R 就能隨便打"
+            }
+          ]
+        }
+      },
+      "debrief": "低價股 1 合 20 反向拆股（Reverse Split）是新手最常被盤前漲幅榜騙進去的賭場：往多做是替公司稀釋接盤，往空做又可能因流通股突然縮到剩 100 萬股而被單筆大單軋爆 +120%！**專業交易員最強的武器之一就是冷酷剔除清單（PASS）。**",
+      "officialUrls": [
+        {
+          "label": "FINRA 投資人警示：反向拆股（Reverse Stock Splits）",
+          "url": "https://www.finra.org/investors/insights/reverse-stock-splits"
+        }
+      ]
+    }
+  ]
+}
