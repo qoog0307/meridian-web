@@ -3188,6 +3188,17 @@
     const InfoSync = {
       intel: defaultIntelState(),
 
+      isStaleSameOriginFeed(savedUrl, hostedUrl) {
+        if (!savedUrl || !hostedUrl || savedUrl === hostedUrl) return false;
+        try {
+          const s = new URL(savedUrl);
+          const h = new URL(hostedUrl);
+          return s.origin === h.origin && /\/intel_feed\.json$/i.test(s.pathname);
+        } catch (_) {
+          return false;
+        }
+      },
+
       load() {
         try {
           const raw = SafeStore.getItem(INTEL_KEY);
@@ -3196,19 +3207,22 @@
           const base = defaultIntelState();
           const clean = this.validatePatch(parsed);
           const savedUrl = (typeof parsed.feedUrl === 'string' && parsed.feedUrl.startsWith('https://')) ? parsed.feedUrl.trim() : '';
+          const migratedSameOrigin = this.isStaleSameOriginFeed(savedUrl, base.feedUrl);
+          const effectiveUrl = migratedSameOrigin ? base.feedUrl : (savedUrl || base.feedUrl);
           this.intel = {
             ...base,
             feedVersion: clean.feedVersion || base.feedVersion,
             updatedAt: clean.updatedAt || base.updatedAt,
-            feedUrl: savedUrl || base.feedUrl,
-            autoCheck: savedUrl ? !!parsed.autoCheck : (!!parsed.autoCheck || base.autoCheck),
-            lastFetchAt: Number.isFinite(Number(parsed.lastFetchAt)) ? Number(parsed.lastFetchAt) : 0,
-            lastFetchStatus: typeof parsed.lastFetchStatus === 'string' ? parsed.lastFetchStatus.slice(0, 160) : base.lastFetchStatus,
+            feedUrl: effectiveUrl,
+            autoCheck: migratedSameOrigin ? true : (savedUrl ? !!parsed.autoCheck : (!!parsed.autoCheck || base.autoCheck)),
+            lastFetchAt: migratedSameOrigin ? 0 : (Number.isFinite(Number(parsed.lastFetchAt)) ? Number(parsed.lastFetchAt) : 0),
+            lastFetchStatus: migratedSameOrigin ? base.lastFetchStatus : (typeof parsed.lastFetchStatus === 'string' ? parsed.lastFetchStatus.slice(0, 160) : base.lastFetchStatus),
             verifiedDates: clean.verifiedDates,
             linkOverrides: clean.linkOverrides,
             bulletins: clean.bulletins,
             questAddenda: clean.questAddenda
           };
+          if (migratedSameOrigin) this.save();
         } catch (_) {
           this.intel = defaultIntelState();
         }
@@ -3294,7 +3308,7 @@
         const keepUrl = this.intel.feedUrl;
         const keepAuto = this.intel.autoCheck;
         this.intel = defaultIntelState();
-        this.intel.feedUrl = keepUrl;
+        this.intel.feedUrl = this.isStaleSameOriginFeed(keepUrl, this.intel.feedUrl) ? this.intel.feedUrl : keepUrl;
         this.intel.autoCheck = keepAuto;
         this.intel.lastFetchStatus = '♻️ 已還原至內建基線資訊（仍保留遠端來源設定）';
         this.save();
@@ -3374,7 +3388,19 @@
         const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : null;
         try {
-          const res = await fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+          let activeUrl = url;
+          let res = await fetch(activeUrl, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+          if (res.status === 404) {
+            const hostedUrl = detectHostedIntelFeed();
+            if (hostedUrl && hostedUrl !== activeUrl) {
+              const retryRes = await fetch(hostedUrl, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined });
+              if (retryRes.ok) {
+                res = retryRes;
+                activeUrl = hostedUrl;
+                this.intel.feedUrl = hostedUrl;
+              }
+            }
+          }
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
           const prevVer = this.intel.feedVersion;
